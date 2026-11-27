@@ -1,0 +1,11 @@
+import fs from "node:fs";
+const R = process.argv[2] + "/README.md"; let s = fs.readFileSync(R, "utf8");
+const table = fs.readFileSync("table.md", "utf8"); const [n, withS, lines, linked] = process.argv.slice(3);
+const note = `- 2026-11-27 추가: **5_쇼츠** — [첫열매들 유튜브 쇼츠](https://www.youtube.com/@firstfruitskr/shorts) ${n}편(오래된 것부터 001번, 새 쇼츠는 뒤에 붙는다). YouTube가 내보내는 한국어 자막(대부분 자동 생성)을 그대로 옮겨 줄마다 시각 링크(스크립트 ${withS}편, ${lines}줄). 쇼츠는 대개 예배 강의에서 잘라 낸 대목이라, 메모리 뱅크의 본 강의 스크립트와 글자 대조(4글자 조각 일치 50% 이상)로 찾은 원본 대목을 「본 강의」 칸에 달았다(${linked}편) — 기계 대조라 교재에 쓸 때는 원본에서 확인한다. 교재 집필 때 주제가 겹치면 참고 재료로 쓴다.\n`;
+s = s.replace(/- 2026-11-27 추가: \*\*5_쇼츠\*\*.*\n/, "");
+s = s.replace(/(- 재생목록 머리의 동영상 수)/, note + "$1");
+s = s.replace(/\| \[\[첫열매들\] 쇼츠\].*\n/, "");
+s = s.replace(/(\| \[\[첫열매들\] 오해 바로잡기\]\(https[^\n]*\n)/, `$1| [[첫열매들] 쇼츠](https://www.youtube.com/@firstfruitskr/shorts) | [5_쇼츠/](5_쇼츠/) | ${n} | ${withS} |\n`);
+s = s.replace(/\n## \[첫열매들\] 쇼츠\n[\s\S]*$/, "\n");
+s = s.trimEnd() + `\n\n## [첫열매들] 쇼츠\n\n${table}`;
+fs.writeFileSync(R, s); console.log("README ok");
