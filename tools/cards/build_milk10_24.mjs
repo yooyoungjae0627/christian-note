@@ -136,5 +136,9 @@ rep(`        '<p class="verse">' + paintItem(item) + '</p>' +`,
     `        '<p class="verse">' + paintItem(item) + '</p>' +
         (item.pg ? '<p class="pdf-row">' + pdfHtml(item, idx) + '</p>' : '') +`);
 
+// 퀴즈는 소제목·형광펜 없이 순수 구절만 (사용자 지시 2026-11-28)
+rep(`  el("qCat").outerHTML = catHtml(item).replace('class="cat', 'id="qCat" class="cat');\n`, `  el("qCat").style.display = "none";   /* 퀴즈는 소제목 없이 구절만 */\n`);
+rep(`el("qVerse").innerHTML = paintItem(item, "n");   /* 퀴즈는 핵심(연두)만 */`, `el("qVerse").innerHTML = esc(item.t);   /* 퀴즈는 형광펜 없이 순수 구절만 (2026-11-28) */`);
+
 fs.writeFileSync(outHtml, h);
 console.log("written", outHtml, (fs.statSync(outHtml).size / 1048576).toFixed(2) + "MB");

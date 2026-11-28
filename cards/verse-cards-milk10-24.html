@@ -714,8 +714,8 @@ function renderQuiz(){
   const idx = order[quizPos];
   const item = DATA[idx];
   const ql = el("qLink"); if (ql) { ql.innerHTML = linkHtml(item); ql.style.display = item.v ? "" : "none"; }
-  el("qCat").outerHTML = catHtml(item).replace('class="cat', 'id="qCat" class="cat');
-  el("qVerse").innerHTML = paintItem(item, "n");   /* 퀴즈는 핵심(연두)만 */
+  el("qCat").style.display = "none";   /* 퀴즈는 소제목 없이 구절만 */
+  el("qVerse").innerHTML = esc(item.t);   /* 퀴즈는 형광펜 없이 순수 구절만 (2026-11-28) */
   el("qNum").textContent = String(quizPos + 1).padStart(2, "0");
   el("qPos").textContent = quizPos + 1;
   el("qInput").value = "";
