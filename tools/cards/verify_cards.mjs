@@ -1,0 +1,43 @@
+import fs from "fs";
+const [,, html, paste] = process.argv;
+const h = fs.readFileSync(html, "utf8");
+let fail = 0; const bad = m => { fail++; console.log("FAIL", m); };
+const dataSrc = h.slice(h.indexOf("const DATA = ["), h.indexOf("\n];\n", h.indexOf("const DATA = [")) + 3);
+const DATA = new Function(dataSrc + "; return DATA;")();
+const aliasSrc = h.slice(h.indexOf("const ALIAS = {"), h.indexOf("};", h.indexOf("const ALIAS = {")) + 2);
+const ALIAS = new Function(aliasSrc + "; return ALIAS;")();
+// 원문 대조
+const blocks = fs.readFileSync(paste, "utf8").replace(/\r/g, "").trim().split(/\n\n+/);
+if (blocks.length !== DATA.length) bad(`개수 ${blocks.length} vs ${DATA.length}`);
+blocks.forEach((b, i) => {
+  const [head, ...rest] = b.split("\n"); const body = rest.join("\n");
+  const it = DATA[i];
+  if (it.t !== body) bad(`${i+1} 본문 불일치`);
+  const m = head.match(/^\d+\.\s*(\S+)\s+(\d+):/);
+  if (!m || m[1] !== it.b || +m[2] !== it.c) bad(`${i+1} 책/장 불일치 ${head} vs ${it.b} ${it.c}`);
+  if (!ALIAS[it.b]) bad(`${i+1} 약어 사전에 없음 ${it.b}`);
+});
+// 형광펜
+const books = Object.keys(ALIAS).concat(Object.values(ALIAS).flat().filter(a => a.length >= 2));
+DATA.forEach((it, i) => {
+  const rs = [];
+  if (!it.hl.some(x => x[0] === "n")) bad(`${i+1} 연두 없음`);
+  for (const [k, s] of it.hl) {
+    const at = it.t.indexOf(s);
+    if (at < 0) { bad(`${i+1} hl 없음: ${s}`); continue; }
+    const r = {s: at, e: at + s.length};
+    if (rs.some(o => r.s < o.e && r.e > o.s)) bad(`${i+1} hl 겹침: ${s}`);
+    rs.push(r);
+  }
+  const forb = /바울|13통|53권|할례자|\d/;
+  if (!it.cat) bad(`${i+1} 소제목 없음`);
+  if (forb.test(it.cat) || books.some(b => it.cat.includes(b) && b.length >= 2 && !["아가","에스","전도","나훔","미가","요한","사도","로마"].includes(b) || it.cat.includes(it.b))) bad(`${i+1} 소제목 힌트: ${it.cat}`);
+  for (const u of it.u || []) if (/바울|13통|53권|할례자/.test(u) || Object.keys(ALIAS).some(b => u.includes(b))) bad(`${i+1} u 힌트: ${u}`);
+  if (!it.pg || !h.includes(`id="pv${it.pg.p}"`)) bad(`${i+1} 교재 쪽 없음`);
+});
+for (const id of ["total","totalCount","qTotal","footTotal"]) {
+  const m = h.match(new RegExp('id="' + id + '">([0-9]+)<'));
+  if (!m || +m[1] !== DATA.length) bad(`${id} 표기 ${m && m[1]}`);
+}
+console.log("문항", DATA.length, "형광펜", DATA.reduce((a, x) => a + x.hl.length, 0), "교재쪽", [...new Set(DATA.map(x => x.pg.p))].join(","));
+console.log(fail ? `FAIL ${fail}` : "PASS"); process.exit(fail ? 1 : 0);
