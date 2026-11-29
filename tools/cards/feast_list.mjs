@@ -1,6 +1,6 @@
 // 24회차 카드: 절기 핵심 풀이 밑에 절기 퀴즈 구절을 장별로 나열한다 — 외우기용 (사용자 지시 2026-11-29)
 // 사용: node tools/cards/feast_list.mjs cards/verse-cards-milk10-24.html   (feast_quiz.mjs → feast_explain.mjs 다음)
-// 구절은 DATA(fOrder와 같은 레위기 23·출애굽기 12·23장)를 그대로 그린다. 본문 글자는 손대지 않고 연두 형광(핵심)만 칠한다.
+// 구절은 DATA(fOrder와 같은 레위기 23·출애굽기 12·23장)를 그대로 그린다. 본문 글자는 손대지 않고 형광펜·글자색을 아래 목록과 똑같이 전부 칠한다.
 import fs from "fs";
 const f = process.argv[2];
 let h = fs.readFileSync(f, "utf8");
@@ -38,7 +38,7 @@ rep(`  <footer class="end">`, `  <section class="fl" id="feastList">
       <h2>절기 구절 외우기 · 장별로</h2>
       <button type="button" id="flHide" aria-pressed="false">본문 가리기</button>
     </div>
-    <p class="fl-sub">장 이름을 먼저 보고 구절을 떠올려 보세요 · 「본문 가리기」를 누르면 본문이 흐려지고, 누른 구절만 보입니다 · 연두 = 핵심</p>
+    <p class="fl-sub">장 이름을 먼저 보고 구절을 떠올려 보세요 · 「본문 가리기」를 누르면 본문이 흐려지고, 누른 구절만 보입니다 · 형광펜·글자색은 교재 슬라이드 그대로(연두 = 핵심)</p>
     <div id="flBody"></div>
   </section>
 
@@ -60,7 +60,7 @@ rep(`/* ================= 전체 목록 ================= */`, `/* ---------- �
     out += '<div class="fl-ch"><h3>' + esc(b) + " " + c + "장 <small>" + esc(sub) + " · " + idx.length + "구절</small></h3>";
     for (const i of idx) {
       const d = DATA[i];
-      out += '<div class="fl-v"><span class="fl-tag">' + esc(TAG[d.cat] || d.cat) + '</span><p class="fl-t">' + paintItem(d, "n") + "</p></div>";
+      out += '<div class="fl-v"><span class="fl-tag">' + esc(TAG[d.cat] || d.cat) + '</span><p class="fl-t">' + paintItem(d)   /* 형광펜·글자색 전부 (2026-11-29) */ + "</p></div>";
     }
     out += "</div>";
   }

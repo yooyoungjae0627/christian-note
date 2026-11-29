@@ -521,7 +521,7 @@ body.pv-lock{overflow:hidden}
       <h2>절기 구절 외우기 · 장별로</h2>
       <button type="button" id="flHide" aria-pressed="false">본문 가리기</button>
     </div>
-    <p class="fl-sub">장 이름을 먼저 보고 구절을 떠올려 보세요 · 「본문 가리기」를 누르면 본문이 흐려지고, 누른 구절만 보입니다 · 연두 = 핵심</p>
+    <p class="fl-sub">장 이름을 먼저 보고 구절을 떠올려 보세요 · 「본문 가리기」를 누르면 본문이 흐려지고, 누른 구절만 보입니다 · 형광펜·글자색은 교재 슬라이드 그대로(연두 = 핵심)</p>
     <div id="flBody"></div>
   </section>
 
@@ -1127,7 +1127,7 @@ fRender(false);
     out += '<div class="fl-ch"><h3>' + esc(b) + " " + c + "장 <small>" + esc(sub) + " · " + idx.length + "구절</small></h3>";
     for (const i of idx) {
       const d = DATA[i];
-      out += '<div class="fl-v"><span class="fl-tag">' + esc(TAG[d.cat] || d.cat) + '</span><p class="fl-t">' + paintItem(d, "n") + "</p></div>";
+      out += '<div class="fl-v"><span class="fl-tag">' + esc(TAG[d.cat] || d.cat) + '</span><p class="fl-t">' + paintItem(d)   /* 형광펜·글자색 전부 (2026-11-29) */ + "</p></div>";
     }
     out += "</div>";
   }
