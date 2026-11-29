@@ -12,7 +12,7 @@ rep("<title>밀크 9 구절 테스트 23회차</title>", "<title>밀크 10 구�
 rep("Firstfruits · 밀크 9 주의 날 종류 — 주의 날1, 주의 날2", "Firstfruits · 밀크 10 첫열매들 그리스도 — 최종 상속자");
 rep("구절 테스트 카드 — 11/15(일) 23회차", "구절 테스트 카드 — 11/29(일) 24회차");
 rep("VERSES · 밀크 9: 주의 날의 종류", "VERSES · 밀크 10: 첫열매들 그리스도");
-h = h.replace(/(id="(?:total|totalCount|qTotal|footTotal)">)26</g, "$126<");  // 사도행전 2장 뺌 (2026-11-28)
+h = h.replace(/(id="(?:total|totalCount|qTotal|footTotal)">)26</g, "$125<");  // 사도행전 2장·요한계시록 14장 뺌 (2026-11-28·29)
 rep("· 총 <span", "· <b style=\"color:#7FBCFF\">📖 = 교재 그 쪽 보기</b> · 총 <span");
 
 // DATA 교체
