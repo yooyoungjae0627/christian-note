@@ -141,5 +141,5 @@ rep(`  el("qCat").outerHTML = catHtml(item).replace('class="cat', 'id="qCat" cla
 rep(`el("qVerse").innerHTML = paintItem(item, "n");   /* 퀴즈는 핵심(연두)만 */`, `el("qVerse").innerHTML = esc(item.t);   /* 퀴즈는 형광펜 없이 순수 구절만 (2026-11-28) */`);
 
 fs.writeFileSync(outHtml, h);
-// 다음 단계: node tools/cards/feast_quiz.mjs <outHtml> → node tools/cards/feast_explain.mjs <outHtml>  — 맨 밑 절기 퀴즈 + 핵심 풀이
+// 다음 단계: node tools/cards/feast_quiz.mjs <outHtml> → node tools/cards/feast_explain.mjs <outHtml> → node tools/cards/feast_list.mjs <outHtml>  — 맨 밑 절기 퀴즈 + 핵심 풀이 + 장별 구절 외우기
 console.log("written", outHtml, (fs.statSync(outHtml).size / 1048576).toFixed(2) + "MB");
