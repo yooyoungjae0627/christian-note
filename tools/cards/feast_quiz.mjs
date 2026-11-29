@@ -1,6 +1,6 @@
 // 24회차 카드 맨 밑에 「유월절·무교절·초실절」 구절만 따로 푸는 퀴즈를 붙인다 (사용자 지시 2026-11-28)
 // 사용: node tools/cards/feast_quiz.mjs cards/verse-cards-milk10-24.html   (build_milk10_24.mjs 다음에 실행)
-// 문항은 DATA에서 소제목(cat)이 이 세 절기인 것만 골라 쓴다. 본퀴즈와 따로 채점, 소제목·형광펜 없이 순수 구절만.
+// 문항은 DATA에서 레위기 23장·출애굽기 12장·출애굽기 23장 구절만 골라 쓴다(2026-11-29 변경, 처음엔 소제목 기준). 본퀴즈와 따로 채점, 소제목·형광펜 없이 순수 구절만.
 import fs from "fs";
 const f = process.argv[2];
 let h = fs.readFileSync(f, "utf8");
@@ -17,10 +17,10 @@ rep("</style>", `
 
 rep(`  <footer class="end">`, `  <section class="quiz fq" id="feastQuiz">
     <div class="quiz-top">
-      <h2 class="fq-title">절기 퀴즈 · 유월절 · 무교절 · 초실절</h2>
+      <h2 class="fq-title">절기 퀴즈 · 유월절 · 무교절 · 초실절 · 오순절 · 추수절</h2>
       <span class="qcount"><b id="fPos">1</b> / <span id="fTotal">0</span> 문제</span>
     </div>
-    <p class="fq-sub">세 절기 구절만 따로 모았습니다 · 위 점수와 따로 셉니다 · <b id="fDone">0</b>개 맞힘</p>
+    <p class="fq-sub">절기 구절만 따로 모았습니다 · 위 점수와 따로 셉니다 · <b id="fDone">0</b>개 맞힘</p>
     <div id="fBody">
       <div class="slide">
         <p class="verse" id="fVerse"></p>
@@ -49,8 +49,9 @@ rep(`  <footer class="end">`, `  <section class="quiz fq" id="feastQuiz">
   <footer class="end">`);
 
 rep(`/* ================= 전체 목록 ================= */`, `/* ================= 절기 퀴즈 (유월절·무교절·초실절) ================= */
-const FEAST = ["유월절", "무교절", "초실절"];
-let fOrder = DATA.map((d, i) => FEAST.includes(d.cat) ? i : -1).filter(i => i >= 0);
+/* 레위기 23장 · 출애굽기 12장 · 출애굽기 23장 구절만 (사용자 지시 2026-11-29) */
+const FEAST = [["레위기", 23], ["출애굽기", 12], ["출애굽기", 23]];
+let fOrder = DATA.map((d, i) => FEAST.some(([b, c]) => d.b === b && d.c === c) ? i : -1).filter(i => i >= 0);
 const fSolved = new Set();
 let fPos = 0, fTimer = null;
 el("fTotal").textContent = fOrder.length;
@@ -76,7 +77,7 @@ function fRender(focus){
   el("fInput").value = "";
   fFeedback();
   fPdf(fSolved.has(i));
-  if (fSolved.size >= fOrder.length) fFeedback("ok", "완료", "세 절기 " + fOrder.length + "문제를 모두 맞혔습니다 · <b>다시 풀기</b>로 처음부터");
+  if (fSolved.size >= fOrder.length) fFeedback("ok", "완료", "절기 " + fOrder.length + "문제를 모두 맞혔습니다 · <b>다시 풀기</b>로 처음부터");
   else if (fSolved.has(i)) fFeedback("ok", "정답", '이미 맞힌 문제 · <span class="truth">' + answerOf(item) + "</span>");
   if (focus) el("fInput").focus({preventScroll:true});
 }
