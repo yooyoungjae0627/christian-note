@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="30%" r="55%"><stop offset="0" stop-color="#f6dfa4" stop-opacity=".5"/><stop offset="1" stop-color="#e8c983" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="100" cy="70" r="72" fill="url(#g)"/>
+  <!-- 피아식별 띠: 두 색으로 뒤집히는 띠 고리 -->
+  <g stroke-linejoin="round" stroke-width="1.4">
+    <path d="M40 78 Q100 58 160 78 L160 102 Q100 82 40 102 Z" fill="#1b2650" fill-opacity=".7" stroke="#e8c983"/>
+    <path d="M40 78 Q100 58 160 78 L160 90 Q100 70 40 90 Z" fill="#f2d36b" fill-opacity=".55" stroke="none"/>
+    <path d="M160 78 Q172 90 160 102" fill="none" stroke="#e8c983"/>
+    <path d="M40 78 Q28 90 40 102" fill="none" stroke="#e8c983" stroke-dasharray="3 2"/>
+  </g>
+  <!-- 띠 위 한 줄의 표식 -->
+  <path d="M70 86 H130" stroke="#fff8e0" stroke-width="1" opacity=".7" stroke-dasharray="4 3"/>
+  <!-- 서로 다른 악기가 하나의 곡: 오선과 음표 -->
+  <g stroke="#9fc4ff" stroke-width=".7" opacity=".85">
+    <path d="M24 132 Q100 118 176 132"/><path d="M24 139 Q100 125 176 139"/><path d="M24 146 Q100 132 176 146"/><path d="M24 153 Q100 139 176 153"/><path d="M24 160 Q100 146 176 160"/>
+  </g>
+  <g fill="#e8c983" stroke="#e8c983" stroke-width="1.1">
+    <ellipse cx="52" cy="150" rx="4.2" ry="3" transform="rotate(-20 52 150)"/><path d="M56 149 V126" fill="none"/>
+    <ellipse cx="86" cy="140" rx="4.2" ry="3" transform="rotate(-20 86 140)"/><path d="M90 139 V116" fill="none"/>
+    <ellipse cx="116" cy="146" rx="4.2" ry="3" transform="rotate(-20 116 146)"/><path d="M120 145 V122" fill="none"/>
+    <ellipse cx="148" cy="136" rx="4.2" ry="3" transform="rotate(-20 148 136)"/><path d="M152 135 V112" fill="none"/>
+    <path d="M90 116 L120 122" fill="none" stroke-width="2"/>
+  </g>
+  <g fill="#7ee05a"><circle cx="70" cy="40" r="1.6"/><circle cx="130" cy="40" r="1.6"/><circle cx="100" cy="30" r="2"/></g>
+  <path d="M70 40 L100 30 L130 40" fill="none" stroke="#7ee05a" stroke-width=".8" opacity=".7"/>
+  <line x1="12" y1="184" x2="188" y2="184" stroke="#e8c983" stroke-width="1.4"/>
+</svg>
