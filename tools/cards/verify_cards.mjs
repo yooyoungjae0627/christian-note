@@ -31,7 +31,8 @@ DATA.forEach((it, i) => {
   }
   const forb = /바울|13통|53권|할례자|\d/;
   if (!it.cat) bad(`${i+1} 소제목 없음`);
-  if (forb.test(it.cat) || books.some(b => it.cat.includes(b) && b.length >= 2 && !["아가","에스","전도","나훔","미가","요한","사도","로마"].includes(b) || it.cat.includes(it.b))) bad(`${i+1} 소제목 힌트: ${it.cat}`);
+  const catChk = it.cat.split("창세 전").join("");  // 「창세 전 그리스도」(밀크 10강 슬라이드 제목) — '창세 전'=창조 이전, 책 이름 아님 (25회차)
+  if (forb.test(it.cat) || books.some(b => catChk.includes(b) && b.length >= 2 && !["아가","에스","전도","나훔","미가","요한","사도","로마"].includes(b) || catChk.includes(it.b))) bad(`${i+1} 소제목 힌트: ${it.cat}`);
   for (const u of it.u || []) if (/바울|13통|53권|할례자/.test(u) || Object.keys(ALIAS).some(b => u.includes(b))) bad(`${i+1} u 힌트: ${u}`);
   if (!it.pg || !h.includes(`id="pv${it.pg.p}"`)) bad(`${i+1} 교재 쪽 없음`);
 });
