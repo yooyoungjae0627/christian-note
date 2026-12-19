@@ -37,9 +37,12 @@ DATA.forEach((it, i) => {
   for (const u of it.u || []) if (/바울|13통|53권|할례자/.test(u) || Object.keys(ALIAS).some(b => u.includes(b))) bad(`${i+1} u 힌트: ${u}`);
   if (!it.pg || !h.includes(`id="${it.pd || "pv"}${it.pg.p}"`)) bad(`${i+1} 교재 쪽 없음`);
 });
-for (const id of ["total","totalCount","qTotal","footTotal"]) {
+// 퀴즈 전용 카드(밀크 7년 환란 구절 테스트, 2026-12-20)는 <body data-quiz-only="구간 문항 수"> — 전체 수(totalCount)와 구간 수(qTotal)만 본다
+const quizOnly = /data-quiz-only="(\d+)"/.exec(h);
+const COUNT_IDS = quizOnly ? [["totalCount", DATA.length], ["qTotal", +quizOnly[1]]] : ["total","totalCount","qTotal","footTotal"].map(id => [id, DATA.length]);
+for (const [id, want] of COUNT_IDS) {
   const m = h.match(new RegExp('id="' + id + '">([0-9]+)<'));
-  if (!m || +m[1] !== DATA.length) bad(`${id} 표기 ${m && m[1]}`);
+  if (!m || +m[1] !== want) bad(`${id} 표기 ${m && m[1]}`);
 }
 console.log("문항", DATA.length, "형광펜", DATA.reduce((a, x) => a + x.hl.length, 0), "교재쪽", [...new Set(DATA.map(x => x.pg.p))].join(","));
 console.log(fail ? `FAIL ${fail}` : "PASS"); process.exit(fail ? 1 : 0);
