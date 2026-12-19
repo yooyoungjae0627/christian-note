@@ -42,6 +42,7 @@
 | 사무엘상·하 강의 스크립트(교재 자료) | Samuel | `docs/policy/다윗의삶_강의스크립트_자료정책.md` | `사무엘상·하/강의스크립트/` | (자료 보관 — 「다윗의 삶」 59편 전체 스크립트·시각 링크, 목록 `사무엘상·하/README.md`) |
 | **실시간 강의 받아쓰기** — 「받아쓰기 시작」「받아쓰기 반영」「받아쓰기 끝」, `/live-lecture` | Theme | `docs/policy/실시간_강의받아쓰기_지침.md` (+ `성경주제별_교재_제작지침.md`) | `첫열매들 성경해석/원본/NN_이름/`(transcript_raw.txt·story.txt·받아쓰기_상태.md) | `첫열매들 성경해석/이름.pdf·.epub` |
 | **「최근 줌 녹화 교재 집필해줘」** / 줌 녹화 책 — 가장 최근 줌 녹화(+ 줌 자막)로 책 만들기, `/zoom-book`, 준비 `node tools/zoom/zoombook.mjs` | Theme | `docs/policy/줌녹화_교재_지침.md` (+ `성경주제별_교재_제작지침.md`) | `첫열매들 성경해석/원본/NN_이름/`, 도구 `tools/zoom/` | `첫열매들 성경해석/이름.pdf·.epub` |
+| **성경 Q&A** (성경 질문 + 강의 스크립트를 주면 근거 구절·1분 답변·꼬리 질문으로 한 권에 쌓음) | Q&A | `docs/policy/성경QA_교재_지침.md` — 질문 모음 한 권(강의 1개=책 1권의 예외), 구절은 표준킹제임스 한글+영어 | `성경 Q&A/` | 도구 `tools/qabook/`(build·check·verify), 근거 강의 스크립트 `memory-bank/성경QA_강의스크립트/` |
 | **성경 해석 질문**(구절 뜻·교리·인물·사건 해석) | 해석 | `docs/policy/성경해석_지침.md` — 1순위 첫열매들 영상, 2순위 세대주의 해설(스코필드·무디·라킨·럭크만, 출처 필수), 3순위 이이레 목사 강의 | `memory-bank/첫열매들_강의스크립트/` | (자료 보관 — 첫열매들 재생목록 4개 전체 스크립트·시각 링크, 목록 `memory-bank/README.md`) |
 | **성경 해석 챗봇** — 웹 채팅 화면으로 성도 질문에 답하는 서버(2026-11-11) | 해석 | `chatbot/README.md` — 답의 규칙은 `docs/policy/성경해석_지침.md`와 교리 총정리를 서버가 그대로 읽어 쓴다(규칙을 코드에 옮겨 적지 않음) | `chatbot/src/` | (서버 코드 — `node chatbot/src/server.mjs`, 테스트 `npm test`) |
 
@@ -83,7 +84,7 @@ David/   POLICY.md, 원본/(원고·도구), 완성본 PDF·EPUB
 이이레 목사 성경 해석/   POLICY.md, 원본/(book.json·이야기별 원고 — 도구는 첫열매들 성경해석/원본/tools 공용), 완성본 PDF·EPUB
 사무엘상·하/  README.md(강의 목록·근거 색인), 강의스크립트/(「다윗의 삶」 59편 스크립트 md), 원본/(장별 원고 2판/, 단원 원고 단원/), 완성본 PDF·EPUB
 열왕기상·하/   README.md(단원 목록·근거 비율), POLICY.md, 원본/(장별 원고 2판/, 단원 원고 단원/), 완성본 PDF·EPUB
-memory-bank/  README.md(목록), 첫열매들_강의스크립트/(재생목록 4개 전체 스크립트 md — 성경 해석 1순위 근거)
+memory-bank/  README.md(목록), 첫열매들_강의스크립트/(재생목록 4개 전체 스크립트 md — 성경 해석 1순위 근거), 성경QA_강의스크립트/(성경 Q&A 근거 강의), 숫자에새겨진신의코드_강의스크립트/(성경의 숫자 강의 — 쓰임 미정)
 cards/   주간 구절 테스트 카드 HTML
 source_text/  밀크 교재 PDF에서 뽑은 글자(검색용)
 tools/   시리즈 공통 도구(kjv.mjs 표준킹제임스성경 구절 찾기, pdf2epub.mjs, check_epub.mjs, zoom/ 줌 녹화 슬라이드·자막 도구)
