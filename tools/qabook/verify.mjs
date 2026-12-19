@@ -26,7 +26,7 @@ for (let i = 0; i < N; i++) {
   }
   if (pngDir) { fs.mkdirSync(pngDir, { recursive: true }); const pm = page.toPixmap(mupdf.Matrix.scale(1, 1), mupdf.ColorSpace.DeviceRGB); fs.writeFileSync(path.join(pngDir, `p${String(i + 1).padStart(2, "0")}.png`), pm.asPNG()); pm.destroy(); }
 }
-const flat = (s) => s.replace(/\s+/g, "");
+const flat = (s) => s.replace(/==|__|\*\*/g, "").replace(/\s+/g, "");
 const T = flat(text);
 let nVerse = 0;
 const seen = new Set();
@@ -46,6 +46,7 @@ for (const it of book.items) {
 if (internal < book.items.length * 2) bad.push(`차례·「차례로」 링크가 모자람 ${internal}`);
 if (brokenLinks) bad.push(`이동하지 않는 내부 링크 ${brokenLinks}개`);
 if (/youtu|https?:\/\//.test(text)) bad.push("PDF 글자에 링크 주소가 있음");
+if (/강의 근거|근거 강의/.test(text)) bad.push("PDF에 강의 근거 표기가 남아 있음(2026-12-19 지시로 빼기로 함)");
 console.log(`${pdf}\n쪽 ${N} · 질문 ${book.items.length} · 대조한 구절(한글+영어) ${nVerse} · 내부 링크 ${internal}(깨짐 ${brokenLinks}) · 바깥 링크 ${external}`);
 if (bad.length) { console.log(`문제 ${bad.length}건`); bad.slice(0, 40).forEach((b) => console.log(" - " + b)); process.exit(1); }
 console.log("문제 0건");

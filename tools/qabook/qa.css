@@ -25,7 +25,7 @@ h2 { font-size: 15pt; color: #18233f; margin: 0 0 4mm; }
 .qa { break-before: page; }
 .qn { color: #b58a3c; font-weight: 800; font-size: 11pt; letter-spacing: .1em; }
 .qa h2 { font-size: 16pt; line-height: 1.35; margin: 1mm 0 2mm; }
-.lec { font-size: 8pt; color: #6b6b6b; margin: 0 0 3mm; }
+.lec { font-size: 8pt; color: #6b6b6b; margin: 0 0 3mm; text-align: right; }
 .back { float: right; color: #2a3560; }
 h3 { font-size: 10.5pt; color: #fff; background: #18233f; display: inline-block; padding: .4mm 3mm; border-radius: 1mm; margin: 4mm 0 2mm; }
 .vb { border-left: 1mm solid #b58a3c; background: #f8f4ea; padding: 2mm 3mm; margin: 0 0 2.5mm; break-inside: avoid; }
@@ -37,3 +37,7 @@ h3 { font-size: 10.5pt; color: #fff; background: #18233f; display: inline-block;
 .ts { font-size: 7.6pt; color: #8a7a55; margin: .5mm 0 2mm; }
 .tail { border-top: .2mm solid #d9d2bf; padding-top: 2mm; margin-top: 2mm; }
 .tq { font-weight: 700; color: #18233f; margin: 0 0 1mm; } .ta { margin: 0 0 1mm; }
+/* 강조 3단계 — 밑줄은 text-decoration 대신 배경 선으로, 형광펜은 줄 높이 전체를 한 색으로 칠한다(그라데이션 경계가 PDF에서 취소선처럼 찍혀서) */
+.e1, .e2, .e3 { font-weight: 700; color: #111; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.e2 { background: linear-gradient(#b58a3c, #b58a3c) left bottom / 100% .35mm no-repeat; padding-bottom: .3mm; }
+.e3 { background: linear-gradient(#b58a3c, #b58a3c) left bottom / 100% .35mm no-repeat; background-color: #fff3a0; padding-bottom: .3mm; }
