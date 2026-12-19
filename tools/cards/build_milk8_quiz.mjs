@@ -93,6 +93,10 @@ const style = fs.readFileSync(styleCss, "utf8").replace("</style>", `
 .cc-figs figcaption{font-size:12.5px; color:#555; margin:4px 0 0}
 .cc-src{font-size:12px; color:#777; margin:8px 0 0}
 .qch small{display:block}
+.qtop-r{display:inline-flex; align-items:center; gap:10px}
+.qreset{font-family:var(--sans); font-size:12.5px; font-weight:600; color:var(--dim); background:transparent; border:1px solid var(--edge-2); border-radius:99px; padding:4px 11px}
+.qreset:hover{color:var(--ink); border-color:var(--faint)}
+.qreset.arm{color:#fff; background:#C9271C; border-color:#C9271C}
 .feedback .mark{flex:none; white-space:nowrap}
 .quiz .done .stat{font-size:14px; color:#333; margin:-8px 0 18px}
 </style>`);
@@ -124,7 +128,8 @@ ${style}
   <section class="quiz" id="quiz">
     <div class="quiz-top">
       <span class="quiz-label">퀴즈</span>
-      <span class="qcount"><b id="qPos">1</b> / <span id="qTotal">20</span> 문제</span>
+      <span class="qtop-r"><span class="qcount"><b id="qPos">1</b> / <span id="qTotal">20</span> 문제</span>
+      <button class="qreset" id="qReset" type="button" title="맞힌 기록을 모두 지우고 1구간 1번부터">↺ 전체 초기화</button></span>
     </div>
     <div class="qchunks" id="qChunks"></div>
     <div id="quizBody"></div>
@@ -442,6 +447,20 @@ function chunkGo(c){
   quizPos = first < 0 ? 0 : first;
   renderAndFocus();
 }
+/* 전체 초기화 (사용자 지시 2026-12-20 「초기화 버튼도」) — 한 번 누르면 확인 상태, 3초 안에 한 번 더 누르면 초기화 */
+let resetTimer = null;
+function resetAsk(b){
+  if (b.classList.contains("arm")) { clearTimeout(resetTimer); b.classList.remove("arm"); b.textContent = "↺ 전체 초기화"; resetAll(); return; }
+  b.classList.add("arm"); b.textContent = "한 번 더 누르면 초기화";
+  resetTimer = setTimeout(() => { b.classList.remove("arm"); b.textContent = "↺ 전체 초기화"; }, 3000);
+}
+function resetAll(){
+  solved.clear(); firstTry.clear();
+  order = DATA.map((_, i) => i);
+  qChunk = 1; quizPos = 0;
+  el("quizBody").innerHTML = QUIZ_MARKUP;
+  renderAndFocus();
+}
 function chunkRestart(){
   QO().forEach(i => { solved.delete(i); firstTry.delete(i); });
   quizPos = 0; renderAndFocus();
@@ -471,6 +490,7 @@ document.addEventListener("click", e => {
     case "qPeek": quizPeek(); break;
     case "qShuffle": shuffleChunk(); quizPos = 0; renderAndFocus(); break;
     case "qNextChunk": chunkGo(qChunk + 1); break;
+    case "qReset": resetAsk(t); break;
     case "qRestartChunk": chunkRestart(); break;
     case "pvClose": closePdf(); break;
     case "pvBack": pvScroll(); break;
