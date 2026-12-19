@@ -307,6 +307,19 @@ body.dgz-lock{overflow:hidden}
 .dgbtn:hover{background:rgba(216,179,107,.16)}
 .dg-back{position:fixed; right:16px; bottom:84px; z-index:40; display:none; font-family:var(--sans); font-size:13px; font-weight:700; color:#14100A; background:var(--gold); border:0; border-radius:99px; padding:10px 16px; box-shadow:0 10px 30px -10px #000; cursor:pointer}
 .dg-back.on{display:block}
+
+/* ---------- 퀴즈 구간 (2026-12-19) ---------- */
+.qchunks{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:0 4px 12px}
+.qchunks .qch-lab{font-size:12.5px; color:var(--dim); margin-right:4px}
+.qch{display:inline-flex; flex-direction:column; align-items:center; justify-content:center; min-width:62px; padding:6px 10px 5px;
+  border:1px solid var(--edge-2); border-radius:12px; background:#0f141c; color:var(--ink); cursor:pointer; font-family:var(--sans); line-height:1.15}
+.qch b{font-size:17px; font-weight:800}
+.qch small{font:500 10.5px var(--mono); color:var(--dim); margin-top:2px; font-variant-numeric:tabular-nums}
+.qch:hover{border-color:var(--gold)}
+.qch.on{background:linear-gradient(180deg, rgba(216,179,107,.28), rgba(216,179,107,.10)); border-color:var(--gold); box-shadow:0 0 0 1px rgba(216,179,107,.35)}
+.qch.on b{color:var(--gold)}
+.qch.full small{color:#9BE07A}
+.qch-all b{font-size:14px}
 </style>
 
 <header class="top">
@@ -328,6 +341,7 @@ body.dgz-lock{overflow:hidden}
       <span class="quiz-label">퀴즈 모드</span>
       <span class="qcount"><b id="qPos">1</b> / <span id="qTotal">129</span> 문제</span>
     </div>
+    <div class="qchunks" id="qChunks"><span class="qch-lab">구간</span></div>
     <div id="quizBody">
       <div class="slide">
         <p class="vlink-row" id="qLink"></p>
@@ -1590,7 +1604,7 @@ document.addEventListener("keydown", e => {
 });
 function qPdfShow(on){
   const q = document.getElementById("qPdf"); if (!q) return;
-  const i = order[quizPos];
+  const i = QO()[quizPos];
   q.innerHTML = on ? pdfHtml(DATA[i], i) + exHtml(DATA[i]) : "";
   q.style.display = on ? "" : "none";
 }
@@ -1657,18 +1671,71 @@ const scoreBox = document.getElementById("scoreBox");
 const solved = new Set();
 const attempted = new Set();   /* 퀴즈에서 이미 제출한 문항 */
 let order = DATA.map((_, i) => i);
+/* ---------- 퀴즈 구간 (2026-12-19 「20문제씩 6덩이로」) — 강의 순서 기준, 나머지는 마지막 구간 ---------- */
+const QCH = 20;
+const QNCH = Math.max(1, Math.floor(DATA.length / QCH));
+let qChunk = 1;   /* 0 = 전체 */
+function qRange(c){ const s = (c - 1) * QCH; return [s, c === QNCH ? DATA.length : s + QCH]; }
+function QO(){
+  if (!qChunk) return order;
+  const [s, e] = qRange(qChunk);
+  return order.filter(i => i >= s && i < e);
+}
+function qChunkPaint(){
+  const box = document.getElementById("qChunks"); if (!box) return;
+  box.querySelectorAll(".qch").forEach(b => {
+    const c = +b.dataset.c;
+    b.classList.toggle("on", c === qChunk);
+    if (!c) return;
+    const [s, e] = qRange(c);
+    let n = 0; for (let i = s; i < e; i++) if (solved.has(i)) n++;
+    b.querySelector("small").textContent = n ? n + " / " + (e - s) + " 맞힘" : (s + 1) + "–" + e;
+    b.classList.toggle("full", n === e - s);
+  });
+}
+function qChunkGo(c){
+  qChunk = c;
+  const q = QO();
+  const first = q.findIndex(i => !solved.has(i));
+  quizPos = first < 0 ? 0 : first;
+  renderQuiz();
+  const i = el("qInput"); if (i) { i.focus({preventScroll:true}); }
+}
+function qChunkRestart(){
+  QO().forEach(idx => {
+    solved.delete(idx); attempted.delete(idx);
+    const card = deck.querySelector('.card[data-idx="' + idx + '"]');
+    if (card) { card.querySelector(".ans").value = ""; clearCard(card); }
+  });
+  quizPos = 0; renderQuiz(); updateProgress();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest && e.target.closest(".qch");
+  if (b) { qChunkGo(+b.dataset.c); return; }
+  if (e.target.id === "qNextChunk") qChunkGo(qChunk + 1);
+  else if (e.target.id === "qRestartChunk") qChunkRestart();
+});
+
 let revealAll = false;
 const el = id => document.getElementById(id);
 
 el("total").textContent = DATA.length;
 el("totalCount").textContent = DATA.length;
 el("qTotal").textContent = DATA.length;
+(function(){   /* 구간 버튼 */
+  const box = el("qChunks");
+  let s = '<span class="qch-lab">구간</span>';
+  for (let c = 1; c <= QNCH; c++) s += '<button type="button" class="qch" data-c="' + c + '"><b>' + c + '</b><small></small></button>';
+  s += '<button type="button" class="qch qch-all" data-c="0"><b>전체</b><small>' + DATA.length + '문제</small></button>';
+  box.innerHTML = s;
+})();
 el("footTotal").textContent = DATA.length;
 
 function updateProgress(){
   const pct = DATA.length ? (solved.size / DATA.length) * 100 : 0;
   doneCount.textContent = solved.size;
   progressBar.style.width = pct + "%";
+  qChunkPaint();
 }
 
 /* ================= 퀴즈 모드 ================= */
@@ -1689,21 +1756,22 @@ function qClearFeedback(){
   fb.querySelector(".mark").textContent = "";
   fb.querySelector(".msg").innerHTML = "";
 }
-function allSolved(){ return solved.size >= DATA.length; }
+function allSolved(){ return QO().every(i => solved.has(i)); }
 
 function renderQuiz(){
   clearTimeout(advanceTimer);
   if (allSolved()) { renderQuizDone(); return; }
   if (!el("qVerse")) qBody.innerHTML = savedQuizMarkup;
-  if (quizPos < 0) quizPos = order.length - 1;
-  if (quizPos >= order.length) quizPos = 0;
-  const idx = order[quizPos];
+  if (quizPos < 0) quizPos = QO().length - 1;
+  if (quizPos >= QO().length) quizPos = 0;
+  const idx = QO()[quizPos];
   const item = DATA[idx];
   const ql = el("qLink"); if (ql) { ql.innerHTML = linkHtml(item); ql.style.display = item.v ? "" : "none"; }
   el("qCat").style.display = "none";   /* 퀴즈는 소제목 없이 구절만 */
   el("qVerse").innerHTML = '<span class="qtag">' + STD + '</span>\n' + esc(stdText(item.t));   /* 시험은 표준킹제임스성경으로만 (2026-12-19) */   /* 퀴즈는 형광펜 없이 순수 구절만 (2026-11-28) */
   el("qNum").textContent = String(quizPos + 1).padStart(2, "0");
   el("qPos").textContent = quizPos + 1;
+  el("qTotal").textContent = QO().length;
   el("qInput").value = "";
   qClearFeedback();
   qPdfShow(solved.has(idx));
@@ -1712,8 +1780,17 @@ function renderQuiz(){
 }
 function renderQuizDone(){
   clearTimeout(advanceTimer);
-  const total = DATA.length;
-  qBody.innerHTML =
+  const total = QO().length;
+  const more = qChunk && qChunk < QNCH;
+  qBody.innerHTML = qChunk ?
+    '<div class="slide"><div class="done">' +
+      '<h2>' + qChunk + '구간 ' + total + ' / ' + total + ' 정답</h2>' +
+      '<p>' + (more ? '이 구간을 다 맞히셨습니다. 다음 구간으로 가 보세요.' : '마지막 구간까지 다 맞히셨습니다. 수고하셨습니다.') + '</p>' +
+      '<div class="quiz-controls" style="justify-content:center; border:0; padding:0">' +
+        (more ? '<button class="btn-peek" id="qNextChunk" type="button">' + (qChunk + 1) + '구간 풀기 →</button>' : '') +
+        '<button class="btn-peek" id="qRestartChunk" type="button">이 구간 다시 풀기</button>' +
+      '</div>' +
+    '</div></div>' :
     '<div class="slide"><div class="done">' +
       '<h2>' + total + ' / ' + total + ' 정답</h2>' +
       '<p>전부 맞히셨습니다. 수고하셨습니다.</p>' +
@@ -1722,6 +1799,7 @@ function renderQuizDone(){
       '</div>' +
     '</div></div>';
   el("qPos").textContent = total;
+  el("qTotal").textContent = total;
   updateProgress();
 }
 function renderQuizAndFocus(){
@@ -1730,19 +1808,19 @@ function renderQuizAndFocus(){
   if (i) { i.focus({preventScroll:true}); i.select(); }
 }
 function quizNext(){
-  for (let step = 1; step <= order.length; step++) {
-    const p = (quizPos + step) % order.length;
-    if (!solved.has(order[p])) { quizPos = p; renderQuizAndFocus(); return; }
+  for (let step = 1; step <= QO().length; step++) {
+    const p = (quizPos + step) % QO().length;
+    if (!solved.has(QO()[p])) { quizPos = p; renderQuizAndFocus(); return; }
   }
   renderQuizDone();
 }
-function quizPrev(){ quizPos = (quizPos - 1 + order.length) % order.length; renderQuizAndFocus(); }
-function quizSkip(){ quizPos = (quizPos + 1) % order.length; renderQuizAndFocus(); }
+function quizPrev(){ quizPos = (quizPos - 1 + QO().length) % QO().length; renderQuizAndFocus(); }
+function quizSkip(){ quizPos = (quizPos + 1) % QO().length; renderQuizAndFocus(); }
 
 function quizCheck(){
   const input = el("qInput");
   if (!input) return;
-  const idx = order[quizPos];
+  const idx = QO()[quizPos];
   const item = DATA[idx];
   if (solved.has(idx) && !input.value.trim()) { quizNext(); return; }
   const res = parseAnswer(input.value);
@@ -1783,7 +1861,7 @@ qBody.addEventListener("click", e => {
   else if (id === "qPrev") quizPrev();
   else if (id === "qSkip") quizSkip();
   else if (id === "qRestart") resetAll();
-  else if (id === "qPeek") { qSetFeedback("hint", "정답", '<span class="truth">' + answerOf(DATA[order[quizPos]]) + "</span>"); qPdfShow(true); }
+  else if (id === "qPeek") { qSetFeedback("hint", "정답", '<span class="truth">' + answerOf(DATA[QO()[quizPos]]) + "</span>"); qPdfShow(true); }
 });
 document.addEventListener("click", e => {
   if (e.target.id === "qShuffle") { shuffleOrder(); quizPos = 0; renderQuizAndFocus(); }

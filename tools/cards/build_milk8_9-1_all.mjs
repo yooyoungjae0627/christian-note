@@ -6,6 +6,7 @@ import path from "path";
 import { applyVersions } from "./versions_milk8_9-1.mjs";
 import { applyExEmphasis } from "./ex_emphasis_milk8_9-1.mjs";
 import { applyDiagrams } from "./diagrams_milk8_9-1.mjs";
+import { applyChunks } from "./chunks_milk8_9-1.mjs";
 const [,, srcHtml, data8Js, data91Js, emb8, emb91, outHtml, rangeIn, rangeOut] = process.argv;
 let h = fs.readFileSync(srcHtml, "utf8").split("\r\n").join("\n");
 const body = f => { const x = fs.readFileSync(f, "utf8").trim(); return x.slice(x.indexOf("[") + 1, x.lastIndexOf("]")).trim().replace(/,\s*$/, ""); };
@@ -213,5 +214,6 @@ h = applyVersions(h);
 h = applyExEmphasis(h);
 // 전체·개별 구조 도식 (2026-12-19)
 h = applyDiagrams(h);
+h = applyChunks(h);   // 퀴즈 20문제 구간 (2026-12-19)
 fs.writeFileSync(outHtml, h);
 console.log("written", outHtml, (fs.statSync(outHtml).size / 1048576).toFixed(2) + "MB");
