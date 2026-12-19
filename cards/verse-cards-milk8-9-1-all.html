@@ -234,13 +234,27 @@ footer.end{margin:30px 0 8px; text-align:center; font-size:11.5px; color:var(--f
 .pv-mark{position:absolute; border:3px solid #B9E86B; border-radius:6px; box-shadow:0 0 0 9999px rgba(0,0,0,.0), 0 0 18px rgba(185,232,107,.75); pointer-events:none; display:none}
 .pv-page.target .pv-mark{display:block}
 body.pv-lock{overflow:hidden}
+
+/* ============ 역본 구분 (2026-12-19): 연두 실선 = 표준킹제임스성경(시험 기준) · 회색 점선 = 슬라이드 역본(참고) ============ */
+.vb{display:block; border-radius:10px; padding:8px 14px 12px; margin:0 0 12px; white-space:pre-line}
+.vb:last-child{margin-bottom:0}
+.vb-std{border:2px solid #B9E86B; background:rgba(185,232,107,.07)}
+.vb-alt{border:2px dashed #6b717c; background:rgba(255,255,255,.025); color:var(--dim)}
+.vtag{display:inline-block; font-family:var(--sans); font-size:12px; font-weight:700; line-height:1.5; letter-spacing:0; border-radius:99px; padding:1px 10px; margin:0 0 2px; vertical-align:middle}
+.vb-std .vtag{background:#B9E86B; color:#12200E}
+.vb-alt .vtag{background:transparent; color:#c3c8d0; border:1.5px dashed #8a909a}
+.vlegend{display:inline-flex; gap:6px; align-items:center; flex-wrap:wrap}
+.vlegend .vtag{margin:0}
+.lg-std{background:#B9E86B; color:#12200E}
+.lg-alt{background:transparent; color:#c3c8d0; border:1.5px dashed #8a909a}
+.quiz .qtag{display:inline-block; font-family:var(--sans); font-size:12px; font-weight:700; line-height:1.5; color:#2f5d12; border:1.5px solid #8cc152; border-radius:99px; padding:1px 10px; margin:0 0 6px}
 </style>
 
 <header class="top">
   <div class="top-inner">
     <p class="brand">Firstfruits · 밀크 8 7년 환란 + 밀크 9-1 주의 날의 종류</p>
     <h1>밀크 8 + 밀크 9-1 구절 테스트</h1>
-    <p class="sub">원문 그대로 · <b style="color:#B9E86B">연두 형광 = 핵심</b> · 소제목은 강의 흐름 기준(정답 힌트 없음) · <b style="color:#7FBCFF">📖 = 교재 그 쪽 보기</b> · 총 <span id="total">129</span>문항</p>
+    <p class="sub">원문 그대로 · <b style="color:#B9E86B">연두 형광 = 핵심</b> · 소제목은 강의 흐름 기준(정답 힌트 없음) · <b style="color:#7FBCFF">📖 = 교재 그 쪽 보기</b> · <span class="vlegend"><span class="vtag lg-std">표준킹제임스성경 · 시험 기준</span><span class="vtag lg-alt">슬라이드 역본 · 참고</span></span> · 총 <span id="total">129</span>문항</p>
     <div class="meter">
       <span class="bar"><i id="progressBar"></i></span>
       <span class="count"><b id="doneCount">0</b> / <span id="totalCount">129</span> 맞힘</span>
@@ -1355,6 +1369,20 @@ function paintItem(item, only){
   }
   return out + esc(t.slice(pos));
 }
+const STD = "표준킹제임스성경";
+function stdText(t){
+  const k = t.indexOf("〔" + STD + "〕");
+  return k < 0 ? t : t.slice(k + STD.length + 2).replace(/^\n/, "");
+}
+function verHtml(painted){
+  const box = (std, label, body) => '<span class="vb ' + (std ? "vb-std" : "vb-alt") + '"><span class="vtag">' +
+    (std ? "✓ " + STD + " · 시험 기준" : "슬라이드 역본 · " + esc(label) + " · 참고") + '</span>\n' + body.replace(/^\n+|\n+$/g, "") + '</span>';
+  const parts = painted.split(/〔([^〕<]+)〕/);
+  if (parts.length === 1) return box(true, STD, painted);
+  let out = parts[0].trim() ? box(true, STD, parts[0]) : "";
+  for (let i = 1; i < parts.length; i += 2) out += box(parts[i] === STD, parts[i], parts[i + 1] || "");
+  return out;
+}
 function toSec(v){ return v.split(":").reduce((a, n) => a * 60 + parseInt(n, 10), 0); }
 function linkHtml(item){
   if (!item.v || typeof VIDEO === "undefined") return "";
@@ -1487,7 +1515,7 @@ function renderQuiz(){
   const item = DATA[idx];
   const ql = el("qLink"); if (ql) { ql.innerHTML = linkHtml(item); ql.style.display = item.v ? "" : "none"; }
   el("qCat").style.display = "none";   /* 퀴즈는 소제목 없이 구절만 */
-  el("qVerse").innerHTML = esc(item.t);   /* 퀴즈는 형광펜 없이 순수 구절만 (2026-11-28) */
+  el("qVerse").innerHTML = '<span class="qtag">' + STD + '</span>\n' + esc(stdText(item.t));   /* 시험은 표준킹제임스성경으로만 (2026-12-19) */   /* 퀴즈는 형광펜 없이 순수 구절만 (2026-11-28) */
   el("qNum").textContent = String(quizPos + 1).padStart(2, "0");
   el("qPos").textContent = quizPos + 1;
   el("qInput").value = "";
@@ -1587,7 +1615,7 @@ function render(){
       '<div class="slide">' +
         (item.v ? '<p class="vlink-row">' + linkHtml(item) + '</p>' : '') +
         catHtml(item) +
-        '<p class="verse">' + paintItem(item) + '</p>' +
+        '<div class="verse">' + verHtml(paintItem(item)) + '</div>' +
         (item.pg ? '<p class="pdf-row">' + pdfHtml(item, idx) + '</p>' : '') +
         exHtml(item) +
         '<div class="rule"></div>' +

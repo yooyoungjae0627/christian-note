@@ -3,6 +3,7 @@
 //   node tools/cards/build_milk8_9-1_all.mjs cards/verse-cards-milk9-23.html tools/cards/orig_milk8_all.js tools/cards/orig_milk9-1_all.js <emb8> <emb91> cards/verse-cards-milk8-9-1-all.html
 import fs from "fs";
 import path from "path";
+import { applyVersions } from "./versions_milk8_9-1.mjs";
 const [,, srcHtml, data8Js, data91Js, emb8, emb91, outHtml, rangeIn, rangeOut] = process.argv;
 let h = fs.readFileSync(srcHtml, "utf8").split("\r\n").join("\n");
 const body = f => { const x = fs.readFileSync(f, "utf8").trim(); return x.slice(x.indexOf("[") + 1, x.lastIndexOf("]")).trim().replace(/,\s*$/, ""); };
@@ -204,5 +205,7 @@ rep(`el("qVerse").innerHTML = paintItem(item, "n");   /* 퀴즈는 핵심(연두
 rep(`  return '<a class="vlink" href="' + VIDEO + '&t=' + toSec(item.v) + 's" target="_blank" rel="noopener">▶ 강의 영상 ' + esc(item.v) + '부터</a>';`,
     `  const url = item.vid ? "https://www.youtube.com/watch?v=" + item.vid : VIDEO;
   return '<a class="vlink" href="' + url + '&t=' + toSec(item.v) + 's" target="_blank" rel="noopener">▶ ' + esc(item.lec || "강의") + ' 영상 ' + esc(item.v) + '부터</a>';`);
+// 역본 구분 + 퀴즈는 표준킹제임스성경으로만 (2026-12-19)
+h = applyVersions(h);
 fs.writeFileSync(outHtml, h);
 console.log("written", outHtml, (fs.statSync(outHtml).size / 1048576).toFixed(2) + "MB");
