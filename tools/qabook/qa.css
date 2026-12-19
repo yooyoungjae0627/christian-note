@@ -10,12 +10,15 @@ a { color: inherit; text-decoration: none; }
   background: radial-gradient(ellipse 90mm 70mm at 50% 58%, rgba(232,201,131,.16), rgba(232,201,131,0) 70%),
     linear-gradient(176deg, #0f1730 0%, #1b2650 40%, #2a3560 62%, #6d5a3a 86%, #b58a3c 100%); }
 .cover .frame { position: absolute; inset: 7mm; border: .35mm solid rgba(232,201,131,.55); border-radius: 2mm; }
-.cover .head { position: absolute; top: 28mm; left: 13mm; right: 13mm; }
+.cover .head { position: absolute; top: 40mm; left: 13mm; right: 13mm; }
 .cover .ser { font-size: 8.4pt; letter-spacing: .3em; color: #f1d28e; margin-bottom: 4mm; }
 .cover h1 { margin: 0; font-size: 34pt; font-weight: 800; letter-spacing: .04em; }
 .cover .sub { margin-top: 4mm; font-size: 10pt; color: #e9ecf5; }
-.cover .qs { position: absolute; top: 88mm; left: 18mm; right: 18mm; font-size: 8.6pt; line-height: 1.9; color: #e9ecf5; }
-.cover .qs div { border-bottom: .2mm solid rgba(232,201,131,.3); padding: .6mm 0; }
+.cover .mid { position: absolute; top: 108mm; left: 0; right: 0; }
+.cover .mark { width: 26mm; height: 26mm; margin: 0 auto 7mm; border: .5mm solid rgba(232,201,131,.75); border-radius: 50%; font-size: 34pt; font-weight: 300; line-height: 25mm; color: #f1d28e; }
+.cover .cnt { font-size: 13pt; letter-spacing: .06em; color: #fff; }
+.cover .cnt b { font-size: 17pt; color: #f1d28e; margin: 0 .6mm; }
+.cover .how { margin-top: 3mm; font-size: 8.6pt; letter-spacing: .12em; color: #e9ecf5; }
 .cover .foot { position: absolute; bottom: 15mm; left: 0; right: 0; font-size: 8pt; color: #f1d28e; letter-spacing: .08em; }
 .intro, .toc { break-after: page; }
 h2 { font-size: 15pt; color: #18233f; margin: 0 0 4mm; }

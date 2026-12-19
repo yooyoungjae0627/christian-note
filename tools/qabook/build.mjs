@@ -42,7 +42,7 @@ const jumpLine = (it, js) => (it.video && js?.length ? `<p class="jump"><span>�
 const parts = [];
 parts.push(`<section class="cover"><div class="frame"></div>
 <div class="head"><div class="ser">${esc(book.series)}</div><h1>${esc(book.title)}</h1><div class="sub">${esc(book.subtitle)}</div></div>
-<div class="qs">${book.items.map((it) => `<div>${esc(it.q)}</div>`).join("")}</div>
+<div class="mid"><div class="mark">?</div><div class="cnt">질문 <b>${book.items.length}</b>가지</div><div class="how">근거 구절 · 1분 답변 · 꼬리 질문</div></div>
 <div class="foot">${esc(book.source)}</div></section>`);
 parts.push(`<section class="intro"><h2>이 책을 읽는 법</h2>${book.intro.map((p) => `<p>${esc(p)}</p>`).join("")}</section>`);
 parts.push(`<section class="toc" id="toc"><h2>차례</h2><ol>${book.items.map((it, i) => `<li><a href="#q${it.id}"><span class="n">Q${i + 1}</span>${esc(it.q)}</a></li>`).join("")}</ol></section>`);
