@@ -1,9 +1,9 @@
-// 밀크 8강 전체 카드 DATA 생성 (2026-12-19): 본문(t)은 range_milk8_all.txt 글자 그대로.
+// 밀크 8강 전체 카드 DATA 생성 (2026-12-19): 본문(t)은 범위 txt 글자 그대로 — 2026-12-19부터 range_milk8_full.txt(gen_range_milk9-1_full.mjs로 원문 전체 절 맞춤).
 // 19·20회차 45문항의 소제목·형광펜·교재 쪽은 make_data_milk8_19-20.mjs의 M을 그대로 가져오고, 새 문항만 여기 적는다.
 // 소제목 = 슬라이드 제목(story.txt @img, 숫자 든 부분만 뺌), 형광펜 = 슬라이드 글자색, 교재 쪽 = PDF 캡션 쪽 + slide_boxes 좌표.
 // 교재 설명(ex) = story.txt에서 그 슬라이드(@img) 뒤 @p 문단(다음 @img·@ch 전까지, @sec·@note 건너뜀; 비면 다음 슬라이드 묶음 것), 강조 표기 {n:…}만 벗김.
 // 영상 시각(v) = 그 슬라이드 바로 앞 @p의 끝 시각(구절 낭독 공백 바로 앞 줄).
-//   node tools/cards/make_data_milk8_all.mjs tools/cards/range_milk8_all.txt <story.txt> tools/cards/orig_milk8_all.js
+//   node tools/cards/make_data_milk8_all.mjs tools/cards/range_milk8_full.txt <story.txt> tools/cards/orig_milk8_all.js
 import fs from "fs";
 const [,, rangeTxt, storyTxt, outJs] = process.argv;
 const blocks = fs.readFileSync(rangeTxt, "utf8").replace(/\r/g, "").trim().split(/\n\n+/);
