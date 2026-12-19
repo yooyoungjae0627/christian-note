@@ -10,7 +10,8 @@ const tag = (b, t) => b.split("\n{").join("\n{" + t).replace(/^\{/, "{" + t);
 const d8 = tag(body(data8Js), 'lec:"밀크 8강", ');
 const d91 = tag(body(data91Js), 'lec:"밀크 9-1강", pd:"q", ');
 // 중복 구절 쳐내기 (사용자 지시 2026-12-19 「중복되는 구절은 쳐내는 거다」)
-// 한 문항의 구절이 다른 문항에 전부 들어 있으면 그 문항을 뺀다(같으면 뒤쪽을 뺀다). 구절 하나도 잃지 않는다.
+// 중복 = 구절뿐 아니라 PPT 내용(교재 설명 ex)까지 같은 것 (사용자 확인 2026-12-19 「ppt 내용까지 겹치는거」).
+// 한 문항의 구절이 다른 문항에 전부 들어 있고 설명까지 같을 때만 뺀다. 구절만 겹치고 슬라이드가 다르면 둘 다 둔다.
 const items = [...d8.split(/\n\s*\n(?=\{)/), ...d91.split(/\n\s*\n(?=\{)/)].map(x => x.trim().replace(/,\s*$/, ""));
 const blocks = fs.readFileSync(rangeIn, "utf8").split(/\r?\n(?=\d+\. )/).map(x => x.trim()).filter(Boolean);
 if (blocks.length !== items.length) throw new Error("범위 " + blocks.length + " ≠ 문항 " + items.length);
@@ -21,8 +22,9 @@ const vs = blocks.map(b => {
   return set;
 });
 const sub = (A, B) => [...A].every(x => B.has(x));
+const exOf = x => (x.match(/\bex:"((?:[^"\\]|\\.)*)"/) || [])[1] || "";
 const drop = new Set();
-vs.forEach((A, i) => vs.forEach((B, j) => { if (i !== j && !drop.has(j) && sub(A, B) && (A.size < B.size || i > j)) drop.add(i); }));
+vs.forEach((A, i) => vs.forEach((B, j) => { if (i !== j && !drop.has(j) && sub(A, B) && exOf(items[i]) === exOf(items[j]) && (A.size < B.size || i > j)) drop.add(i); }));
 const keep = items.map((_, i) => i).filter(i => !drop.has(i));
 console.log("중복 제거:", [...drop].map(i => blocks[i].split("\n")[0]).join(" | "));
 if (rangeOut) fs.writeFileSync(rangeOut, keep.map((i, k) => blocks[i].replace(/^\d+\./, (k + 1) + ".")).join("\n\n") + "\n");
