@@ -32,9 +32,10 @@ DATA.forEach((it, i) => {
   const forb = /바울|13통|53권|할례자|\d/;
   if (!it.cat) bad(`${i+1} 소제목 없음`);
   const catChk = it.cat.split("창세 전").join("").split("남 유다").join("");  // 「남 유다의 멸망」(밀크 8강 슬라이드 제목) — 남 유다=나라 이름, 유다서 아님 (19·20회차)  // 「창세 전 그리스도」(밀크 10강 슬라이드 제목) — '창세 전'=창조 이전, 책 이름 아님 (25회차)
-  if (forb.test(it.cat) || books.some(b => catChk.includes(b) && b.length >= 2 && !["아가","에스","전도","나훔","미가","요한","사도","로마"].includes(b) || catChk.includes(it.b))) bad(`${i+1} 소제목 힌트: ${it.cat}`);
+  const catNum = it.cat.replace(/주의 날 [12]/g, "주의 날");  // 「주의 날 1·2」 구분 번호는 허용(정책 §2, 2026-11-15)
+  if (forb.test(catNum) || books.some(b => catChk.includes(b) && b.length >= 2 && !["아가","에스","전도","나훔","미가","요한","사도","로마"].includes(b) || catChk.includes(it.b))) bad(`${i+1} 소제목 힌트: ${it.cat}`);
   for (const u of it.u || []) if (/바울|13통|53권|할례자/.test(u) || Object.keys(ALIAS).some(b => u.includes(b))) bad(`${i+1} u 힌트: ${u}`);
-  if (!it.pg || !h.includes(`id="pv${it.pg.p}"`)) bad(`${i+1} 교재 쪽 없음`);
+  if (!it.pg || !h.includes(`id="${it.pd || "pv"}${it.pg.p}"`)) bad(`${i+1} 교재 쪽 없음`);
 });
 for (const id of ["total","totalCount","qTotal","footTotal"]) {
   const m = h.match(new RegExp('id="' + id + '">([0-9]+)<'));
