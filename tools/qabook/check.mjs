@@ -25,7 +25,7 @@ for (const it of book.items) {
   const text = files.map((f) => { const p = path.join(MB, f); if (!fs.existsSync(p)) { bad.push(`${tag}: 스크립트 없음 ${f}`); return ""; } return fs.readFileSync(p, "utf8"); });
   const hasTs = (t) => {
     nTs++;
-    const m = t.match(/^(?:(\d)편 )?(\d+:\d\d)$/);
+    const m = t.match(/^(?:(\d)편 )?((?:\d+:)?\d+:\d\d)$/);
     if (!m) return bad.push(`${tag}: 시각 형식 이상 ${t}`);
     const body = files.length > 1 ? text[(+m[1] || 1) - 1] : text[0];
     if (!body.includes(`\n- ${m[2]} `) && !body.includes(`\n- [${m[2]}](`)) bad.push(`${tag}: 스크립트에 없는 시각 ${t}`);
