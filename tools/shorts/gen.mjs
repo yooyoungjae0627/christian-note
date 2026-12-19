@@ -30,7 +30,7 @@ for (const it of items) {
   const lines = [];
   for (const e of it.events || []) { if (!e.segs || e.aAppend) continue; const text = e.segs.map((s) => s.utf8).join("").replace(/\s+/g, " ").trim(); if (!text) continue; const s = Math.floor(e.tStartMs / 1000); lines.push({ s, text }); }
   const date = it.pub ? it.pub.slice(0, 10) : "?";
-  const trackName = it.pending ? "받는 중 (2026-11-27 YouTube 자막 요청 차단으로 아직 못 받음)" : it.track ? (it.track.kind === "asr" ? "한국어 (자동 생성됨)" : "한국어 (업로드 자막)") : "자막 없음";
+  const trackName = it.pending ? "받는 중 (YouTube 자막 요청 차단으로 아직 못 받음 — 2026-11-27·2026-12-20)" : it.track ? (it.track.kind === "asr" ? "한국어 (자동 생성됨)" : "한국어 (업로드 자막)") : "자막 없음";
   const src = lines.length ? source(lines.map((l) => l.text)) : null;
   if (lines.length) { withScript++; totalLines += lines.length; }
   const md = [`# 쇼츠 ${num}. ${title}`, "", "| 항목 | 내용 |", "|---|---|",
@@ -38,7 +38,7 @@ for (const it of items) {
     `| 영상 | [https://youtube.com/shorts/${it.id}](https://youtube.com/shorts/${it.id}) · 길이 ${it.length ? fmt(it.length) : "?"} |`, `| 원 제목 | ${it.title.replace(/\|/g, "\|")} |`,
     `| 자막 트랙 | ${trackName} |`, `| 스크립트 | ${lines.length ? `${lines.length}줄 · 마지막 ${fmt(lines.at(-1).s)}` : "없음"} |`,
     `| 본 강의(기계 대조) | ${src ? `[${src.f.title.replace(/^#?\s*/, "")}](${src.f.rel}) [${src.l.t}](${src.l.url}) 부근 · 일치 ${Math.round(src.sc * 100)}%` : "찾지 못함 (메모리 뱅크에 없는 강의이거나 쇼츠 전용 영상)"} |`, "",
-    `> YouTube가 내보내는 자막 글자를 2026-11-27에 그대로 옮긴 원문입니다(대부분 자동 생성 — 오인식을 고치지 않았습니다).`,
+    `> YouTube가 내보내는 자막 글자를 그대로 옮긴(2026-11-27 수집, 받지 못했던 편은 2026-12-20에 채움) 원문입니다(대부분 자동 생성 — 오인식을 고치지 않았습니다).`,
     `> 각 줄의 시각을 누르면 그 구간부터 영상이 재생됩니다. 성경 해석·교재 집필에 쓸 때는 [성경 해석 지침](../../../docs/policy/성경해석_지침.md)을 따르고, 가능하면 「본 강의」 원본의 같은 대목을 함께 확인합니다.`, "",
     "## 영상 설명", "", ...(it.desc ? it.desc.split("\n").map((l) => `> ${l}`) : ["> (없음)"]), "", "## 스크립트", "",
     ...(lines.length ? lines.map((l) => `- [${fmt(l.s)}](https://youtu.be/${it.id}?t=${l.s}) ${l.text}`) : [it.pending ? "(아직 받지 못함 — 다음 수집 때 채운다)" : "(자막 없음)"]), ""];

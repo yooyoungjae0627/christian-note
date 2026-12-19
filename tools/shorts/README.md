@@ -10,3 +10,5 @@
 6. `node readme.mjs <같은 폴더> <편수> <스크립트 편수> <줄 수> <본 강의 연결 수>` — 메모리 뱅크 README 갱신. 숫자는 gen.mjs 출력 그대로.
 
 2026-11-27 수집 때는 41편째부터 YouTube가 자막 요청을 막아(429, 브라우저 플레이어도 「자막 사용 불가」) 162편이 「받는 중」으로 남았다. 차단이 풀린 뒤 3~6을 다시 돌리면 채워진다.
+
+2026-12-20에는 3 대신 yt-dlp(`--skip-download --write-auto-subs --write-subs --sub-langs "ko.*,ko" --sub-format json3 --write-info-json --sleep-requests 1`)로 211편의 자막을 받았다. 받은 json3·info.json을 `data/<ID>.json` 형식(업로드 자막이 있으면 그것, 없으면 ko-orig 자동 자막)으로 옮기고, 이미 스크립트가 있던 편은 메모리 뱅크의 줄을 그대로 다시 넣고 번호가 바뀌지 않도록 `pub`을 「날짜T기존 번호」로 두어 5를 돌렸다.
