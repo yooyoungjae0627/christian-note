@@ -1,8 +1,10 @@
 // 밀크 8 + 9-1 카드: 퀴즈를 20문제씩 구간으로 나눈다 (사용자 지시 2026-12-19
 // 「20문제씩 6덩이로 쪼개줘 버튼1,2,3,4,5,6, 누르면 해당 구간 문제들이 출제가 되고 / 6은 29문제 겠지」)
 //   - 구간 = 강의 순서(DATA 순서) 기준 20문제씩. 나머지는 마지막 구간에 붙인다(129 → 20·20·20·20·20·29).
-//   - 퀴즈만 구간을 따른다. 전체 목록·채점은 그대로 129문제. 「순서 섞기」는 구간 안에서 섞인다.
-//   - 「전체」 버튼으로 129문제 모드로 돌아간다. 처음 열면 1구간.
+//   - 「순서 섞기」는 구간 안에서 섞인다.
+//   - 「전체」 버튼은 두지 않는다(사용자 지시 2026-12-20 「버튼 전체는 빼라 퀴즈모드던 뭐던」). 처음 열면 1구간.
+//   - 전체 구절 목록도 같은 구간 버튼 1~6으로 나눠 보인다(2026-12-20 「전체 구절 목록도 1~6단계로 버튼」).
+//     목록 구간은 퀴즈 구간과 따로 고른다. 아래 「구간 채점」은 지금 보이는 목록 구간만 채점한다.
 // build_milk8_9-1_all.mjs가 import해서 쓰고, 이미 만든 HTML에 덧입힐 수도 있다:
 //   node tools/cards/chunks_milk8_9-1.mjs cards/verse-cards-milk8-9-1-all.html
 import fs from "fs";
@@ -22,14 +24,16 @@ const CSS = `
 .qch.on{background:linear-gradient(180deg, rgba(216,179,107,.28), rgba(216,179,107,.10)); border-color:var(--gold); box-shadow:0 0 0 1px rgba(216,179,107,.35)}
 .qch.on b{color:var(--gold)}
 .qch.full small{color:#9BE07A}
-.qch-all b{font-size:14px}
+.lchunks{margin:0 0 14px}
 `;
 
 const JS_STATE = `
 /* ---------- 퀴즈 구간 (2026-12-19 「20문제씩 6덩이로」) — 강의 순서 기준, 나머지는 마지막 구간 ---------- */
 const QCH = ${CHUNK};
 const QNCH = Math.max(1, Math.floor(DATA.length / QCH));
-let qChunk = 1;   /* 0 = 전체 */
+let qChunk = 1;
+let lChunk = 1;   /* 목록 구간 */
+function qChOf(i){ return Math.min(QNCH, Math.floor(i / QCH) + 1); }
 function qRange(c){ const s = (c - 1) * QCH; return [s, c === QNCH ? DATA.length : s + QCH]; }
 function QO(){
   if (!qChunk) return order;
@@ -37,16 +41,23 @@ function QO(){
   return order.filter(i => i >= s && i < e);
 }
 function qChunkPaint(){
-  const box = document.getElementById("qChunks"); if (!box) return;
+  [["qChunks", qChunk], ["lChunks", lChunk]].forEach(([id, cur]) => {
+  const box = document.getElementById(id); if (!box) return;
   box.querySelectorAll(".qch").forEach(b => {
     const c = +b.dataset.c;
-    b.classList.toggle("on", c === qChunk);
-    if (!c) return;
+    b.classList.toggle("on", c === cur);
     const [s, e] = qRange(c);
     let n = 0; for (let i = s; i < e; i++) if (solved.has(i)) n++;
     b.querySelector("small").textContent = n ? n + " / " + (e - s) + " 맞힘" : (s + 1) + "–" + e;
     b.classList.toggle("full", n === e - s);
   });
+  });
+}
+function lChunkGo(c){
+  lChunk = c;
+  deck.dataset.ch = c;
+  qChunkPaint();
+  const sb = document.getElementById("scoreBox"); if (sb) sb.classList.remove("show");
 }
 function qChunkGo(c){
   qChunk = c;
@@ -66,7 +77,11 @@ function qChunkRestart(){
 }
 document.addEventListener("click", e => {
   const b = e.target.closest && e.target.closest(".qch");
-  if (b) { qChunkGo(+b.dataset.c); return; }
+  if (b) {
+    if (b.closest("#lChunks")) { lChunkGo(+b.dataset.c); document.querySelector(".list-head").scrollIntoView({block:"start"}); }
+    else qChunkGo(+b.dataset.c);
+    return;
+  }
   if (e.target.id === "qNextChunk") qChunkGo(qChunk + 1);
   else if (e.target.id === "qRestartChunk") qChunkRestart();
 });
@@ -77,15 +92,27 @@ export function applyChunks(h) {
   rep("</style>", CSS + "</style>");
   // 버튼 줄 (퀴즈 머리 아래)
   rep(`<div id="quizBody">`, `<div class="qchunks" id="qChunks"><span class="qch-lab">구간</span></div>\n    <div id="quizBody">`);
+  rep(`  <ol class="deck" id="deck"></ol>`, `  <div class="qchunks lchunks" id="lChunks"><span class="qch-lab">구간</span></div>\n  <ol class="deck" id="deck" data-ch="1"></ol>`);
+  // 목록: 지금 구간만 보이게
+  let hide = ""; for (let c = 1; c <= 9; c++) hide += `.deck[data-ch="${c}"] > .card:not([data-ch="${c}"]){display:none}\n`;
+  rep("</style>", hide + "</style>");
+  rep(`li.dataset.idx = idx;`, `li.dataset.idx = idx;\n    li.dataset.ch = qChOf(idx);`);
+  // 채점: 보이는 구간만
+  rep(`<button class="b-grade" id="btnGrade" type="button">전체 채점</button>`, `<button class="b-grade" id="btnGrade" type="button">구간 채점</button>`);
+  rep(`  let right = 0, blank = 0;
+  [...deck.children].forEach(c => {`, `  let right = 0, blank = 0;
+  const GC = [...deck.children].filter(c => +c.dataset.ch === lChunk), GN = GC.length;
+  GC.forEach(c => {`);
+  rep(`  let msg = '<b>' + right + '</b> / ' + DATA.length + ' 정답';`, `  let msg = lChunk + '구간 · <b>' + right + '</b> / ' + GN + ' 정답';`);
+  rep(`Math.round((right / DATA.length) * 100)`, `Math.round((right / GN) * 100)`);
   rep(`let order = DATA.map((_, i) => i);`, `let order = DATA.map((_, i) => i);` + JS_STATE);
   rep(`el("qTotal").textContent = DATA.length;`,
       `el("qTotal").textContent = DATA.length;
 (function(){   /* 구간 버튼 */
-  const box = el("qChunks");
   let s = '<span class="qch-lab">구간</span>';
   for (let c = 1; c <= QNCH; c++) s += '<button type="button" class="qch" data-c="' + c + '"><b>' + c + '</b><small></small></button>';
-  s += '<button type="button" class="qch qch-all" data-c="0"><b>전체</b><small>' + DATA.length + '문제</small></button>';
-  box.innerHTML = s;
+  el("qChunks").innerHTML = s;
+  el("lChunks").innerHTML = s;
 })();`);
   // 퀴즈 함수들: order → QO() (퀴즈 구역 안에서만)
   const a = h.indexOf("function qPdfShow(");
