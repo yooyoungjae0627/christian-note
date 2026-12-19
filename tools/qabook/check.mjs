@@ -28,7 +28,7 @@ for (const it of book.items) {
     const m = t.match(/^(?:(\d)편 )?(\d+:\d\d)$/);
     if (!m) return bad.push(`${tag}: 시각 형식 이상 ${t}`);
     const body = files.length > 1 ? text[(+m[1] || 1) - 1] : text[0];
-    if (!body.includes(`\n- ${m[2]} `)) bad.push(`${tag}: 스크립트에 없는 시각 ${t}`);
+    if (!body.includes(`\n- ${m[2]} `) && !body.includes(`\n- [${m[2]}](`)) bad.push(`${tag}: 스크립트에 없는 시각 ${t}`);
   };
   const checkV = async (v) => {
     const ref = typeof v === "string" ? v : v.ref;
@@ -50,7 +50,11 @@ for (const it of book.items) {
   if (L < 260 || L > 480) bad.push(`${tag}: 답변 분량 ${L}자(260~480)`);
   if (!it.verses?.length || it.verses.length > 4) bad.push(`${tag}: 근거 구절 수 ${it.verses?.length}`);
   if (!it.ts?.length) bad.push(`${tag}: 근거 시각 없음`);
-  if (/https?:|youtu/.test(JSON.stringify(it))) bad.push(`${tag}: 링크가 들어 있음(링크를 받지 않음)`);
+  if (/https?:|youtu/.test(JSON.stringify(it))) bad.push(`${tag}: 원고에 주소가 들어 있음(영상은 video 칸에 ID만)`);
+  const js = [...(it.jumps || []), ...(it.tails || []).flatMap((t) => t.jumps || [])];
+  if (js.length && !it.video) bad.push(`${tag}: 구간 점프가 있는데 영상 ID(video)가 없음 — 링크를 받은 질문만`);
+  if (it.video && !text[0].includes(`youtu.be/${it.video}`)) bad.push(`${tag}: 스크립트의 영상과 video가 다름`);
+  for (const j of js) { hasTs(j.t); if (!j.label) bad.push(`${tag}: 구간 점프 이름 없음 ${j.t}`); }
   for (const v of it.verses) await checkV(v);
   it.ts.forEach(hasTs);
   if (it.concept) { for (const v of it.concept.verses) await checkV(v); it.concept.ts.forEach(hasTs); }

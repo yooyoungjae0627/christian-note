@@ -41,3 +41,8 @@ h3 { font-size: 10.5pt; color: #fff; background: #18233f; display: inline-block;
 .e1, .e2, .e3 { font-weight: 700; color: #111; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .e2 { background: linear-gradient(#b58a3c, #b58a3c) left bottom / 100% .35mm no-repeat; padding-bottom: .3mm; }
 .e3 { background: linear-gradient(#b58a3c, #b58a3c) left bottom / 100% .35mm no-repeat; background-color: #fff3a0; padding-bottom: .3mm; }
+/* 영상 구간 점프(링크를 받은 질문만) */
+.jump { margin: 2mm 0 0; font-size: 8pt; line-height: 1.9; color: #6b6b6b; }
+.jump span { font-weight: 700; color: #18233f; margin-right: 2mm; }
+.jump a { display: inline-block; margin: 0 2.2mm .6mm 0; padding: 0 2mm; border: .3mm solid #b58a3c; border-radius: 1.6mm; color: #18233f; text-decoration: none; }
+.jump a i { font-style: normal; color: #b58a3c; margin-left: .8mm; }

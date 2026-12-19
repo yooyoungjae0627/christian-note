@@ -17,11 +17,15 @@ const doc = mupdf.Document.openDocument(fs.readFileSync(pdf), "application/pdf")
 const N = doc.countPages();
 const bad = [];
 let text = "", internal = 0, external = 0, brokenLinks = 0;
+// 바깥 링크는 링크를 받은 질문의 구간 점프만 허용한다(원고 video + jumps)
+const secOf = (t) => t.split(":").reduce((a, x) => a * 60 + +x, 0);
+const allowed = new Set(book.items.filter((it) => it.video).flatMap((it) => [...(it.jumps || []), ...(it.tails || []).flatMap((t) => t.jumps || [])].map((j) => `https://youtu.be/${it.video}?t=${secOf(j.t)}`)));
+const got = new Set();
 for (let i = 0; i < N; i++) {
   const page = doc.loadPage(i);
   const st = page.toStructuredText(); text += st.asText() + "\n"; st.destroy();
   for (const l of page.getLinks()) {
-    if (l.isExternal()) { external++; bad.push(`${i + 1}쪽: 바깥 링크 ${l.getURI()}`); }
+    if (l.isExternal()) { external++; const u = l.getURI(); if (!allowed.has(u)) bad.push(`${i + 1}쪽: 원고에 없는 바깥 링크 ${u}`); else got.add(u); }
     else { internal++; const r = doc.resolveLink(l.getURI()); if (r == null || r < 0) brokenLinks++; }
   }
   if (pngDir) { fs.mkdirSync(pngDir, { recursive: true }); const pm = page.toPixmap(mupdf.Matrix.scale(1, 1), mupdf.ColorSpace.DeviceRGB); fs.writeFileSync(path.join(pngDir, `p${String(i + 1).padStart(2, "0")}.png`), pm.asPNG()); pm.destroy(); }
@@ -43,6 +47,7 @@ for (const it of book.items) {
     }
   }
 }
+for (const u of allowed) if (!got.has(u)) bad.push(`구간 점프 링크가 PDF에 없음 ${u}`);
 if (internal < book.items.length * 2) bad.push(`차례·「차례로」 링크가 모자람 ${internal}`);
 if (brokenLinks) bad.push(`이동하지 않는 내부 링크 ${brokenLinks}개`);
 if (/youtu|https?:\/\//.test(text)) bad.push("PDF 글자에 링크 주소가 있음");

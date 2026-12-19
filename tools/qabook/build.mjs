@@ -35,6 +35,9 @@ async function verseBox(v) {
 }
 // 강의 근거 분:초는 책에 찍지 않는다(사용자 지시 2026-12-19 「강의 근거 표기 다빼버리라고」). 원고의 ts는 검사용으로만 남긴다.
 const tsLine = () => "";
+// 영상 구간 점프는 사용자가 링크를 준 질문에만(2026-12-19 「이거는 링크가 있으니까 핵심 근거 부분 구간 점프해도 된다」): it.video + jumps[{t,label}]
+const sec = (t) => t.split(":").reduce((a, x) => a * 60 + +x, 0);
+const jumpLine = (it, js) => (it.video && js?.length ? `<p class="jump"><span>▶ 영상으로 보기</span>${js.map((j) => `<a href="https://youtu.be/${it.video}?t=${sec(j.t)}">${esc(j.label)} <i>${j.t}</i></a>`).join("")}</p>` : "");
 
 const parts = [];
 parts.push(`<section class="cover"><div class="frame"></div>
@@ -52,11 +55,11 @@ for (const [i, it] of book.items.entries()) {
   }
   h += `<h3>핵심 근거 구절</h3>`;
   for (const v of it.verses) h += await verseBox(v);
-  h += `<h3>1분 답변</h3><div class="ans">${it.answer.split("\n").map((p) => `<p>${fmt(p)}</p>`).join("")}</div>${tsLine(it.ts)}`;
+  h += `<h3>1분 답변</h3><div class="ans">${it.answer.split("\n").map((p) => `<p>${fmt(p)}</p>`).join("")}</div>${tsLine(it.ts)}${jumpLine(it, it.jumps)}`;
   if (it.tails?.length) {
     h += `<h3>꼬리 질문</h3>`;
     for (const t of it.tails) {
-      h += `<div class="tail"><p class="tq">Q. ${esc(t.q)}</p><p class="ta">${fmt(t.a)}</p>${tsLine(t.ts)}`;
+      h += `<div class="tail"><p class="tq">Q. ${esc(t.q)}</p><p class="ta">${fmt(t.a)}</p>${tsLine(t.ts)}${jumpLine(it, t.jumps)}`;
       for (const r of t.verses || []) h += await verseBox(typeof r === "string" ? { ref: r } : r);
       h += `</div>`;
     }
