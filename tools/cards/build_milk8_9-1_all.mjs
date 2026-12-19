@@ -5,6 +5,7 @@ import fs from "fs";
 import path from "path";
 import { applyVersions } from "./versions_milk8_9-1.mjs";
 import { applyExEmphasis } from "./ex_emphasis_milk8_9-1.mjs";
+import { applyDiagrams } from "./diagrams_milk8_9-1.mjs";
 const [,, srcHtml, data8Js, data91Js, emb8, emb91, outHtml, rangeIn, rangeOut] = process.argv;
 let h = fs.readFileSync(srcHtml, "utf8").split("\r\n").join("\n");
 const body = f => { const x = fs.readFileSync(f, "utf8").trim(); return x.slice(x.indexOf("[") + 1, x.lastIndexOf("]")).trim().replace(/,\s*$/, ""); };
@@ -210,5 +211,7 @@ rep(`  return '<a class="vlink" href="' + VIDEO + '&t=' + toSec(item.v) + 's" ta
 h = applyVersions(h);
 // 교재 설명 크게 + 교재 강조 (2026-12-19)
 h = applyExEmphasis(h);
+// 전체·개별 구조 도식 (2026-12-19)
+h = applyDiagrams(h);
 fs.writeFileSync(outHtml, h);
 console.log("written", outHtml, (fs.statSync(outHtml).size / 1048576).toFixed(2) + "MB");
