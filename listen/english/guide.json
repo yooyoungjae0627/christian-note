@@ -1,0 +1,3032 @@
+[
+ {
+  "unit": 1,
+  "title": "천지창조",
+  "grammar": [
+   [
+    {
+     "name": "In the beginning",
+     "text": "‘처음에, 맨 처음에’. in the + 때를 나타내는 명사는 ‘~에’입니다. 예: in the morning(아침에)."
+    },
+    {
+     "name": "동사 + -ed(과거)",
+     "text": "create(창조하다) → created(창조했다). 규칙동사는 끝에 -ed를 붙여 지난 일을 말합니다."
+    }
+   ],
+   [
+    {
+     "name": "was + 동사-ing",
+     "text": "‘~하고 있었다’(과거진행). was hovering = 감돌고 있었다. 지난 때에 계속되던 일을 말합니다."
+    },
+    {
+     "name": "-less(~이 없는)",
+     "text": "명사 뒤에 -less를 붙이면 ‘~이 없는’이 됩니다. form(형체) → formless(형체가 없는)."
+    }
+   ],
+   [
+    {
+     "name": "Let there be ~",
+     "text": "‘~이 있으라, ~이 있게 하라’. let은 ‘~하게 하다’라는 뜻입니다."
+    },
+    {
+     "name": "there was ~",
+     "text": "‘~이 있었다’. there is(있다)의 과거입니다. There was light. = 빛이 있었다."
+    }
+   ],
+   [
+    {
+     "name": "call + A + B",
+     "text": "‘A를 B라고 부르다’. called the expanse sky = 궁창을 하늘이라 불렀다."
+    },
+    {
+     "name": "서수 second",
+     "text": "순서를 말하는 말입니다. first(첫째), second(둘째), third(셋째)."
+    }
+   ],
+   [
+    {
+     "name": "let + 명사 + 동사원형",
+     "text": "‘(명사)가 ~하게 하라’. let the dry land appear = 마른 땅이 드러나게 하라."
+    },
+    {
+     "name": "be + 과거분사(수동)",
+     "text": "‘~되다’. gather(모으다) → be gathered(모이다, 모아지다)."
+    }
+   ],
+   [
+    {
+     "name": "비교급 greater / lesser",
+     "text": "great(큰) → greater(더 큰), less(적은) → lesser(더 작은). 두 가지를 견줄 때 씁니다."
+    },
+    {
+     "name": "명사 + to + 동사",
+     "text": "‘~할 (명사)’. light to rule the day = 낮을 다스릴 빛."
+    }
+   ],
+   [
+    {
+     "name": "동사-ing(~하면서)",
+     "text": "saying = 말하면서. 앞의 동작과 함께 일어나는 일을 덧붙입니다."
+    },
+    {
+     "name": "Be + 형용사(명령)",
+     "text": "‘~하여라’. Be fruitful. = 열매를 많이 맺어라. 일상에서는 Be careful.(조심해)처럼 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "one's own + 명사",
+     "text": "‘자기 자신의 ~’. his own image = 그분 자신의 형상. own이 ‘자기의’를 힘주어 말합니다."
+    },
+    {
+     "name": "앞으로 나온 말",
+     "text": "male and female he created them은 he created them male and female에서 male and female을 앞으로 내어 힘주어 말한 꼴입니다."
+    }
+   ],
+   [
+    {
+     "name": "had + 과거분사",
+     "text": "‘(그보다 먼저) ~했었다’. had made = (본 때보다 앞서) 만들었던."
+    },
+    {
+     "name": "everything that ~",
+     "text": "‘~한 모든 것’. that 뒤의 말이 앞의 everything을 꾸밉니다."
+    }
+   ],
+   [
+    {
+     "name": "on + 날",
+     "text": "날이나 요일 앞에는 on을 씁니다. on the seventh day(일곱째 날에), on Sunday(일요일에)."
+    },
+    {
+     "name": "명사 + which ~",
+     "text": "‘~한 (명사)’. his work which he had done = 그분이 하신 일. which 뒤의 말이 앞 명사를 꾸밉니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 2,
+  "title": "아담과 이브",
+  "grammar": [
+   [
+    {
+     "name": "go up",
+     "text": "‘올라가다’. go–went. went up = 올라갔다. 예: Prices went up.(값이 올랐다)"
+    },
+    {
+     "name": "whole",
+     "text": "‘전체의, 온’. the whole surface = 온 표면. the whole day = 하루 종일."
+    }
+   ],
+   [
+    {
+     "name": "form A from B",
+     "text": "‘B로 A를 빚다(만들다)’. formed man from the dust = 흙으로 사람을 지으셨다."
+    },
+    {
+     "name": "become",
+     "text": "‘~이 되다’. become–became. 예: She became a teacher.(그녀는 선생님이 되었다)"
+    }
+   ],
+   [
+    {
+     "name": "whom",
+     "text": "앞의 사람을 꾸미는 말입니다. the man whom he had formed = 그가 지으신 사람."
+    },
+    {
+     "name": "had + 과거분사",
+     "text": "‘(그보다 앞서 이미) ~했었다’. had formed = (앞서) 지으셨던."
+    }
+   ],
+   [
+    {
+     "name": "A and B are ~",
+     "text": "주어가 두 개(Bdellium and onyx stone)라서 is가 아니라 are를 씁니다."
+    },
+    {
+     "name": "the + 명사 + of ~",
+     "text": "‘~의 …’. the gold of that land = 그 땅의 금."
+    }
+   ],
+   [
+    {
+     "name": "to + 동사(목적)",
+     "text": "‘~하도록, ~하려고’. to cultivate and keep it = 그곳을 경작하고 지키도록."
+    },
+    {
+     "name": "keep",
+     "text": "‘지키다, 돌보다, 유지하다’. 예: keep a promise(약속을 지키다)."
+    }
+   ],
+   [
+    {
+     "name": "It is ~ for 사람 to ~",
+     "text": "‘(사람)이 ~하는 것은 …하다’. It is not good for the man to be alone = 사람이 혼자 있는 것은 좋지 않다."
+    },
+    {
+     "name": "make + 사람 + 물건",
+     "text": "‘누구에게 무엇을 만들어 주다’. make him a helper = 그에게 돕는 자를 만들어 주다."
+    }
+   ],
+   [
+    {
+     "name": "which — 물건을 꾸밈",
+     "text": "the rib which he had taken = 그가 취하신 갈비뼈. 사람에는 who·whom, 물건에는 which를 씁니다."
+    },
+    {
+     "name": "bring + 사람 + to ~",
+     "text": "‘~을 …에게 데려오다’. brought her to the man = 그녀를 그 남자에게 데려왔다."
+    }
+   ],
+   [
+    {
+     "name": "therefore",
+     "text": "‘그러므로, 그래서’. 앞 이야기의 결과를 말할 때 문장 맨 앞에 씁니다."
+    },
+    {
+     "name": "will + 동사",
+     "text": "‘~할 것이다’. will leave = 떠날 것이다, will be = 될 것이다."
+    }
+   ],
+   [
+    {
+     "name": "may",
+     "text": "‘~해도 된다(허락)’. We may eat = 우리는 먹어도 된다. 예: May I come in?(들어가도 될까요?)"
+    },
+    {
+     "name": "say to + 사람",
+     "text": "‘~에게 말하다’. said to the serpent = 뱀에게 말했다. say–said."
+    }
+   ],
+   [
+    {
+     "name": "see that ~",
+     "text": "‘~라는 것을 보다(알다)’. saw that the tree was good = 나무가 좋다는 것을 보았다."
+    },
+    {
+     "name": "good for ~",
+     "text": "‘~에 좋은’. good for food = 먹기에 좋은. 예: Walking is good for you.(걷기는 몸에 좋다)"
+    }
+   ],
+   [
+    {
+     "name": "call to ~",
+     "text": "‘~을 (소리쳐) 부르다’. called to the man = 그 사람을 부르셨다."
+    },
+    {
+     "name": "Where are you?",
+     "text": "‘어디에 있어?’ where(어디) + be동사. 전화로도 자주 묻는 말입니다."
+    }
+   ],
+   [
+    {
+     "name": "shall",
+     "text": "‘~할 것이다’. 옛 영어에서 정해진 일을 말할 때 자주 씁니다. you shall eat = 너는 먹을 것이다."
+    },
+    {
+     "name": "all the days of ~",
+     "text": "‘~의 모든 날 동안’. all the days of your life = 평생."
+    }
+   ],
+   [
+    {
+     "name": "between A and B",
+     "text": "‘A와 B 사이에’. between you and the woman = 너와 여자 사이에."
+    },
+    {
+     "name": "your · her",
+     "text": "your(너의), her(그녀의)는 명사 앞에서 ‘누구의’를 나타냅니다. your offspring = 너의 씨(자손)."
+    }
+   ],
+   [
+    {
+     "name": "형용사 + -ly",
+     "text": "great(큰)에 -ly를 붙이면 greatly(크게)처럼 동사를 꾸미는 말(부사)이 됩니다."
+    },
+    {
+     "name": "in pain",
+     "text": "‘고통 가운데, 아파하며’. in + 상태를 나타내는 명사 = ~한 상태로."
+    }
+   ],
+   [
+    {
+     "name": "by ~ (수단)",
+     "text": "‘~으로, ~에 의해’. by the sweat of your face = 얼굴의 땀으로."
+    },
+    {
+     "name": "until",
+     "text": "‘~할 때까지’. until you return = 네가 돌아갈 때까지."
+    }
+   ],
+   [
+    {
+     "name": "make A for B",
+     "text": "‘B를 위해 A를 만들다’. made garments for Adam = 아담을 위해 옷을 만들었다."
+    },
+    {
+     "name": "clothe",
+     "text": "‘옷을 입히다’. cloth(천), clothes(옷), clothe(입히다) — 비슷하지만 다른 말입니다."
+    }
+   ],
+   [
+    {
+     "name": "send out",
+     "text": "‘내보내다’. send–sent. sent him out = 그를 내보냈다."
+    },
+    {
+     "name": "was + 과거분사(수동)",
+     "text": "‘~되었다’. he was taken = 그가 취해졌다. from which는 ‘그 땅에서’를 가리킵니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 3,
+  "title": "카인과 아벨",
+  "grammar": [
+   [
+    {
+     "name": "명사's (~의)",
+     "text": "사람 이름 뒤에 ’s를 붙이면 ‘~의’가 됩니다. Cain’s brother = 카인의 동생."
+    },
+    {
+     "name": "동사 + -er (~하는 사람)",
+     "text": "keep(지키다) → keeper(지키는 사람), till(땅을 갈다) → tiller(땅을 가는 사람)."
+    }
+   ],
+   [
+    {
+     "name": "As time passed",
+     "text": "‘시간이 흐르면서, 때가 지나’. as는 ‘~하면서, ~할 때’라는 뜻입니다."
+    },
+    {
+     "name": "bring – brought",
+     "text": "bring(가져오다)의 과거는 brought입니다. -ed를 붙이지 않는 불규칙동사입니다."
+    }
+   ],
+   [
+    {
+     "name": "Why are you + 형용사?",
+     "text": "‘왜 ~하니?’ 지금 상태의 까닭을 묻습니다. Why are you angry? = 왜 화가 났니?"
+    },
+    {
+     "name": "has + 과거분사",
+     "text": "‘~해 버렸다(지금도 그렇다)’(현재완료). has fallen = 떨어져 있다. fall – fell – fallen."
+    }
+   ],
+   [
+    {
+     "name": "Where is + 명사?",
+     "text": "‘~은 어디 있니?’ 사람이나 물건이 있는 곳을 묻습니다."
+    },
+    {
+     "name": "이름, 설명",
+     "text": "Abel, your brother처럼 쉼표 뒤에 같은 사람을 다시 풀어 말합니다. = 네 아우 아벨."
+    }
+   ],
+   [
+    {
+     "name": "leave – left",
+     "text": "leave(떠나다)의 과거는 left입니다. left the LORD’s presence = 주님 앞을 떠났다."
+    },
+    {
+     "name": "east of + 장소",
+     "text": "‘~의 동쪽에’. east of Eden = 에덴의 동쪽. west of(서쪽), north of(북쪽)도 같습니다."
+    }
+   ],
+   [
+    {
+     "name": "name A after B",
+     "text": "‘B의 이름을 따서 A의 이름을 짓다’. named the city after ~ = ~을 따서 도시 이름을 지었다."
+    },
+    {
+     "name": "build – built",
+     "text": "build(짓다, 세우다)의 과거는 built입니다."
+    }
+   ],
+   [
+    {
+     "name": "사람, who ~",
+     "text": "‘그런데 그는 ~’. Jubal, who was ~ = 유발, 그는 ~였다. who가 앞사람을 더 설명합니다."
+    },
+    {
+     "name": "the father of ~",
+     "text": "여기서 father는 ‘조상, 시조’라는 뜻입니다. the father of all who ~ = ~하는 모든 사람의 시조."
+    }
+   ],
+   [
+    {
+     "name": "be born (태어나다)",
+     "text": "‘태어나다’는 be born으로 말합니다. A son was born. = 아들이 태어났다."
+    },
+    {
+     "name": "begin to + 동사",
+     "text": "‘~하기 시작하다’. begin – began. began to call = 부르기 시작했다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 4,
+  "title": "아담에서 노아까지",
+  "grammar": [
+   [
+    {
+     "name": "This is + 명사",
+     "text": "‘이것은 ~이다’. 무엇을 소개할 때 씁니다. This is the book = 이것은 책이다."
+    },
+    {
+     "name": "in the day that ~",
+     "text": "‘~한 날에’. that 뒤의 말이 앞의 day를 꾸밉니다."
+    }
+   ],
+   [
+    {
+     "name": "큰 숫자 읽기",
+     "text": "930 = nine hundred and thirty. 백 자리 뒤에 and를 넣어 읽습니다."
+    },
+    {
+     "name": "then (그러고 나서)",
+     "text": "앞일 다음에 일어난 일을 이을 때 씁니다. then he died = 그러고 나서 그는 죽었다."
+    }
+   ],
+   [
+    {
+     "name": "after + 주어 + 동사",
+     "text": "‘~한 뒤에’. after he became the father = 그가 아버지가 된 뒤에."
+    },
+    {
+     "name": "become – became",
+     "text": "become(~이 되다)의 과거는 became입니다. became the father of ~ = ~의 아버지가 되었다."
+    }
+   ],
+   [
+    {
+     "name": "walk with + 사람",
+     "text": "‘~와 함께 걷다’. walked with God = 하나님과 함께 걸었다(동행했다)."
+    },
+    {
+     "name": "for (왜냐하면)",
+     "text": "문장 사이의 for는 ‘왜냐하면 ~이니까’라는 글말입니다. for God took him = 하나님께서 그를 데려가셨으니까."
+    }
+   ],
+   [
+    {
+     "name": "All the + 복수명사",
+     "text": "‘모든 ~’. All the days = 모든 날. all이 the보다 앞에 옵니다."
+    },
+    {
+     "name": "하이픈 숫자",
+     "text": "21~99는 sixty-nine(69)처럼 십 자리와 일 자리를 하이픈(-)으로 잇습니다."
+    }
+   ],
+   [
+    {
+     "name": "will + 동사원형",
+     "text": "‘~할 것이다’. 앞으로의 일을 말합니다. will comfort us = 우리를 위로할 것이다."
+    },
+    {
+     "name": "caused by ~",
+     "text": "‘~ 때문에 생긴, ~로 인한’. cause(일으키다)의 과거분사가 앞 명사를 꾸밉니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 5,
+  "title": "노아의 홍수",
+  "grammar": [
+   [
+    {
+     "name": "When + 주어 + 동사",
+     "text": "‘~할 때’. When men began to multiply = 사람들이 번성하기 시작했을 때. 문장 앞에 와서 때를 알려 줍니다."
+    },
+    {
+     "name": "be born (태어나다)",
+     "text": "born은 bear(낳다)의 과거분사로, be born은 ‘태어나다’입니다. daughters were born = 딸들이 태어났다."
+    }
+   ],
+   [
+    {
+     "name": "will not + 동사",
+     "text": "‘~하지 않을 것이다’. will not strive = 다투지 않을 것이다. 줄여서 won't(워운트)라고도 합니다."
+    },
+    {
+     "name": "because + 주어 + 동사",
+     "text": "‘~이기 때문에’. 이유를 말합니다. because he also is flesh = 그도 육체이기 때문에."
+    }
+   ],
+   [
+    {
+     "name": "who (관계대명사)",
+     "text": "앞의 사람을 꾸며 줍니다. the mighty men who were of old = 옛적에 있던 용사들."
+    },
+    {
+     "name": "명사 + of + 명사",
+     "text": "men of renown = 명성의 사람들, 곧 이름난 사람들. of 뒤의 말이 앞 사람의 성질을 알려 줍니다."
+    }
+   ],
+   [
+    {
+     "name": "be sorry that ~",
+     "text": "‘~한 것을 미안해하다, 후회하다’. was sorry that he had made man = 사람을 만든 것을 후회했다."
+    },
+    {
+     "name": "had + 과거분사",
+     "text": "과거보다 더 앞선 일을 말합니다. had made = (그전에) 만들었었다."
+    }
+   ],
+   [
+    {
+     "name": "walk with + 사람",
+     "text": "‘~와 함께 걷다’. Noah walked with God. = 노아는 하나님과 함께 걸었다."
+    },
+    {
+     "name": "-less (~이 없는)",
+     "text": "blame(탓, 허물) + less = blameless(흠 없는). 예: careless(조심성 없는)."
+    }
+   ],
+   [
+    {
+     "name": "be filled with",
+     "text": "‘~로 가득 차다’. was filled with violence = 폭력으로 가득 찼다."
+    },
+    {
+     "name": "before + 사람",
+     "text": "‘~ 앞에서’. before God = 하나님 앞에서. 시간으로는 ‘~ 전에’라는 뜻도 있습니다."
+    }
+   ],
+   [
+    {
+     "name": "명령문",
+     "text": "동사원형으로 문장을 시작하면 ‘~해라’입니다. Make a ship. = 배를 만들어라."
+    },
+    {
+     "name": "shall (~해야 한다)",
+     "text": "You shall make ~ = 너는 ~을 만들어야 한다. 성경에서 지시·명령을 나타냅니다."
+    }
+   ],
+   [
+    {
+     "name": "all that ~",
+     "text": "‘~한 모든 것’. all that God commanded him = 하나님이 그에게 명하신 모든 것."
+    },
+    {
+     "name": "thus",
+     "text": "‘이와 같이, 그렇게’. 글에서 쓰는 말입니다. 말할 때는 so를 많이 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "in + 기간",
+     "text": "‘~ 후에’. In seven days = 칠 일 후에. 예: in ten minutes(십 분 후에)."
+    },
+    {
+     "name": "cause + 목적어 + to + 동사",
+     "text": "‘~이 …하게 하다’. cause it to rain = 비가 내리게 하다."
+    }
+   ],
+   [
+    {
+     "name": "숫자 + years old",
+     "text": "나이를 말합니다. six hundred years old = 육백 세. 예: I'm thirty years old.(저는 서른 살이에요)"
+    },
+    {
+     "name": "when 절이 뒤에 올 때",
+     "text": "when ~ 이 문장 뒤에 오면 ‘~했을 때’로 앞 문장의 때를 알려 줍니다."
+    }
+   ],
+   [
+    {
+     "name": "명사’s (~의)",
+     "text": "the sky’s windows = 하늘의 창문들. 명사 뒤에 ’s를 붙이면 ‘~의’가 됩니다."
+    },
+    {
+     "name": "burst open",
+     "text": "‘터져 열리다’. burst(터지다) 뒤에 open(열린)을 붙여 어떻게 되었는지 말합니다."
+    }
+   ],
+   [
+    {
+     "name": "as + 주어 + 동사",
+     "text": "‘~대로’. as God commanded him = 하나님이 그에게 명하신 대로."
+    },
+    {
+     "name": "shut + 사람 + in",
+     "text": "‘~을 안에 들이고 문을 닫다’. shut는 현재·과거 모양이 같습니다."
+    }
+   ],
+   [
+    {
+     "name": "be left (남다)",
+     "text": "leave(남기다)의 과거분사 left를 써서 was left = 남았다."
+    },
+    {
+     "name": "only (~만)",
+     "text": "명사 앞에 두면 ‘~만, 오직 ~’. Only Noah = 노아만."
+    }
+   ],
+   [
+    {
+     "name": "remember + 명사",
+     "text": "‘~을 기억하다’. God remembered Noah. = 하나님께서 노아를 기억하셨다."
+    },
+    {
+     "name": "make + 명사 + to + 동사",
+     "text": "made a wind to pass = 바람이 지나가게 했다. ‘~이 …하게 하다’입니다."
+    }
+   ],
+   [
+    {
+     "name": "come back (돌아오다)",
+     "text": "came back은 come back의 과거입니다. The dove came back = 비둘기가 돌아왔다."
+    },
+    {
+     "name": "know that + 문장",
+     "text": "‘~라는 것을 알다’. knew that the waters were abated = 물이 줄어든 것을 알았다."
+    }
+   ],
+   [
+    {
+     "name": "서수 (순서 숫자)",
+     "text": "second(둘째), seventh(일곱째)처럼 순서를 말합니다. twenty-seventh = 스물일곱째."
+    },
+    {
+     "name": "in + 달 / on + 날짜",
+     "text": "달 앞에는 in, 날짜 앞에는 on을 씁니다. in the second month, on the twenty-seventh day."
+    }
+   ],
+   [
+    {
+     "name": "go out of ~",
+     "text": "‘~에서 나가다’. Go out of the ship. = 배에서 나가라."
+    },
+    {
+     "name": "복수 소유격 s’",
+     "text": "sons(아들들) 뒤에는 ’만 붙여 sons’(아들들의)가 됩니다. sons’ wives = 아들들의 아내들."
+    }
+   ],
+   [
+    {
+     "name": "불규칙 과거형",
+     "text": "build → built(지었다), take → took(취했다). -ed를 붙이지 않고 모양이 바뀝니다."
+    },
+    {
+     "name": "every + 단수 명사",
+     "text": "‘모든 ~’. every 뒤에는 하나를 뜻하는 꼴이 옵니다. every clean animal = 모든 정결한 짐승."
+    }
+   ],
+   [
+    {
+     "name": "smell (냄새 맡다)",
+     "text": "smelled는 smell의 과거입니다. The LORD smelled the pleasant aroma. = 주께서 기분 좋은 향기를 맡으셨다."
+    },
+    {
+     "name": "not ... any more",
+     "text": "‘더는 ~하지 않다’. will not again curse ... any more = 다시는 저주하지 않겠다."
+    }
+   ],
+   [
+    {
+     "name": "while + 주어 + 동사",
+     "text": "‘~하는 동안’. While the earth remains = 땅이 남아 있는 동안."
+    },
+    {
+     "name": "A and B (짝 지은 말)",
+     "text": "cold and heat(추위와 더위), summer and winter(여름과 겨울)처럼 반대되는 말을 짝지어 늘어놓습니다."
+    }
+   ],
+   [
+    {
+     "name": "bless + 사람",
+     "text": "‘~에게 복을 주다’. God blessed Noah. = 하나님께서 노아에게 복을 주셨다."
+    },
+    {
+     "name": "Be + 형용사 (명령)",
+     "text": "‘~하여라’. Be fruitful. = 열매를 많이 맺어라(생육하라)."
+    }
+   ],
+   [
+    {
+     "name": "shall not (~하지 말라)",
+     "text": "금지를 나타냅니다. you shall not eat = 너희는 먹지 말라."
+    },
+    {
+     "name": "that is (곧, 다시 말해)",
+     "text": "앞의 말을 풀어서 다시 말할 때 씁니다. its life, that is, its blood = 그 생명, 곧 그 피."
+    }
+   ],
+   [
+    {
+     "name": "형용사 + ly = 부사",
+     "text": "abundant(풍성한) + ly = abundantly(풍성하게). 동사를 꾸며 ‘어떻게’를 말합니다."
+    },
+    {
+     "name": "increase (늘다)",
+     "text": "Increase abundantly = 풍성하게 늘어나라. 반대말은 decrease(줄다)입니다."
+    }
+   ],
+   [
+    {
+     "name": "between A and B",
+     "text": "‘A와 B 사이에’. between me and the earth = 나와 땅 사이에."
+    },
+    {
+     "name": "a sign of ~",
+     "text": "‘~의 표시, ~의 표징’. a sign of a covenant = 언약의 표징."
+    }
+   ],
+   [
+    {
+     "name": "be a + 직업",
+     "text": "‘~이 되다, ~이다’. began to be a farmer = 농부가 되기 시작했다(농부가 되었다)."
+    },
+    {
+     "name": "과거형 -ed",
+     "text": "plant(심다) + ed = planted(심었다). 규칙 동사는 -ed를 붙여 과거를 만듭니다."
+    }
+   ],
+   [
+    {
+     "name": "May + 주어 + 동사",
+     "text": "‘~하기를 빕니다’. 바람을 말합니다. May God enlarge Japheth. = 하나님이 야벳을 넓히시기를."
+    },
+    {
+     "name": "Let + 사람 + 동사",
+     "text": "‘~이 …하게 하라’. Let him dwell = 그가 거하게 하라."
+    }
+   ],
+   [
+    {
+     "name": "큰 숫자 읽기",
+     "text": "nine hundred and fifty = 구백오십. 백 단위 뒤에 and를 넣어 읽습니다."
+    },
+    {
+     "name": "and then",
+     "text": "‘그러고 나서’. 일이 일어난 차례를 말합니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 6,
+  "title": "민족들과 바벨탑",
+  "grammar": [
+   [
+    {
+     "name": "be born (태어나다)",
+     "text": "were born은 ‘태어났다’입니다. 사람은 스스로 태어나는 것이 아니라 ‘태어나게 되는’ 것이라 be + born 꼴로 씁니다. 예: I was born in Seoul.(저는 서울에서 태어났어요)"
+    },
+    {
+     "name": "after + 명사",
+     "text": "‘~ 뒤에, ~ 이후에’. after the flood = 홍수 뒤에. after lunch(점심 뒤에)처럼 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "before + 사람 (~ 앞에서)",
+     "text": "before는 시간(~ 전에)에도, 자리(~ 앞에서)에도 씁니다. before the LORD = 주 앞에서."
+    },
+    {
+     "name": "it is said (~라고들 한다)",
+     "text": "말한 사람을 밝히지 않고 ‘~라는 말이 있다’고 할 때 씁니다. say의 수동 꼴입니다."
+    }
+   ],
+   [
+    {
+     "name": "the beginning of ~ (~의 시작)",
+     "text": "beginning은 begin(시작하다)의 명사 꼴입니다. the beginning of the year = 한 해의 시작."
+    },
+    {
+     "name": "in the land of ~ (~ 땅에)",
+     "text": "어떤 지역 안에 있음을 말합니다. in the land of Shinar = 시날 땅에."
+    }
+   ],
+   [
+    {
+     "name": "These are ~ (이들은 ~이다)",
+     "text": "these는 this의 여럿 꼴입니다. 여럿을 가리키니 be동사도 are를 씁니다."
+    },
+    {
+     "name": "according to ~ (~에 따라)",
+     "text": "‘~에 따라, ~에 따르면’. according to their languages = 그들의 언어에 따라."
+    }
+   ],
+   [
+    {
+     "name": "also (~도, 또한)",
+     "text": "also는 be동사 뒤, 일반 동사 앞에 둡니다. were also born = ~도 태어났다."
+    },
+    {
+     "name": "elder (손위의)",
+     "text": "형제 사이에서 ‘손위의’라는 뜻입니다. elder brother = 형(오빠). 보통 말로는 older brother도 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "for (왜냐하면)",
+     "text": "문장 가운데의 for는 ‘~이기 때문이다’라는 이유를 붙입니다. for in his days the earth was divided = 그의 날에 땅이 나뉘었기 때문이다."
+    },
+    {
+     "name": "was divided (나뉘었다)",
+     "text": "be + 과거분사는 ‘~되다, ~당하다’(수동)입니다. divide(나누다) → was divided(나뉘었다)."
+    }
+   ],
+   [
+    {
+     "name": "extend from ~ (~에서 뻗다)",
+     "text": "extend는 ‘뻗다, 이어지다’. extended from Mesha = 메샤에서부터 뻗어 있었다."
+    },
+    {
+     "name": "as you go towards ~ (~ 쪽으로 가면)",
+     "text": "you는 여기서 ‘누구든, 가는 사람’을 가리킵니다. 길을 설명할 때 자주 쓰는 말입니다."
+    }
+   ],
+   [
+    {
+     "name": "Let’s ~ (~하자)",
+     "text": "Let us를 줄인 말로, 함께 하자고 권합니다. let’s make bricks = 벽돌을 만들자."
+    },
+    {
+     "name": "one another (서로)",
+     "text": "여럿이 서로에게 하는 일을 말합니다. said to one another = 서로 말했다."
+    }
+   ],
+   [
+    {
+     "name": "stop + ~ing (~하기를 멈추다)",
+     "text": "stopped building = 짓기를 멈추었다. stop to ~는 ‘~하려고 멈추다’라 뜻이 다릅니다."
+    },
+    {
+     "name": "So (그래서)",
+     "text": "문장 앞의 So는 앞일의 결과를 이어 말합니다."
+    }
+   ],
+   [
+    {
+     "name": "become (~이 되다)",
+     "text": "became은 become의 과거입니다. became the father of ~ = ~의 아버지가 되었다."
+    },
+    {
+     "name": "숫자 + years",
+     "text": "thirty-five(35)처럼 21–99는 십 자리와 일 자리를 하이픈(-)으로 잇습니다."
+    }
+   ],
+   [
+    {
+     "name": "A, B, and C (셋 이상 나열)",
+     "text": "셋 이상을 늘어놓을 때는 쉼표로 나누고 마지막 앞에 and를 둡니다. Abram, Nahor, and Haran."
+    },
+    {
+     "name": "-ty와 -teen",
+     "text": "seventy(70)처럼 -ty는 ‘몇 십’, seventeen(17)처럼 -teen은 ‘십 몇’입니다. 소리가 비슷하니 끝을 잘 들어야 합니다."
+    }
+   ],
+   [
+    {
+     "name": "marry (~와 결혼하다)",
+     "text": "marry 뒤에 바로 사람이 옵니다(marry him). married는 과거입니다."
+    },
+    {
+     "name": "’s (~의)",
+     "text": "이름 뒤에 ’s를 붙이면 ‘~의’가 됩니다. Abram’s wife = 아브람의 아내."
+    }
+   ],
+   [
+    {
+     "name": "to + 동사원형 (~하려고)",
+     "text": "목적을 말합니다. to go into the land = 그 땅으로 들어가려고."
+    },
+    {
+     "name": "come to + 장소 (~에 이르다)",
+     "text": "came to Haran = 하란에 이르렀다(도착했다)."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 7,
+  "title": "아브람을 부르심",
+  "grammar": [
+   [
+    {
+     "name": "명령문",
+     "text": "주어 없이 동사원형으로 시작하면 ‘~하라’는 명령이 됩니다. Leave ~ = ~을 떠나라, go to ~ = ~로 가라."
+    },
+    {
+     "name": "명사 + that + 주어 + 동사",
+     "text": "that 이하가 앞 명사를 꾸밉니다. the land that I will show you = 내가 네게 보여 줄 땅."
+    }
+   ],
+   [
+    {
+     "name": "as + 주어 + 동사 (~한 대로)",
+     "text": "as the LORD had told him = 주께서 그에게 말씀하신 대로. 말씀대로 따랐다는 뜻입니다."
+    },
+    {
+     "name": "when + 주어 + 동사 (~할 때)",
+     "text": "때를 말하는 부분입니다. when he departed from Haran = 그가 하란을 떠날 때."
+    }
+   ],
+   [
+    {
+     "name": "give A to B (A를 B에게 주다)",
+     "text": "I will give this land to your offspring = 내가 이 땅을 네 자손에게 주겠다."
+    },
+    {
+     "name": "사람 + who ~",
+     "text": "who 이하가 앞사람을 꾸밉니다. the LORD, who had appeared to him = 그에게 나타나신 주."
+    }
+   ],
+   [
+    {
+     "name": "There was ~ (~이 있었다)",
+     "text": "There is(was) + 명사는 ‘~이 있다(있었다)’입니다. There was a famine = 기근이 있었다(들었다)."
+    },
+    {
+     "name": "as a ~ (~로서)",
+     "text": "자격이나 처지를 말합니다. live as a foreigner = 나그네(외국인)로 살다."
+    }
+   ],
+   [
+    {
+     "name": "Why didn’t you ~? (왜 ~하지 않았어?)",
+     "text": "did not을 줄인 didn’t로 지난 일을 따져 묻습니다. Why didn’t you tell me? = 왜 내게 말하지 않았어?"
+    },
+    {
+     "name": "have + 과거분사",
+     "text": "have done은 ‘(이미) 해 버렸다’ — 지난 일이 지금까지 영향을 줄 때 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "rich in ~ (~이 풍부한)",
+     "text": "‘~을 많이 가진’. rich in livestock = 가축이 많은."
+    },
+    {
+     "name": "very + 형용사",
+     "text": "very는 형용사 앞에서 ‘매우’를 더합니다. very rich = 매우 부유한."
+    }
+   ],
+   [
+    {
+     "name": "between A and B (A와 B 사이에)",
+     "text": "둘 사이를 말할 때 씁니다. between you and me = 너와 나 사이에."
+    },
+    {
+     "name": "let there be ~ (~이 있게 하자)",
+     "text": "let there be no strife = 다툼이 없게 하자. 바라는 상태를 말합니다."
+    }
+   ],
+   [
+    {
+     "name": "for himself (자기를 위해)",
+     "text": "himself는 ‘그 자신’. for himself = 자기 몫으로, 자기를 위해."
+    },
+    {
+     "name": "separate from ~ (~에서 갈라서다)",
+     "text": "separated themselves from one other = 서로 갈라섰다."
+    }
+   ],
+   [
+    {
+     "name": "walk through ~ (~을 두루 다니다)",
+     "text": "through는 ‘~을 통과하여, 두루’. walk through the land = 그 땅을 두루 걷다."
+    },
+    {
+     "name": "length / width (길이 / 너비)",
+     "text": "long(긴) → length(길이), wide(넓은) → width(너비). 형용사에서 명사가 나왔습니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 8,
+  "title": "롯을 구한 아브람과 멜기세덱",
+  "grammar": [
+   [
+    {
+     "name": "for + 기간",
+     "text": "‘~동안’. for twelve years = 12년 동안. 예: I studied for two hours.(두 시간 동안 공부했다)"
+    },
+    {
+     "name": "서수 -th",
+     "text": "숫자 뒤에 -th를 붙이면 ‘~번째’가 됩니다. thirteen(13) → thirteenth(열세 번째). the thirteenth year = 열세 번째 해."
+    }
+   ],
+   [
+    {
+     "name": "’s ‘~의’",
+     "text": "Abram’s brother’s son = 아브람의 형제의 아들. ’s를 겹쳐 쓰면 ‘~의 ~의’가 됩니다."
+    },
+    {
+     "name": "사람 + who + 동사",
+     "text": "who 뒤의 말이 앞의 사람을 꾸밉니다. Lot … who lived in Sodom = 소돔에 살던 롯."
+    }
+   ],
+   [
+    {
+     "name": "bring back",
+     "text": "‘되찾아 오다, 도로 가져오다’. bring–brought. 예: I'll bring it back tomorrow.(내일 돌려줄게)"
+    },
+    {
+     "name": "also",
+     "text": "‘또한, ~도’. and the women also = 그리고 여자들도."
+    }
+   ],
+   [
+    {
+     "name": "bring out",
+     "text": "‘가지고 나오다’. out이 ‘밖으로’라는 뜻을 더합니다. bring–brought."
+    },
+    {
+     "name": "most + 형용사",
+     "text": "‘가장 ~한’. God Most High = 가장 높으신(지극히 높으신) 하나님."
+    }
+   ],
+   [
+    {
+     "name": "not A nor B",
+     "text": "‘A도 B도 아니다’. not a thread nor a sandal strap = 실도 신발 끈도 (취하지) 않는다."
+    },
+    {
+     "name": "make + 사람 + 형용사",
+     "text": "‘~을 …하게 만들다’. made Abram rich = 아브람을 부자로 만들었다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 9,
+  "title": "별을 세어 보라",
+  "grammar": [
+   [
+    {
+     "name": "believe in ~",
+     "text": "‘~을 믿다, ~을 신뢰하다’. believe in the LORD = 주를 믿다. I believe in you.(나는 너를 믿어)처럼 사람에게도 씁니다."
+    },
+    {
+     "name": ", who ~(덧붙이는 who)",
+     "text": "콤마 뒤의 who는 앞의 사람(the LORD)을 받아 ‘그런데 그분이 ~하셨다’고 이야기를 이어 갑니다."
+    }
+   ],
+   [
+    {
+     "name": "How will I know ~?",
+     "text": "‘제가 ~을 어떻게 알 수 있을까요?’ 확실한 표시를 구하는 물음입니다. will은 앞으로의 일을 말합니다."
+    },
+    {
+     "name": "know that ~",
+     "text": "that 뒤에 문장이 와서 ‘~라는 것을 알다’가 됩니다. know that I will inherit it = 내가 그것을 물려받을 것을 알다."
+    }
+   ],
+   [
+    {
+     "name": "in peace",
+     "text": "‘평안히, 평화롭게’. in + 명사로 모양을 나타냅니다. live in peace = 평화롭게 살다."
+    },
+    {
+     "name": "will be + 과거분사",
+     "text": "‘~될 것이다’(앞날의 수동). will be buried = 묻힐 것이다. bury(묻다)–buried."
+    }
+   ],
+   [
+    {
+     "name": "make a covenant with ~",
+     "text": "‘~와 언약(약속)을 맺다’. 일상에서는 make a promise(약속하다), make a deal(거래를 하다)처럼 make를 씁니다."
+    },
+    {
+     "name": "have given(현재완료)",
+     "text": "have + 과거분사 = ‘이미 ~했다(그래서 지금 그렇다)’. I have given = 이미 주었다. give–gave–given."
+    }
+   ],
+   [
+    {
+     "name": "whose + 명사",
+     "text": "‘그 사람의 ~가’. a servant whose name was Hagar = 이름이 하갈인 여종. whose는 앞사람의 것을 말할 때 씁니다."
+    },
+    {
+     "name": "콤마로 덧붙이기",
+     "text": "a servant, an Egyptian처럼 콤마 뒤에 같은 사람을 다른 말로 다시 설명합니다(동격). ‘여종, 곧 이집트 여인’."
+    }
+   ],
+   [
+    {
+     "name": "Where ~ from?",
+     "text": "‘어디에서 ~?’ from이 문장 끝에 남습니다. Where did you come from? = 어디서 왔니?"
+    },
+    {
+     "name": "be + ~ing(현재진행)",
+     "text": "‘지금 ~하고 있다’. Where are you going? = 지금 어디 가는 중이니?"
+    }
+   ],
+   [
+    {
+     "name": "call + 사람 + 이름",
+     "text": "‘~를 …라고 부르다(이름 짓다)’. call his name Ishmael = 그 이름을 이스마엘이라 하다. We call him Joe.(우리는 그를 조라고 불러)"
+    },
+    {
+     "name": "because ~",
+     "text": "‘~때문에’. 뒤에 까닭이 되는 문장이 옵니다. because the LORD has heard = 주께서 들으셨기 때문에."
+    }
+   ],
+   [
+    {
+     "name": "사람 + who + 동사",
+     "text": "who가 앞의 사람을 꾸며 ‘~하는 사람’. the LORD who spoke to her = 그녀에게 말씀하신 주. a God who sees = 보시는 하나님."
+    },
+    {
+     "name": "3인칭 단수 -s",
+     "text": "주어가 한 사람(he, she, God)이면 지금 일을 말할 때 동사에 -s를 붙입니다. see → sees."
+    }
+   ],
+   [
+    {
+     "name": "숫자 + years old",
+     "text": "‘~살’. eighty-six years old = 여든여섯 살. 21부터 99까지는 eighty-six처럼 하이픈(-)으로 잇습니다."
+    },
+    {
+     "name": "when ~(~할 때)",
+     "text": "when 뒤의 문장이 ‘때’를 말합니다. when Hagar bore Ishmael = 하갈이 이스마엘을 낳았을 때. bear–bore."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 10,
+  "title": "할례의 언약과 사라의 웃음",
+  "grammar": [
+   [
+    {
+     "name": "명령문(동사로 시작)",
+     "text": "주어 없이 동사로 시작하면 ‘~하라’. Walk before me = 내 앞에서 걸어라."
+    },
+    {
+     "name": "be + 형용사(명령)",
+     "text": "‘~한 사람이 되어라’. be blameless = 흠 없이 되어라. Be quiet.(조용히 해)처럼 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "no more(더 이상 ~않다)",
+     "text": "will no more be called = 더 이상 불리지 않을 것이다. 지금은 no longer를 더 자주 씁니다."
+    },
+    {
+     "name": "be called(불리다)",
+     "text": "be + 과거분사(수동). call(부르다) → be called(불리다). He is called Danny.(그는 대니라고 불린다)"
+    }
+   ],
+   [
+    {
+     "name": "As for ~",
+     "text": "‘~로 말하자면, ~에 대해서는’. 이야기의 주제를 바꿀 때 문장 앞에 둡니다."
+    },
+    {
+     "name": "shall + 동사",
+     "text": "여기서는 ‘~해야 한다, ~하라’는 명령·의무입니다. you shall keep = 너는 지켜야 한다."
+    }
+   ],
+   [
+    {
+     "name": "No, but ~",
+     "text": "‘아니다, 오히려 ~이다’. 상대의 생각을 고쳐 줄 때 씁니다."
+    },
+    {
+     "name": "bear + 사람 + 아이",
+     "text": "‘누구에게 아이를 낳아 주다’. bear you a son = 네게 아들을 낳아 주다. give me a book처럼 ‘사람 + 물건’ 순서입니다."
+    }
+   ],
+   [
+    {
+     "name": "finish + ~ing",
+     "text": "‘~하기를 마치다’. finish 뒤에는 ~ing가 옵니다. finished talking = 말하기를 마쳤다."
+    },
+    {
+     "name": "go up(올라가다)",
+     "text": "go(가다) + up(위로). go–went–gone. went up = 올라갔다."
+    }
+   ],
+   [
+    {
+     "name": "as + 문장(~한 대로)",
+     "text": "as God had said = 하나님께서 말씀하신 대로. Do as I say.(내가 말하는 대로 해)처럼 씁니다."
+    },
+    {
+     "name": "had + 과거분사(과거완료)",
+     "text": "과거의 어떤 때보다 더 먼저 일어난 일. 아브라함이 행하기 전에 하나님이 이미 말씀하셨으므로 had said."
+    }
+   ],
+   [
+    {
+     "name": "let + 물건 + be + 과거분사",
+     "text": "‘~이 …되게 하다’. let a little water be fetched = 물을 조금 가져오게 하다. 손님을 높여 정중하게 말하는 꼴입니다."
+    },
+    {
+     "name": "rest yourselves",
+     "text": "‘(여러분 스스로) 쉬다’. yourselves는 ‘여러분 자신’으로 여러 사람에게 말할 때 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "ask + 사람",
+     "text": "‘~에게 묻다’. asked him = 그에게 물었다. ask 뒤에 바로 묻는 대상이 옵니다."
+    },
+    {
+     "name": "Where is ~?",
+     "text": "‘~은 어디 있어요?’ 대답은 There(저기), in the tent(장막 안에)처럼 짧게 해도 됩니다."
+    }
+   ],
+   [
+    {
+     "name": "too + 형용사 + for ~",
+     "text": "‘~에게 너무 …하다’. too hard for the LORD = 주께 너무 어려운. 물음으로 쓰여 ‘그런 것은 없다’는 뜻이 됩니다."
+    },
+    {
+     "name": "at the set time",
+     "text": "‘정해진 때에’. set은 ‘정해진’이라는 형용사로 쓰였습니다. at the set time = 약속한 그때에."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 11,
+  "title": "소돔과 고모라",
+  "grammar": [
+   [
+    {
+     "name": "rise up – rose up",
+     "text": "‘일어나다’. rise–rose–risen으로 모양이 바뀝니다. rose up = 일어났다."
+    },
+    {
+     "name": "see + 사람 + on one's way",
+     "text": "‘~을 길까지 배웅하다’. 손님이 떠날 때 함께 나가 보내 주는 모습입니다."
+    }
+   ],
+   [
+    {
+     "name": "as soon as ~",
+     "text": "‘~하자마자’. as soon as he had finished = 그가 마치자마자."
+    },
+    {
+     "name": "had + 과거분사(과거완료)",
+     "text": "과거의 두 일 가운데 더 먼저 끝난 일을 나타냅니다. 이야기를 다 마친(had finished) 뒤에 떠나셨습니다."
+    }
+   ],
+   [
+    {
+     "name": "make + 사람 + 물건",
+     "text": "‘~에게 …을 만들어 주다’. made them a feast = 그들에게 잔치를 베풀었다."
+    },
+    {
+     "name": "un- + 형용사",
+     "text": "un-은 ‘~이 아닌, ~ 없는’. leavened(누룩 넣은) → unleavened(누룩 없는)."
+    }
+   ],
+   [
+    {
+     "name": "through",
+     "text": "‘~을 지나, ~을 통해’. through the door = 문을 지나."
+    },
+    {
+     "name": "shut – shut – shut",
+     "text": "현재·과거·과거분사가 모두 같은 모양인 동사입니다. 여기서 shut은 ‘닫았다’(과거)."
+    }
+   ],
+   [
+    {
+     "name": "seem to be ~",
+     "text": "‘~인 것 같다, ~처럼 보이다’. He seemed to be joking. = 그는 농담하는 것처럼 보였다."
+    },
+    {
+     "name": "be + ~ing(진행형)",
+     "text": "‘~하고 있다’. be joking = 농담하고 있다."
+    }
+   ],
+   [
+    {
+     "name": "Don't + 동사",
+     "text": "‘~하지 마라’ — 금지하는 명령입니다. Don't look = 보지 마라."
+    },
+    {
+     "name": "behind",
+     "text": "‘~의 뒤에’. behind you = 네 뒤를."
+    }
+   ],
+   [
+    {
+     "name": "had risen(과거완료)",
+     "text": "rise–rose–risen. 롯이 도착하기 전에 해가 ‘이미 떠 있었다’는 뜻입니다."
+    },
+    {
+     "name": "when ~",
+     "text": "‘~할 때’. when Lot came = 롯이 왔을 때."
+    }
+   ],
+   [
+    {
+     "name": "early in the morning",
+     "text": "‘아침 일찍’. early(일찍)가 시간 앞에 옵니다."
+    },
+    {
+     "name": "stand – stood – stood",
+     "text": "‘서다’. had stood = (전에) 서 있었던."
+    }
+   ],
+   [
+    {
+     "name": "be afraid to ~",
+     "text": "‘~하기를 두려워하다’. was afraid to live = 사는 것을 두려워했다."
+    },
+    {
+     "name": "for(접속사)",
+     "text": "문장 중간의 for는 ‘왜냐하면 ~이기 때문이다’라는 이유를 나타냅니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 12,
+  "title": "이삭의 출생",
+  "grammar": [
+   [
+    {
+     "name": "between A and B",
+     "text": "‘A와 B 사이에’. between Kadesh and Shur = 가데스와 술 사이에."
+    },
+    {
+     "name": "as a ~",
+     "text": "‘~로서’. live as a foreigner = 나그네(외국인)로 살다."
+    }
+   ],
+   [
+    {
+     "name": "I know that ~",
+     "text": "‘~라는 것을 안다’. that 뒤에 아는 내용이 문장으로 옵니다."
+    },
+    {
+     "name": "have done(현재완료)",
+     "text": "have + 과거분사 = ‘~했다(그 결과가 지금까지)’. you have done this = 네가 이 일을 했다."
+    }
+   ],
+   [
+    {
+     "name": "tell – told",
+     "text": "‘말하다’의 과거는 told입니다. told all these things = 이 모든 일을 말했다."
+    },
+    {
+     "name": "be scared",
+     "text": "‘겁먹다, 두려워하다’. were very scared = 몹시 두려워했다."
+    }
+   ],
+   [
+    {
+     "name": "pray to ~",
+     "text": "‘~에게 기도하다’. prayed to God = 하나님께 기도했다."
+    },
+    {
+     "name": "so",
+     "text": "‘그래서’. 앞의 일 때문에 뒤의 일이 일어났음을 잇습니다."
+    }
+   ],
+   [
+    {
+     "name": "make + 사람 + 동사원형",
+     "text": "‘~을 …하게 하다’. made me laugh = 나를 웃게 했다."
+    },
+    {
+     "name": "everyone who ~",
+     "text": "‘~하는 사람은 누구나’. everyone은 한 사람처럼 보아 hears처럼 -s가 붙습니다."
+    }
+   ],
+   [
+    {
+     "name": "grow – grew – grown",
+     "text": "‘자라다’. The child grew = 아이가 자랐다."
+    },
+    {
+     "name": "on the day that ~",
+     "text": "‘~한 그날에’. 날짜 앞에는 on을 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "fill A with B",
+     "text": "‘A를 B로 채우다’. filled the container with water = 그릇에 물을 채웠다."
+    },
+    {
+     "name": "give + 사람 + a drink",
+     "text": "‘~에게 마실 것을 주다’. gave the boy a drink = 아이에게 물을 먹였다."
+    }
+   ],
+   [
+    {
+     "name": "call on the name of ~",
+     "text": "‘~의 이름을 부르다(부르짖다)’. called on the name of the LORD = 주의 이름을 불렀다."
+    },
+    {
+     "name": "everlasting",
+     "text": "ever(언제나) + lasting(계속되는) = ‘영원한’."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 13,
+  "title": "모리야 산의 번제",
+  "grammar": [
+   [
+    {
+     "name": "After these things",
+     "text": "‘이 일들 후에’. after + 명사 = ~ 후에. these는 this(이것)의 여럿 꼴입니다."
+    },
+    {
+     "name": "Here I am.",
+     "text": "‘저 여기 있어요’. 부르는 소리에 바로 대답하는 말입니다. 순서가 바뀌어 Here가 앞에 옵니다."
+    }
+   ],
+   [
+    {
+     "name": "provide(마련하다)",
+     "text": "‘필요한 것을 마련해 주다’. God will provide = 하나님께서 마련하실 것이다. himself는 ‘친히, 스스로’."
+    },
+    {
+     "name": "both(둘 다)",
+     "text": "‘두 사람(둘) 모두’. they both went = 그 둘이 다 갔다. together는 ‘함께’."
+    }
+   ],
+   [
+    {
+     "name": "lift up one's eyes",
+     "text": "‘눈을 들다(고개를 들어 보다)’. lifted up his eyes = 눈을 들었다."
+    },
+    {
+     "name": "명사 + 과거분사",
+     "text": "caught(걸린)가 뒤에서 ram을 꾸밉니다. a ram caught in the thicket = 덤불에 걸린 숫양. catch–caught."
+    }
+   ],
+   [
+    {
+     "name": "like ~(~처럼)",
+     "text": "명사 앞의 like는 ‘~처럼, ~같이’. like the stars = 별들처럼. 동사 like(좋아하다)와 구별합니다."
+    },
+    {
+     "name": "물건 + which ~",
+     "text": "which가 앞의 물건을 꾸밉니다. the sand which is on the seashore = 바닷가에 있는 모래."
+    }
+   ],
+   [
+    {
+     "name": "become the father of ~",
+     "text": "‘~의 아버지가 되다’. become–became–become. became the father of Rebekah = 리브가의 아버지가 되었다."
+    },
+    {
+     "name": "목적어를 앞으로",
+     "text": "These eight Milcah bore는 원래 Milcah bore these eight입니다. ‘이 여덟’을 강조하려고 앞으로 꺼냈습니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 14,
+  "title": "사라의 장례와 이삭의 아내",
+  "grammar": [
+   [
+    {
+     "name": "숫자와 하이픈",
+     "text": "21부터 99까지는 twenty-seven처럼 하이픈(-)으로 잇습니다. 127 = one hundred and twenty-seven."
+    },
+    {
+     "name": "the length of ~",
+     "text": "‘~의 길이’. the length of Sarah’s life = 사라의 생애의 길이(햇수)."
+    }
+   ],
+   [
+    {
+     "name": "명사 + ~ing(뒤에서 꾸밈)",
+     "text": "a foreigner living with you = 여러분과 함께 사는 외국인. ~ing 덩어리가 앞의 명사를 뒤에서 꾸밉니다."
+    },
+    {
+     "name": "a + 명사",
+     "text": "셀 수 있는 명사 하나에는 a를 붙입니다. a stranger(나그네 한 사람), a foreigner(외국인 한 사람)."
+    }
+   ],
+   [
+    {
+     "name": "if you will",
+     "text": "‘괜찮으시다면, 원하신다면’. 부탁을 부드럽게 만드는 정중한 말입니다."
+    },
+    {
+     "name": "the price of ~",
+     "text": "‘~의 값’. the price of the field = 밭값."
+    }
+   ],
+   [
+    {
+     "name": "After this,",
+     "text": "‘이 일 후에’. 이야기의 순서를 잇는 말입니다. After lunch, we went out.(점심 후에 우리는 나갔다)"
+    },
+    {
+     "name": "that is,",
+     "text": "‘곧, 다시 말해’. 앞의 말을 다른 말로 풀어 줍니다. Mamre (that is, Hebron) = 마므레, 곧 헤브론."
+    }
+   ],
+   [
+    {
+     "name": "had + 과거분사",
+     "text": "‘(그때까지) ~해 왔었다’. had blessed = 그때까지 계속 복을 주셨다. 과거보다 더 앞서 시작된 일을 말합니다."
+    },
+    {
+     "name": "advanced in age",
+     "text": "‘나이가 많은’. old보다 점잖은 표현입니다. well은 ‘아주, 훨씬’."
+    }
+   ],
+   [
+    {
+     "name": "please + 명령문",
+     "text": "명령문 앞에 please를 붙이면 공손한 부탁이 됩니다. please give me success = 제게 형통함을 주십시오."
+    },
+    {
+     "name": "give + 사람 + 물건",
+     "text": "‘누구에게 무엇을 주다’. give me success = 나에게 성공을 주다."
+    }
+   ],
+   [
+    {
+     "name": "let down ~",
+     "text": "‘~을 내리다’. let down her pitcher = 물동이를 내리다. let은 과거형도 let입니다."
+    },
+    {
+     "name": "drink — 동사와 명사",
+     "text": "Drink.(마셔요)는 동사, a drink(마실 것 한 모금)는 명사입니다. give + 사람 + a drink = ~에게 마실 것을 주다."
+    }
+   ],
+   [
+    {
+     "name": "have + 과거분사(현재완료)",
+     "text": "‘~해 두었다(지금 준비됨)’. I have prepared the house. = 집을 준비해 두었다."
+    },
+    {
+     "name": "room(자리)",
+     "text": "room은 ‘방’ 말고도 ‘공간, 자리’라는 뜻이 있습니다. room for the camels = 낙타들이 있을 자리."
+    }
+   ],
+   [
+    {
+     "name": "has + 과거분사",
+     "text": "‘~해 왔다, ~하게 되었다’. 지난 일이 지금까지 이어집니다. He has become great. = 그는 큰 사람이 되었다(지금도 그렇다)."
+    },
+    {
+     "name": "great 와 greatly",
+     "text": "great는 형용사(큰), greatly는 부사(크게). 형용사에 -ly를 붙이면 부사가 되는 말이 많습니다."
+    }
+   ],
+   [
+    {
+     "name": "Will you ~?",
+     "text": "‘~하겠니?, ~할 거니?’ 상대의 뜻을 묻습니다. Will you go with this man? = 이 사람과 함께 가겠느냐?"
+    },
+    {
+     "name": "I will ~(의지)",
+     "text": "‘(내가) ~하겠다’. 스스로 정한 뜻을 말합니다. I will go. = 가겠습니다."
+    }
+   ],
+   [
+    {
+     "name": "was + 과거분사(수동태)",
+     "text": "‘~되었다, ~받았다’. was comforted = 위로를 받았다. comfort(위로하다)의 과거분사입니다."
+    },
+    {
+     "name": "after + 명사",
+     "text": "‘~ 뒤에’. after his mother’s death = 어머니의 죽음 뒤에."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 15,
+  "title": "에서와 야곱",
+  "grammar": [
+   [
+    {
+     "name": "give A to B",
+     "text": "‘A를 B에게 주다’. give–gave–given. gave all to Isaac = 모든 것을 이삭에게 주었다."
+    },
+    {
+     "name": "all that ~",
+     "text": "‘~한 모든 것’. all that he had = 그가 가진 모든 것."
+    }
+   ],
+   [
+    {
+     "name": "after + 명사",
+     "text": "‘~ 뒤에, ~ 후에’. after the death of Abraham = 아브라함의 죽음 뒤에."
+    },
+    {
+     "name": "by + 장소",
+     "text": "‘~ 곁에, ~ 가까이’. lived by Beer Lahai Roi = 브엘라해로이 곁에 살았다."
+    }
+   ],
+   [
+    {
+     "name": "These are ~",
+     "text": "‘이들은 ~이다’. these(이것들)는 여럿일 때 씁니다. 하나면 This is ~."
+    },
+    {
+     "name": "according to ~",
+     "text": "‘~에 따라’. according to their nations = 그들의 민족에 따라."
+    }
+   ],
+   [
+    {
+     "name": "there were ~",
+     "text": "‘~이 있었다’. 여럿이면 were, 하나면 was를 씁니다."
+    },
+    {
+     "name": "behold",
+     "text": "‘보라’. 놀라운 일을 알릴 때 쓰는 옛말입니다."
+    }
+   ],
+   [
+    {
+     "name": "명사, 명사(같은 사람 다시 말하기)",
+     "text": "a skilful hunter, a man of the field는 콤마로 같은 사람을 다른 말로 다시 설명합니다."
+    },
+    {
+     "name": "~ing(분사)",
+     "text": "living in tents = ‘장막에 살면서’. 앞 사람의 모습을 덧붙여 줍니다."
+    }
+   ],
+   [
+    {
+     "name": "come in from ~",
+     "text": "‘~에서 들어오다’. came in from the field = 들에서 들어왔다."
+    },
+    {
+     "name": "be famished",
+     "text": "‘몹시 배고프다’. 일상에서는 I'm starving.도 많이 씁니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 16,
+  "title": "이삭과 우물",
+  "grammar": [
+   [
+    {
+     "name": "명령문(동사로 시작)",
+     "text": "주어 없이 동사로 시작하면 ‘~하라’는 명령입니다. Live in this land. = 이 땅에 살아라."
+    },
+    {
+     "name": "will + 동사(약속)",
+     "text": "‘~하겠다’. 앞으로의 일이나 약속을 말합니다. I will bless you. = 내가 너에게 복을 주겠다."
+    }
+   ],
+   [
+    {
+     "name": "ask + 사람 + about ~",
+     "text": "‘누구에게 ~에 대해 묻다’. asked him about his wife = 그에게 그의 아내에 대해 물었다."
+    },
+    {
+     "name": "be afraid to ~",
+     "text": "‘~하기가 두렵다’. 뒤에 동사 원형이 옵니다. I'm afraid to fly.(비행기 타기가 무서워요)"
+    }
+   ],
+   [
+    {
+     "name": "불규칙 과거형",
+     "text": "leave–left(떠났다), dig–dug(팠다)처럼 -ed가 붙지 않는 동사가 있습니다. 하나씩 외워 둡니다."
+    },
+    {
+     "name": "argue over ~",
+     "text": "‘~을 두고 다투다’. They didn’t argue over that one. = 그것을 두고는 다투지 않았다."
+    }
+   ],
+   [
+    {
+     "name": "one another",
+     "text": "‘서로’. swore an oath to one another = 서로에게 맹세했다. each other와 같은 뜻입니다."
+    },
+    {
+     "name": "in peace",
+     "text": "‘평안히, 사이좋게’. 다툼 없이 헤어지는 모습입니다. They departed in peace. = 평안히 떠났다."
+    }
+   ],
+   [
+    {
+     "name": "When ~, (~할 때)",
+     "text": "When 뒤에 때를 말하는 문장이 오고, 쉼표 뒤에 그때 일어난 일이 옵니다."
+    },
+    {
+     "name": "숫자 + years old",
+     "text": "나이를 말할 때 씁니다. forty years old = 마흔 살. I'm thirty years old.(저는 서른 살입니다)"
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 17,
+  "title": "가로챈 축복",
+  "grammar": [
+   [
+    {
+     "name": "make + 사람 + 물건",
+     "text": "‘누구에게 무엇을 만들어 주다’. Make me savoury food. = 나에게 맛있는 음식을 만들어 다오."
+    },
+    {
+     "name": "that ~ may …",
+     "text": "‘~가 …하도록’. 목적을 나타내는 옛 표현입니다. that I may eat = 내가 먹을 수 있도록."
+    }
+   ],
+   [
+    {
+     "name": "이름 + 관계(동격)",
+     "text": "Rebekah his mother = 그의 어머니 리브가, Esau my brother = 내 형 에서. 같은 사람을 두 번 나란히 부릅니다."
+    },
+    {
+     "name": "A is ~, and I am …(대조)",
+     "text": "두 사람을 견주어 말할 때 and로 잇습니다. He is tall, and I am short.(그는 키가 크고, 나는 작다)"
+    }
+   ],
+   [
+    {
+     "name": "’s 와 of",
+     "text": "Jacob’s voice(야곱의 목소리)와 the hands of Esau(에서의 손)는 둘 다 ‘~의’입니다. 사람 이름에는 보통 ’s를 씁니다."
+    },
+    {
+     "name": "feel – felt",
+     "text": "feel은 ‘만지다, 느끼다’, 과거형은 felt입니다. He felt him. = 그를 만져 보았다."
+    }
+   ],
+   [
+    {
+     "name": "Do you have ~?",
+     "text": "‘~이 있습니까?’ 가진 것을 묻는 기본 의문문입니다. Do you have a pen?(펜 있어요?)"
+    },
+    {
+     "name": "weep – wept",
+     "text": "weep은 ‘울다’, 과거형은 wept입니다. 일상에서는 cry를 더 많이 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "a few + 복수 명사",
+     "text": "‘몇몇의, 조금의’. a few days = 며칠. 셀 수 있는 것에 씁니다."
+    },
+    {
+     "name": "until ~",
+     "text": "‘~할 때까지’. until your brother’s fury turns away = 네 형의 분노가 풀릴 때까지."
+    }
+   ],
+   [
+    {
+     "name": "May + 주어 + 동사(기원)",
+     "text": "‘~하기를 빕니다’. May God bless you. = 하나님이 당신에게 복 주시기를."
+    },
+    {
+     "name": "make + 사람 + 형용사",
+     "text": "‘누구를 ~하게 만들다’. make you fruitful = 너를 열매 맺게 하다. 예: The news made me happy.(그 소식이 나를 기쁘게 했다)"
+    }
+   ],
+   [
+    {
+     "name": "see that ~",
+     "text": "‘~임을 보다(알다)’. that 뒤에 본 내용이 문장으로 옵니다. Esau saw that ~ = 에서는 ~임을 알았다."
+    },
+    {
+     "name": "please(동사)",
+     "text": "please는 ‘부디’ 말고도 ‘~을 기쁘게 하다’라는 동사입니다. didn’t please Isaac = 이삭을 기쁘게 하지 못했다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 18,
+  "title": "벧엘의 사다리와 라반의 집",
+  "grammar": [
+   [
+    {
+     "name": "wherever",
+     "text": "‘어디로 ~하든지, ~하는 곳마다’. wherever you go = 네가 어디로 가든지. 예: I'll follow you wherever you go.(네가 어디 가든 따라갈게)"
+    },
+    {
+     "name": "will + 동사원형",
+     "text": "‘~하겠다, ~할 것이다’ — 앞으로의 일이나 약속을 말합니다. will keep you = 너를 지키겠다."
+    }
+   ],
+   [
+    {
+     "name": "surely",
+     "text": "‘분명히, 확실히’. 문장 앞에 와서 말하는 사람의 확신을 나타냅니다."
+    },
+    {
+     "name": "didn't + 동사원형",
+     "text": "‘~하지 않았다’(과거 부정). didn't know = 알지 못했다. did 다음에는 동사원형(know)이 옵니다."
+    }
+   ],
+   [
+    {
+     "name": "Where are you from?",
+     "text": "‘어디서 왔어요?, 고향이 어디예요?’ 답은 I'm from ~.(저는 ~에서 왔어요)로 합니다."
+    },
+    {
+     "name": "say to + 사람",
+     "text": "‘~에게 말하다’. said는 say의 과거형입니다. said to them = 그들에게 말했다."
+    }
+   ],
+   [
+    {
+     "name": "seem to + 사람",
+     "text": "‘~에게 …처럼 보이다(여겨지다)’. They seemed to him but a few days. = 그에게는 며칠같이 여겨졌다. 여기서 but은 ‘겨우, 단지’."
+    },
+    {
+     "name": "for(왜냐하면)",
+     "text": "문장 중간의 for는 ‘~이기 때문에’라는 이유를 나타내기도 합니다. for the love he had for her = 그녀를 사랑했기 때문에."
+    }
+   ],
+   [
+    {
+     "name": "gather together",
+     "text": "‘함께 모으다, 모이다’. gathered는 gather의 과거형입니다."
+    },
+    {
+     "name": "make a feast",
+     "text": "‘잔치를 열다’. make는 ‘만들다’ 말고도 make a plan(계획을 세우다)처럼 여러 일을 ‘하다’의 뜻으로 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "name + 사람 + 이름",
+     "text": "‘~을 …라고 이름 짓다’. named him Reuben = 그를 르우벤이라 이름 지었다."
+    },
+    {
+     "name": "because",
+     "text": "‘~이기 때문에’. 뒤에 이유가 되는 문장이 옵니다."
+    }
+   ],
+   [
+    {
+     "name": "this time",
+     "text": "‘이번에는’. 앞의 여러 번과 다르게 이번만은 하는 뜻을 담습니다."
+    },
+    {
+     "name": "stop + ~ing",
+     "text": "‘~하기를 멈추다’. stopped bearing = 낳기를 멈추었다. stop은 과거형이 stopped(p를 하나 더 씀)입니다."
+    }
+   ],
+   [
+    {
+     "name": "Happy am I(순서 바꾸기)",
+     "text": "원래는 I am happy.입니다. 기쁨을 힘주어 말하려고 Happy를 맨 앞으로 꺼냈습니다."
+    },
+    {
+     "name": "call + 사람 + 형용사",
+     "text": "‘~을 …하다고 부르다’. call me happy = 나를 행복하다(복되다) 부르다."
+    }
+   ],
+   [
+    {
+     "name": "find–found",
+     "text": "find(찾다)의 과거형은 found입니다. found mandrakes in the field = 들에서 합환채를 찾았다."
+    },
+    {
+     "name": "bring A to B",
+     "text": "‘A를 B에게 가져오다’. bring의 과거형은 brought입니다."
+    }
+   ],
+   [
+    {
+     "name": "listen to ~",
+     "text": "‘~의 말을 (귀 기울여) 듣다’. listened to her = 그녀의 말을 들었다."
+    },
+    {
+     "name": "-ed(과거형)",
+     "text": "remember → remembered, listen → listened, open → opened. 동사 끝에 -ed를 붙이면 지난 일이 됩니다."
+    }
+   ],
+   [
+    {
+     "name": "You know how ~",
+     "text": "‘~가 어떠했는지 당신이 안다’. how 뒤에 주어+동사가 오면 ‘어떻게 ~하는지’라는 덩어리가 됩니다."
+    },
+    {
+     "name": "have + 과거분사(현재완료)",
+     "text": "지난 일이 지금까지 이어짐을 말합니다. I have served you = 지금껏 당신을 섬겨 왔다."
+    }
+   ],
+   [
+    {
+     "name": "increase",
+     "text": "‘늘다, 불어나다’. increased exceedingly = 아주 크게 불어났다(번창했다)."
+    },
+    {
+     "name": "복수형 -s",
+     "text": "둘 이상이면 명사 끝에 -s를 붙입니다. flock → flocks, servant → servants, camel → camels."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 19,
+  "title": "이스라엘이 된 야곱",
+  "grammar": [
+   [
+    {
+     "name": "명령문(동사원형으로 시작)",
+     "text": "주어 없이 동사원형으로 시작하면 ‘~하라’는 명령입니다. Return to the land = 그 땅으로 돌아가라."
+    },
+    {
+     "name": "will be with ~",
+     "text": "will은 앞으로의 일(미래)을 말합니다. I will be with you. = 내가 너와 함께하겠다."
+    }
+   ],
+   [
+    {
+     "name": "was told(수동태)",
+     "text": "be + 과거분사 = ‘~되다, ~받다’. tell(말하다)–told. was told = 말을 들었다(전해 들었다)."
+    },
+    {
+     "name": "had fled(과거완료)",
+     "text": "had + 과거분사는 ‘과거의 그때보다 더 먼저’ 일어난 일입니다. 라반이 들었을 때 야곱은 이미 도망한 뒤였습니다. flee–fled."
+    }
+   ],
+   [
+    {
+     "name": "catch up with ~",
+     "text": "‘~를 따라잡다’. catch–caught. Laban caught up with Jacob. = 라반이 야곱을 따라잡았다."
+    },
+    {
+     "name": "pitch a tent",
+     "text": "‘텐트(장막)를 치다’. had pitched는 과거완료로, 라반이 오기 전에 이미 쳐 두었다는 뜻입니다."
+    }
+   ],
+   [
+    {
+     "name": "have been(현재완료)",
+     "text": "have + 과거분사는 ‘지금까지 쭉 ~해 왔다’입니다. I have been in your house. = 지금까지 당신 집에 있어 왔다."
+    },
+    {
+     "name": "for의 두 쓰임",
+     "text": "for + 사람·물건은 ‘~을 위해’(for your two daughters), 숫자 + years 앞뒤에서는 ‘~ 동안’의 기간을 나타냅니다."
+    }
+   ],
+   [
+    {
+     "name": "let’s + 동사원형",
+     "text": "‘~하자’는 권유입니다. let’s make a covenant = 언약을 맺자."
+    },
+    {
+     "name": "between A and B",
+     "text": "‘A와 B 사이에’. between me and you = 나와 너 사이에."
+    }
+   ],
+   [
+    {
+     "name": "go on one's way",
+     "text": "‘가던 길을 계속 가다’. went는 go의 과거입니다."
+    },
+    {
+     "name": "meet–met",
+     "text": "meet(만나다)의 과거는 met입니다. 규칙(-ed)을 따르지 않는 불규칙 동사입니다."
+    }
+   ],
+   [
+    {
+     "name": "be coming(현재진행)",
+     "text": "be + ~ing = ‘~하고 있다’. He is coming = 그가 오고 있다. 곧 일어날 일을 말할 때도 씁니다."
+    },
+    {
+     "name": "to + 동사(목적)",
+     "text": "‘~하러, ~하기 위해’. coming to meet you = 당신을 만나러 오는."
+    }
+   ],
+   [
+    {
+     "name": "be worthy of ~",
+     "text": "‘~을 받을 만하다’. not worthy of = ~을 받을 자격이 없다."
+    },
+    {
+     "name": "the least",
+     "text": "little(작은)–less–least. the least = 가장 작은 것. 가장 작은 은혜에도 못 미친다는 겸손한 말입니다."
+    }
+   ],
+   [
+    {
+     "name": "that which ~",
+     "text": "‘~하는 것’(= what). that which he had = 그가 가진 것."
+    },
+    {
+     "name": "a present for ~",
+     "text": "‘~에게 줄 선물’. for는 ‘~을 위한’입니다. a present for Esau = 에서에게 줄 선물."
+    }
+   ],
+   [
+    {
+     "name": "let + 사람 + 동사원형",
+     "text": "‘~가 …하게 두다(허락하다)’. Let me go. = 나를 가게 해 다오."
+    },
+    {
+     "name": "unless",
+     "text": "‘~하지 않으면’(= if not). unless you bless me = 당신이 내게 복을 주지 않으면."
+    }
+   ],
+   [
+    {
+     "name": "no longer",
+     "text": "‘더 이상 ~않다’. will no longer be called Jacob = 더 이상 야곱이라 불리지 않을 것이다."
+    },
+    {
+     "name": "not A but B",
+     "text": "‘A가 아니라 B’. no longer Jacob, but Israel = 이제 야곱이 아니라 이스라엘."
+    }
+   ],
+   [
+    {
+     "name": "동사 나열 A, B, C, and D",
+     "text": "한 사람이 한 일을 쉼표로 늘어놓고 마지막 앞에 and를 씁니다. ran, embraced, fell, kissed — 모두 과거형."
+    },
+    {
+     "name": "불규칙 과거",
+     "text": "run–ran(달리다), fall–fell(떨어지다·엎드리다), weep–wept(울다)."
+    }
+   ],
+   [
+    {
+     "name": "enough",
+     "text": "‘충분한 것, 넉넉함’. I have enough. = 나는 충분히 가지고 있다."
+    },
+    {
+     "name": "yours(소유대명사)",
+     "text": "‘너의 것’. your + 명사를 한 단어로 줄인 말입니다. mine(내 것), yours(네 것)."
+    }
+   ],
+   [
+    {
+     "name": "according to ~",
+     "text": "‘~에 따라, ~에 맞추어’. according to the pace = 걸음(속도)에 맞추어."
+    },
+    {
+     "name": "gently(부사)",
+     "text": "형용사 gentle(부드러운)에 -ly를 붙이면 부사 ‘부드럽게, 천천히’가 됩니다."
+    }
+   ],
+   [
+    {
+     "name": "build + 사람 + 물건",
+     "text": "‘~에게 …을 지어 주다’. built himself a house = 자기 자신에게(자기를 위해) 집을 지었다. build–built."
+    },
+    {
+     "name": "make–made",
+     "text": "make(만들다)의 과거는 made입니다. made shelters = 우리를 만들었다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 20,
+  "title": "디나와 셰켐",
+  "grammar": [
+   [
+    {
+     "name": "A, B(같은 사람 다시 말하기)",
+     "text": "Dinah, the daughter of Leah는 ‘디나, 곧 레아의 딸’. 콤마 뒤에서 앞사람이 누구인지 다시 설명합니다."
+    },
+    {
+     "name": "whom",
+     "text": "앞의 사람을 설명하는 말을 잇습니다. whom she bore to Jacob = 그녀가 야곱에게 낳아 준 (딸)."
+    }
+   ],
+   [
+    {
+     "name": "talk with + 사람",
+     "text": "‘~와 이야기하다(의논하다)’. talk with him = 그와 이야기하다."
+    },
+    {
+     "name": "to + 동사원형(목적)",
+     "text": "‘~하려고, ~하러’. went out to Jacob to talk = 이야기하려고 야곱에게 나갔다."
+    }
+   ],
+   [
+    {
+     "name": "let + 사람 + 동사원형",
+     "text": "‘~가 …하게 하다(허락하다)’. let them live = 그들이 살게 하다."
+    },
+    {
+     "name": "형용사 + enough",
+     "text": "‘충분히 ~한’. large enough = 충분히 넓은. enough는 형용사 뒤에 옵니다."
+    }
+   ],
+   [
+    {
+     "name": "trouble(동사)",
+     "text": "‘괴롭히다, 곤란하게 하다’. You have troubled me = 너희가 나를 곤란하게 했다."
+    },
+    {
+     "name": "make + 사람 + 형용사",
+     "text": "‘~을 …하게 만들다’. make me odious = 나를 미움받게 만들다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 21,
+  "title": "벧엘로 올라가라",
+  "grammar": [
+   [
+    {
+     "name": "put away",
+     "text": "‘치우다, 버리다’. Put away the foreign gods. = 이방 신들을 치워 버려라."
+    },
+    {
+     "name": "명령문 나열",
+     "text": "동사원형으로 시작하는 명령을 쉼표와 and로 이어 늘어놓습니다. Put away …, purify …, and change …."
+    }
+   ],
+   [
+    {
+     "name": "call + 장소 + 이름",
+     "text": "‘~을 …라고 부르다’. called the place El Beth El = 그곳을 엘벧엘이라 불렀다."
+    },
+    {
+     "name": "because ~",
+     "text": "‘~ 때문에’. 뒤에 주어와 동사가 있는 문장이 옵니다. because there God was revealed to him."
+    }
+   ],
+   [
+    {
+     "name": "Be + 형용사(명령)",
+     "text": "‘~하라, ~이 되어라’. Be fruitful = 열매를 많이 맺으라. 일상에서는 Be careful.(조심해)처럼 씁니다."
+    },
+    {
+     "name": "God Almighty",
+     "text": "Almighty(전능한)가 이름 뒤에 붙은 특별한 꼴입니다. 보통 형용사는 명사 앞에 옵니다."
+    }
+   ],
+   [
+    {
+     "name": "the name of ~",
+     "text": "‘~의 이름’. of는 ‘~의’입니다. the name of the place = 그곳의 이름."
+    },
+    {
+     "name": "speak–spoke",
+     "text": "speak(말하다)의 과거는 spoke입니다. God spoke with him = 하나님이 그와 말씀하셨다."
+    }
+   ],
+   [
+    {
+     "name": "There was ~",
+     "text": "‘~이 있었다’. There is(있다)의 과거입니다. There was still some distance = 아직 거리가 좀 있었다."
+    },
+    {
+     "name": "distance to ~",
+     "text": "‘~까지의 거리’. some distance to come to Ephrath = 에브랏까지 갈 거리."
+    }
+   ],
+   [
+    {
+     "name": "spread–spread",
+     "text": "spread(펴다, 치다)는 현재·과거·과거분사가 모두 같은 꼴입니다. 여기서는 과거 ‘쳤다’."
+    },
+    {
+     "name": "beyond",
+     "text": "‘~ 너머에, ~ 저편에’. beyond the tower = 망대 너머에."
+    }
+   ],
+   [
+    {
+     "name": "The days of ~",
+     "text": "‘~의 날수’, 곧 한평생입니다. 주어가 복수(days)라서 were를 씁니다."
+    },
+    {
+     "name": "큰 수 읽기",
+     "text": "180 = one hundred and eighty. 영국식 영어는 hundred 뒤에 and를 넣어 읽습니다."
+    }
+   ],
+   [
+    {
+     "name": "too ~ for 사람 to ~",
+     "text": "‘너무 ~해서 …가 ~할 수 없다’. too great for them to dwell together = 너무 많아서 함께 살 수 없었다."
+    },
+    {
+     "name": "because of + 명사",
+     "text": "‘~ 때문에’. because 뒤에는 문장, because of 뒤에는 명사가 옵니다."
+    }
+   ],
+   [
+    {
+     "name": "명사’s (소유)",
+     "text": "이름 뒤에 ’s를 붙이면 ‘~의’가 됩니다. Esau’s sons = 에서의 아들들."
+    },
+    {
+     "name": "쉼표로 덧붙이기(동격)",
+     "text": "Eliphaz, the son of Adah = 아다의 아들인 엘리바스. 쉼표 뒤에서 앞의 사람이 누구인지 풀어 줍니다."
+    }
+   ],
+   [
+    {
+     "name": "사람 + who ~",
+     "text": "who가 앞의 사람을 꾸밉니다. Anah who found the hot springs = 온천을 찾아낸 아나."
+    },
+    {
+     "name": "as ~ (~하다가)",
+     "text": "as는 ‘~하는 동안, ~하다가’. as he fed the donkeys = 나귀를 먹이다가. feed–fed."
+    }
+   ],
+   [
+    {
+     "name": "reign over ~",
+     "text": "‘~을 다스리다’. reigned over the children of Israel = 이스라엘 자손을 다스렸다."
+    },
+    {
+     "name": "before + 문장",
+     "text": "‘~하기 전에’. before any king reigned = 어떤 왕이 다스리기 전에."
+    }
+   ],
+   [
+    {
+     "name": "These are ~",
+     "text": "‘이것들(이들)은 ~이다’. 여럿을 가리킬 때 this 대신 these, is 대신 are를 씁니다."
+    },
+    {
+     "name": "according to ~",
+     "text": "‘~에 따라’. according to their habitations = 그들의 거처에 따라."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 22,
+  "title": "꿈꾸는 요셉",
+  "grammar": [
+   [
+    {
+     "name": "more than ~",
+     "text": "‘~보다 더’. loved Joseph more than all his children = 모든 자녀보다 요셉을 더 사랑했다."
+    },
+    {
+     "name": "make + 사람 + 물건",
+     "text": "‘~에게 …을 만들어 주다’. made him a tunic = 그에게 긴 옷을 만들어 주었다."
+    }
+   ],
+   [
+    {
+     "name": "dream a dream",
+     "text": "‘꿈을 꾸다’. 동사와 같은 뿌리의 명사를 목적어로 씁니다. dream–dreamt(꿈꾸었다)."
+    },
+    {
+     "name": "all the more",
+     "text": "‘더욱더, 한층 더’. hated him all the more = 그를 더욱 미워했다."
+    }
+   ],
+   [
+    {
+     "name": "look for ~",
+     "text": "‘~을 찾다’. I am looking for = 찾고 있다(진행 중)."
+    },
+    {
+     "name": "Tell me where ~",
+     "text": "‘어디서 ~하는지 알려 주세요’. where 뒤는 묻는 순서가 아니라 ‘주어 + 동사’(they are feeding) 순서입니다."
+    }
+   ],
+   [
+    {
+     "name": "Let's not ~",
+     "text": "‘~하지 말자’. Let's(~하자) 뒤에 not을 넣으면 반대가 됩니다."
+    },
+    {
+     "name": "deliver A out of B",
+     "text": "‘A를 B에서 건져 내다(구하다)’. out of their hand = 그들의 손에서."
+    }
+   ],
+   [
+    {
+     "name": "sit down to ~",
+     "text": "‘앉아서 ~하다’. sat는 sit(앉다)의 과거형입니다."
+    },
+    {
+     "name": "lift up one's eyes",
+     "text": "‘눈을 들다’ — 고개를 들어 멀리 바라보는 모습입니다."
+    }
+   ],
+   [
+    {
+     "name": "refuse to ~",
+     "text": "‘~하기를 거절하다’. refused to be comforted = 위로받기를 거절했다."
+    },
+    {
+     "name": "to be + 과거분사",
+     "text": "‘~되기를, ~받기를’. to comfort(위로하다) → to be comforted(위로받다)."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 23,
+  "title": "유다와 타말",
+  "grammar": [
+   [
+    {
+     "name": "at that time",
+     "text": "‘그 무렵, 그때에’. 이야기의 때를 정해 줍니다."
+    },
+    {
+     "name": "whose + 명사",
+     "text": "‘그의 ~가 …인’. a certain Adullamite, whose name was Hirah = 이름이 히라인 어떤 아둘람 사람."
+    }
+   ],
+   [
+    {
+     "name": "take a wife",
+     "text": "‘아내를 맞다(얻다)’. took는 take의 과거형입니다."
+    },
+    {
+     "name": "firstborn",
+     "text": "‘맏아들, 처음 난 자’. first(처음) + born(태어난)."
+    }
+   ],
+   [
+    {
+     "name": "was told(수동)",
+     "text": "‘(누구에게서) 말을 들었다’. tell–told. Tamar was told = 타말이 (어떤 말을) 전해 들었다."
+    },
+    {
+     "name": "be going up to + 장소",
+     "text": "‘~로 올라가고 있다’. 뒤의 to shear는 ‘깎으러’라는 목적입니다."
+    }
+   ],
+   [
+    {
+     "name": "more + 형용사 + than",
+     "text": "‘~보다 더 …한’. more righteous than I = 나보다 더 의로운."
+    },
+    {
+     "name": "acknowledge",
+     "text": "‘(사실이라고) 인정하다, 알아보다’. acknowledged them = 그것들이 자기 것임을 인정했다."
+    }
+   ],
+   [
+    {
+     "name": "When ~, ...",
+     "text": "‘~할 때 …’. When she travailed = 그녀가 해산할 때."
+    },
+    {
+     "name": "come out",
+     "text": "‘나오다’. came out first = 먼저 나왔다. come의 과거형은 came입니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 24,
+  "title": "포티팔의 집과 감옥",
+  "grammar": [
+   [
+    {
+     "name": "be with + 사람",
+     "text": "‘~와 함께 있다, ~의 편이 되어 주다’. The LORD was with Joseph. = 주께서 요셉과 함께 계셨다. 일상에서는 I'm with you.(나는 네 편이야)처럼 씁니다."
+    },
+    {
+     "name": "a + 형용사 + 명사",
+     "text": "a prosperous man(잘되는 사람)처럼 형용사는 명사 앞에 옵니다. prosperous는 ‘번성하는, 잘되는’."
+    }
+   ],
+   [
+    {
+     "name": "make + 사람 + 직책",
+     "text": "‘~을 …로 삼다’. made him overseer = 그를 감독으로 삼았다. 예: They made her the leader.(그들은 그녀를 리더로 삼았다)"
+    },
+    {
+     "name": "목적어를 앞으로",
+     "text": "all that he had he put into his hand는 원래 he put all that he had into his hand입니다. ‘가진 모든 것’을 강조하려고 앞으로 꺼냈습니다."
+    }
+   ],
+   [
+    {
+     "name": "How can I ~?",
+     "text": "‘제가 어떻게 ~하겠어요?’ — 묻는 꼴이지만 ‘절대 못 한다’는 강한 거절입니다(수사 의문문)."
+    },
+    {
+     "name": "against",
+     "text": "‘~에 맞서, ~을 거슬러’. sin against God = 하나님께 죄를 짓다."
+    }
+   ],
+   [
+    {
+     "name": "the place where ~",
+     "text": "‘~하는 곳’. where가 앞의 place를 꾸밉니다. 예: This is the place where I grew up.(여기가 내가 자란 곳이다)"
+    },
+    {
+     "name": "were bound(수동태)",
+     "text": "be + 과거분사 = ‘~되다’. bind(묶다)–bound. were bound = 묶여(갇혀) 있었다."
+    }
+   ],
+   [
+    {
+     "name": "show kindness to ~",
+     "text": "‘~에게 친절(인자)을 베풀다’. show–showed–shown."
+    },
+    {
+     "name": "give + 사람 + 물건",
+     "text": "‘누구에게 무엇을 주다’. gave him favour = 그에게 호의를 주었다(얻게 했다)."
+    }
+   ],
+   [
+    {
+     "name": "take care of ~",
+     "text": "‘~을 돌보다’. take–took. Take care!는 헤어질 때 ‘잘 지내’라는 인사입니다."
+    },
+    {
+     "name": "assign A to B",
+     "text": "‘A를 B에게 맡기다(배정하다)’. assigned them to Joseph = 그들을 요셉에게 맡겼다."
+    }
+   ],
+   [
+    {
+     "name": "there is no one who ~",
+     "text": "‘~할 사람이 아무도 없다’. who 뒤에 그 사람이 하는 일이 옵니다."
+    },
+    {
+     "name": "belong to ~",
+     "text": "‘~에 속하다, ~의 것이다’. This bag belongs to me.(이 가방은 내 거야)"
+    }
+   ],
+   [
+    {
+     "name": "명령문 + please",
+     "text": "동사로 시작하면 ‘~해 주세요’. Please를 붙이면 정중한 부탁이 됩니다. Remember me. / Please show kindness to me."
+    },
+    {
+     "name": "it is well with you",
+     "text": "‘당신이 잘되다’. 여기서 it은 형편·상황을 가리킵니다."
+    }
+   ],
+   [
+    {
+     "name": "its 와 it's",
+     "text": "its = ‘그것의’(소유), it's = it is(그것은 ~이다). This is its interpretation. = 이것이 그것의 해석이다."
+    },
+    {
+     "name": "A are B",
+     "text": "The three baskets are three days. — 주어가 여럿(baskets)이라 is가 아니라 are."
+    }
+   ],
+   [
+    {
+     "name": "forget–forgot–forgotten",
+     "text": "불규칙 동사. forget(잊다)의 과거는 forgot. 비슷한 꼴: get–got–gotten."
+    },
+    {
+     "name": "yet",
+     "text": "문장 앞의 Yet은 ‘그런데도, 그러나’. 요셉의 부탁(40:14)이 있었는데도 잊었다는 뜻을 살립니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 25,
+  "title": "파라오의 꿈",
+  "grammar": [
+   [
+    {
+     "name": "dream – dreamt",
+     "text": "dream(꿈꾸다)의 과거형은 dreamt 또는 dreamed입니다. Pharaoh dreamt. = 파라오가 꿈을 꾸었다."
+    },
+    {
+     "name": "behold",
+     "text": "‘보라’라는 옛말로, 놀라운 장면을 보여 줄 때 씁니다. 오늘날에는 look을 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "remember",
+     "text": "‘기억하다, 생각나다’. I remember my faults. = 내 잘못이 생각납니다."
+    },
+    {
+     "name": "spoke to + 사람, saying",
+     "text": "‘~에게 말하여 이르기를’. 뒤에 따옴표로 한 말을 그대로 옮깁니다. spoke는 speak의 과거형입니다."
+    }
+   ],
+   [
+    {
+     "name": "isn’t = is not",
+     "text": "is not을 줄여 isn’t라고 씁니다. It isn’t in me. = 그것은 제 안에 있지 않습니다."
+    },
+    {
+     "name": "will + 동사원형",
+     "text": "앞으로 일어날 일을 말합니다. God will give ~ = 하나님께서 ~을 주실 것입니다."
+    }
+   ],
+   [
+    {
+     "name": "be coming",
+     "text": "‘오고 있다’. 진행형으로 곧 다가올 일을 말합니다. Winter is coming. = 겨울이 다가오고 있다."
+    },
+    {
+     "name": "throughout",
+     "text": "‘~ 전체에 걸쳐, 구석구석’. throughout all the land = 온 땅에 걸쳐."
+    }
+   ],
+   [
+    {
+     "name": "Can we ~?",
+     "text": "‘우리가 ~할 수 있을까?’. can을 문장 앞에 두면 묻는 말이 됩니다."
+    },
+    {
+     "name": "such a ~ as this",
+     "text": "‘이와 같은 ~’. such a one as this = 이런 사람."
+    }
+   ],
+   [
+    {
+     "name": "~ years old",
+     "text": "나이를 말합니다. thirty years old = 서른 살. I'm ten years old. = 나는 열 살이에요."
+    },
+    {
+     "name": "when + 문장",
+     "text": "‘~할 때’. when he stood before Pharaoh = 그가 파라오 앞에 섰을 때."
+    }
+   ],
+   [
+    {
+     "name": "make + 사람 + 형용사",
+     "text": "‘~을 …하게 하다’. made me fruitful = 나를 열매 맺게 하셨다."
+    },
+    {
+     "name": "call A B",
+     "text": "‘A를 B라고 부르다, 이름 짓다’. 여기서는 the name of the second(A)가 앞으로 나왔습니다."
+    }
+   ],
+   [
+    {
+     "name": "to + 동사(목적)",
+     "text": "‘~하려고’. to buy grain = 곡식을 사려고."
+    },
+    {
+     "name": "because + 문장",
+     "text": "‘~하기 때문에’. 이유를 뒤에 붙입니다. because the famine was severe = 기근이 심했기 때문에."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 26,
+  "title": "곡식을 사러 온 형들",
+  "grammar": [
+   [
+    {
+     "name": "’s (소유)",
+     "text": "이름 뒤에 ’s를 붙이면 ‘~의’가 됩니다. Joseph’s brothers = 요셉의 형제들."
+    },
+    {
+     "name": "go down – went down",
+     "text": "‘내려가다’. go의 과거형은 went입니다. 높은 곳에서 낮은 곳으로 갈 때 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "are not",
+     "text": "be동사 뒤에 not을 붙이면 ‘~이 아니다’가 됩니다. are not spies = 첩자가 아닙니다."
+    },
+    {
+     "name": "honest",
+     "text": "‘정직한’. h 소리를 내지 않고 ‘아니스트’로 읽습니다."
+    }
+   ],
+   [
+    {
+     "name": "know that ~",
+     "text": "‘~라는 것을 알다’. that 뒤에 아는 내용을 문장으로 씁니다."
+    },
+    {
+     "name": "between",
+     "text": "‘(둘) 사이에’. between them = 그들 사이에."
+    }
+   ],
+   [
+    {
+     "name": "as + 문장",
+     "text": "‘~할 때, ~하다가’. As one of them opened his sack = 그들 중 하나가 자루를 열 때."
+    },
+    {
+     "name": "one of them",
+     "text": "‘그들 중 하나’. one of + 복수 명사 꼴로 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "tell + 사람 + 내용",
+     "text": "‘~에게 …을 말하다’. told him all = 그에게 모두 말했다. told는 tell의 과거형입니다."
+    },
+    {
+     "name": "happen to ~",
+     "text": "‘~에게 (일이) 일어나다’. all that had happened to them = 그들에게 일어났던 모든 일."
+    }
+   ],
+   [
+    {
+     "name": "I’ll = I will",
+     "text": "‘제가 ~하겠습니다’. 앞으로 할 일을 약속할 때 씁니다."
+    },
+    {
+     "name": "순서를 바꾼 문장",
+     "text": "From my hand will you require him.은 You will require him from my hand.의 순서를 바꿔 ‘내 손에서’를 힘주어 말한 것입니다."
+    }
+   ],
+   [
+    {
+     "name": "present",
+     "text": "명사로 ‘선물’입니다. gift와 같은 뜻입니다."
+    },
+    {
+     "name": "double",
+     "text": "‘두 배의’. double money = 두 배의 돈."
+    }
+   ],
+   [
+    {
+     "name": "Don’t be + 형용사",
+     "text": "‘~하지 마라’. Don’t be afraid. = 두려워하지 마십시오."
+    },
+    {
+     "name": "has given (현재완료)",
+     "text": "has + 과거분사는 ‘~해 주었다(그래서 지금 있다)’는 뜻입니다. given은 give의 과거분사입니다."
+    }
+   ],
+   [
+    {
+     "name": "well (형용사)",
+     "text": "well은 ‘잘’이라는 뜻 말고도 ‘건강한, 평안한’이라는 뜻이 있습니다. Is your father well? = 아버지는 건강하시냐?"
+    },
+    {
+     "name": "alive",
+     "text": "‘살아 있는’. 명사 앞이 아니라 be동사 뒤에 씁니다. Is he alive? = 그가 살아 있느냐?"
+    }
+   ],
+   [
+    {
+     "name": "as soon as ~",
+     "text": "‘~하자마자’. As soon as the morning was light = 아침이 밝자마자."
+    },
+    {
+     "name": "were sent (수동태)",
+     "text": "be동사 + 과거분사는 ‘~되었다, ~받았다’입니다. were sent away = 떠나보내졌다."
+    }
+   ],
+   [
+    {
+     "name": "as for ~",
+     "text": "‘~로 말하자면, ~은’. 이야기의 대상을 바꿀 때 씁니다. as for you = 너희로 말하면."
+    },
+    {
+     "name": "in peace",
+     "text": "‘평안히, 무사히’. go in peace = 평안히 가라."
+    }
+   ],
+   [
+    {
+     "name": "again",
+     "text": "‘다시, 또’. Go again. = 다시 가거라."
+    },
+    {
+     "name": "a little + 명사",
+     "text": "‘조금의 ~’. 셀 수 없는 것에 씁니다. a little food = 약간의 양식."
+    }
+   ],
+   [
+    {
+     "name": "let + 사람 + 동사",
+     "text": "‘~가 …하게 하다(허락하다)’. let the boy go up = 그 아이가 올라가게 하다."
+    },
+    {
+     "name": "instead of ~",
+     "text": "‘~ 대신에’. instead of the boy = 그 아이 대신에."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 27,
+  "title": "제가 요셉이니이다",
+  "grammar": [
+   [
+    {
+     "name": "come near to ~",
+     "text": "‘~에게 가까이 오다’. Come near to me. = 내게 가까이 오라."
+    },
+    {
+     "name": "please의 자리",
+     "text": "please는 문장 앞에도, 끝에도 붙일 수 있습니다. Come near to me, please. = Please come near to me."
+    }
+   ],
+   [
+    {
+     "name": "don’t be A, nor B",
+     "text": "‘A하지도, B하지도 마라’. nor는 앞의 부정을 이어 받아 ‘~도 아니다’가 됩니다."
+    },
+    {
+     "name": "to + 동사(목적)",
+     "text": "‘~하려고’. to preserve life = 생명을 보존하려고."
+    }
+   ],
+   [
+    {
+     "name": "weep – wept",
+     "text": "weep(울다)의 과거형은 wept입니다. 일상에서는 cry – cried를 더 자주 씁니다."
+    },
+    {
+     "name": "after that",
+     "text": "‘그 뒤에, 그러고 나서’. 일이 일어난 차례를 말할 때 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "See that ~",
+     "text": "‘꼭 ~하도록 해라’. See that you don’t quarrel. = 다투지 않도록 해라."
+    },
+    {
+     "name": "on the way",
+     "text": "‘가는 길에, 도중에’. on the way home = 집에 가는 길에."
+    }
+   ],
+   [
+    {
+     "name": "It is enough.",
+     "text": "‘충분하다, 이제 됐다’. enough는 ‘충분한’이라는 뜻입니다."
+    },
+    {
+     "name": "go and see",
+     "text": "‘가서 보다(만나다)’. 두 동작을 and로 잇습니다. I will go and see him. = 내가 가서 그를 보겠다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 28,
+  "title": "이집트로 내려간 야곱",
+  "grammar": [
+   [
+    {
+     "name": "Don't be afraid to ~",
+     "text": "‘~하기를 두려워하지 마라’. Don't be afraid to go down = 내려가기를 두려워하지 마라. be afraid는 ‘두려워하다’입니다."
+    },
+    {
+     "name": "for(접속사)",
+     "text": "문장 중간의 for는 ‘왜냐하면 ~이기 때문이다’라는 이유를 붙입니다. 오늘 말에서는 because를 더 많이 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "These are ~",
+     "text": "‘이것들은(이 사람들은) ~이다’. 여럿을 가리킬 때는 This is 대신 These are를 씁니다."
+    },
+    {
+     "name": "사람 + who ~",
+     "text": "who 뒤의 말이 앞의 사람을 꾸밉니다. the children of Israel, who came into Egypt = 이집트로 들어온 이스라엘 자손."
+    }
+   ],
+   [
+    {
+     "name": "명사’s",
+     "text": "이름 뒤에 ’s를 붙이면 ‘~의’가 됩니다. Jacob’s wife = 야곱의 아내."
+    },
+    {
+     "name": "A: B (콜론)",
+     "text": "쌍점(:) 뒤에 앞말의 내용을 늘어놓습니다. The sons of Rachel: Joseph and Benjamin = 라헬의 아들들은 요셉과 베냐민이다."
+    }
+   ],
+   [
+    {
+     "name": "be born",
+     "text": "‘태어나다’. 늘 be동사와 함께 씁니다. were born to him = 그에게서 태어났다."
+    },
+    {
+     "name": "soul",
+     "text": "본래 ‘혼, 영혼’이지만 여기서는 사람 한 명 한 명을 세는 말입니다. two souls = 두 사람."
+    }
+   ],
+   [
+    {
+     "name": "since(이유)",
+     "text": "since가 문장을 이으면 ‘~이니까, ~이므로’라는 이유가 됩니다. since I have seen your face = 네 얼굴을 보았으니."
+    },
+    {
+     "name": "have + 과거분사",
+     "text": "현재완료. ‘(이제) ~했다, ~한 적이 있다’. have seen = (지금) 보았다."
+    }
+   ],
+   [
+    {
+     "name": "when + 현재형",
+     "text": "앞으로 일어날 일이라도 when 뒤에는 현재형을 씁니다. when Pharaoh summons you = 파라오가 너희를 부를 때."
+    },
+    {
+     "name": "What is your occupation?",
+     "text": "‘직업이 무엇입니까?’ 서류나 공식 자리에서 쓰는 말입니다. 일상에서는 What do you do?를 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "make + 사람 + 동사원형",
+     "text": "‘~가 …하게 하다’. Make your father dwell = 네 아버지를 살게 하라. 동사 앞에 to를 붙이지 않습니다."
+    },
+    {
+     "name": "the best of ~",
+     "text": "‘~ 중에서 가장 좋은 것(곳)’. the best of the land = 그 땅에서 가장 좋은 곳."
+    }
+   ],
+   [
+    {
+     "name": "큰 수 읽기",
+     "text": "130은 one hundred and thirty입니다. 백(hundred) 뒤에 and를 넣어 읽는 것이 영국식입니다."
+    },
+    {
+     "name": "The years of ~ are …",
+     "text": "주어가 years(복수)라서 be동사도 are를 씁니다. ‘~의 햇수는 …이다’."
+    }
+   ],
+   [
+    {
+     "name": "provide A with B",
+     "text": "‘A에게 B를 공급하다(대 주다)’. provided his father … with bread = 아버지에게 양식을 대 주었다."
+    },
+    {
+     "name": "according to ~",
+     "text": "‘~에 따라’. according to the sizes = 크기(식구 수)에 따라."
+    }
+   ],
+   [
+    {
+     "name": "There was no ~",
+     "text": "‘~이 없었다’. There is(was) 뒤에 no + 명사를 두면 ‘하나도 없다’는 뜻입니다."
+    },
+    {
+     "name": "so that(결과)",
+     "text": "‘그래서 ~하게 되었다’. 앞의 원인 때문에 생긴 결과를 잇습니다."
+    }
+   ],
+   [
+    {
+     "name": "Let us ~",
+     "text": "‘우리가 ~하게 해 주세요’ 또는 ‘~합시다’. 줄여서 Let's라고 하면 ‘~하자’는 제안입니다."
+    },
+    {
+     "name": "life → lives",
+     "text": "life(목숨)의 복수는 lives(라이브즈)입니다. f로 끝나는 말은 복수에서 v로 바뀌는 일이 많습니다(knife → knives)."
+    }
+   ],
+   [
+    {
+     "name": "as you have said",
+     "text": "‘말씀하신 대로’. 여기서 as는 ‘~대로’라는 뜻입니다. I will do as you have said = 말씀하신 대로 하겠습니다."
+    },
+    {
+     "name": "you shall ~",
+     "text": "‘너는 ~하라’. 옛 영어에서 명령이나 굳은 약속을 나타냅니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 29,
+  "title": "야곱의 마지막 축복",
+  "grammar": [
+   [
+    {
+     "name": "Behold",
+     "text": "‘보라, 보십시오’. 상대의 주의를 끄는 옛 영어입니다. 오늘 말로는 Look!에 가깝습니다."
+    },
+    {
+     "name": "take ~ with 사람",
+     "text": "‘~을 데리고(가지고) 가다’. He took with him his two sons = 그는 두 아들을 데리고 갔다."
+    }
+   ],
+   [
+    {
+     "name": "appear to + 사람",
+     "text": "‘~에게 나타나다’. appeared to me = 내게 나타나셨다."
+    },
+    {
+     "name": "at + 작은 곳, in + 넓은 곳",
+     "text": "at Luz in the land of Canaan처럼 작은 곳은 at, 그것을 품은 넓은 지역은 in으로 씁니다."
+    }
+   ],
+   [
+    {
+     "name": "I didn't think I would ~",
+     "text": "‘내가 ~하게 될 줄은 생각 못 했다’. 뜻밖의 기쁨을 말할 때 씁니다."
+    },
+    {
+     "name": "let + 사람 + 동사원형",
+     "text": "‘~가 …하게 해 주다’. has let me see = 내가 보게 해 주셨다. 동사 앞에 to가 없습니다."
+    }
+   ],
+   [
+    {
+     "name": "stretch out",
+     "text": "‘(손·팔을) 쭉 뻗다’. stretched out his right hand = 오른손을 뻗었다."
+    },
+    {
+     "name": "lay – laid",
+     "text": "lay(놓다, 얹다)의 과거는 laid입니다. lie(눕다)의 과거 lay와 헷갈리기 쉬우니 함께 익혀 둡니다."
+    }
+   ],
+   [
+    {
+     "name": "before whom",
+     "text": "‘그분 앞에서’. 전치사(before) 뒤에서는 who 대신 whom을 씁니다. The God before whom ~ walked = 그 앞에서 ~가 걸었던 하나님."
+    },
+    {
+     "name": "feed – fed – fed",
+     "text": "‘먹이다, 먹여 기르다’. has fed me = 나를 (지금까지) 먹여 주셨다."
+    }
+   ],
+   [
+    {
+     "name": "Not so",
+     "text": "‘그렇지 않습니다’. 상대의 말이나 행동을 짧고 분명하게 바로잡는 말입니다."
+    },
+    {
+     "name": "명령문",
+     "text": "주어 없이 동사원형으로 시작하면 ‘~하세요’가 됩니다. Put your right hand ~ = 오른손을 ~에 얹으세요."
+    }
+   ],
+   [
+    {
+     "name": "be + ~ing (진행)",
+     "text": "‘~하고 있다, ~해 가고 있다’. I am dying = 나는 죽어 가고 있다."
+    },
+    {
+     "name": "bring A to B",
+     "text": "‘A를 B로 데려오다(데려가다)’. bring you again to the land = 너희를 다시 그 땅으로 데려가다."
+    }
+   ],
+   [
+    {
+     "name": "hear와 listen to",
+     "text": "hear는 ‘(소리가) 들리다, 듣다’, listen to는 ‘귀 기울여 듣다’입니다. 마음먹고 들을 때는 listen to를 씁니다."
+    },
+    {
+     "name": "you + 사람들 (부르는 말)",
+     "text": "you sons of Jacob = 너희 야곱의 아들들아. you 뒤에 무리 이름을 붙여 부릅니다."
+    }
+   ],
+   [
+    {
+     "name": "will + 동사원형",
+     "text": "‘~하겠다’. 말하는 사람의 뜻(의지)을 나타냅니다. I will divide = 내가 나누겠다."
+    },
+    {
+     "name": "divide와 scatter",
+     "text": "divide는 ‘나누다’, scatter는 ‘흩다’입니다. 반대말은 gather(모으다)입니다."
+    }
+   ],
+   [
+    {
+     "name": "색깔 + with ~",
+     "text": "‘~ 때문에(으로) …색이다’. red with wine = 포도주로 붉은."
+    },
+    {
+     "name": "같은 말 생략",
+     "text": "his teeth (will be) white with milk에서 앞에 나온 will be를 빼고 썼습니다. 반복을 줄이는 영어 습관입니다."
+    }
+   ],
+   [
+    {
+     "name": "have + 과거분사 (계속)",
+     "text": "‘(지금까지) 계속 ~해 왔다’. I have waited = 나는 (지금까지) 기다려 왔다."
+    },
+    {
+     "name": "wait for ~",
+     "text": "‘~을 기다리다’. 기다리는 대상 앞에 for를 꼭 씁니다. wait for your salvation = 주의 구원을 기다리다."
+    }
+   ],
+   [
+    {
+     "name": "set free",
+     "text": "‘풀려난, 자유롭게 된’. 명사 뒤에서 꾸밉니다. a doe set free = 풀려난 암사슴."
+    },
+    {
+     "name": "bear(낳다)",
+     "text": "동사 bear는 ‘낳다, 지다’입니다. 동물 곰(bear)과 철자가 같지만 다른 말입니다. bears beautiful fawns = 아름다운 새끼들을 낳는다."
+    }
+   ],
+   [
+    {
+     "name": "-ful (~이 가득한)",
+     "text": "명사 뒤에 -ful을 붙이면 ‘~이 가득한’ 형용사가 됩니다. fruit(열매) + ful = fruitful(열매 많은)."
+    },
+    {
+     "name": "by ~",
+     "text": "‘~ 곁에, ~ 옆에’. by a spring = 샘 곁에."
+    }
+   ],
+   [
+    {
+     "name": "what + 주어 + 동사",
+     "text": "‘~가 …한 것’. what their father spoke = 그들의 아버지가 한 말."
+    },
+    {
+     "name": "one's own",
+     "text": "‘자기 자신의’. his own blessing = 그 사람 자신에게 맞는 복."
+    }
+   ],
+   [
+    {
+     "name": "finish + ~ing",
+     "text": "‘~하기를 마치다’. finish 뒤에는 to가 아니라 ~ing가 옵니다. finished charging = 당부하기를 마쳤다."
+    },
+    {
+     "name": "was gathered to his people",
+     "text": "be + 과거분사(수동태) ‘~되다’. ‘자기 백성(조상)에게로 모여 갔다’는 죽음을 말하는 옛 표현입니다."
+    }
+   ]
+  ]
+ },
+ {
+  "unit": 30,
+  "title": "요셉의 용서",
+  "grammar": [
+   [
+    {
+     "name": "make + 사람 + 동사원형",
+     "text": "‘누구에게 ~하게 하다’. made you swear = 너에게 맹세하게 했다. 동사에 to를 붙이지 않습니다."
+    },
+    {
+     "name": "just like ~",
+     "text": "‘~한 그대로, 꼭 ~처럼’. just like he made you swear = 그가 맹세시킨 그대로."
+    }
+   ],
+   [
+    {
+     "name": "both A and B",
+     "text": "‘A와 B 둘 다’. Both chariots and horsemen = 병거와 기병 둘 다."
+    },
+    {
+     "name": "company(무리)",
+     "text": "company는 ‘회사’ 말고도 ‘함께 가는 무리, 일행’이라는 뜻이 있습니다. a very great company = 아주 큰 무리."
+    }
+   ],
+   [
+    {
+     "name": "mean – meant",
+     "text": "mean은 ‘뜻하다, 의도하다’, 과거형은 meant입니다. you meant evil = 너희는 악을 의도했다."
+    },
+    {
+     "name": "As for ~,",
+     "text": "‘~로 말하자면, ~은’. 말할 대상을 앞에 꺼내 놓습니다. As for me, I like tea.(나로 말하자면 차가 좋아)"
+    }
+   ],
+   [
+    {
+     "name": "큰 숫자 읽기",
+     "text": "110은 one hundred and ten입니다. 영국식 영어는 hundred 뒤에 and를 넣습니다."
+    },
+    {
+     "name": "live + 기간",
+     "text": "‘~ 동안 살다’. lived one hundred and ten years = 백십 년을 살았다."
+    }
+   ]
+  ]
+ }
+]

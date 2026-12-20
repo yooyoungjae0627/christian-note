@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#164e45">
+<title>창세기 영어 공부 · Christian Note</title>
+<link rel="stylesheet" href="study.css">
+<script defer src="study.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="./"><svg width="29" height="29" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 9Q10 5 3 6v19q7-1 13 2 6-3 13-2V6q-7-1-13 3v18M7 12l5 1m-5 4 5 1m8-5 5-1m-5 6 5-1"/></svg>Christian Note</a>
+<nav><a id="listen" href="../">영어·일본어 듣기</a><a href="../shadowing-player/">영상 연습 ↗</a></nav>
+</div></header>
+<main class="wrap">
+<div class="title"><div><p class="over">GENESIS　 /　 ENGLISH</p><h1>창세기 영어 공부</h1></div>
+<button id="review" aria-pressed="false">☆ 복습 <span id="starCount">0</span></button></div>
+<div class="selectors">
+<label>단원<select id="unit" aria-label="단원"></select></label>
+<label>레슨<select id="lesson" aria-label="레슨"></select></label>
+</div>
+<p id="loading" role="status">레슨을 불러오는 중입니다.</p>
+<div id="study" hidden>
+<div class="columns">
+<div class="work">
+<div id="modes" class="tabs" role="group" aria-label="연습 방식">
+<button data-mode="echo" aria-pressed="true">따라 말하기</button><button data-mode="speak" aria-pressed="false">한 → 영</button><button data-mode="write" aria-pressed="false">받아쓰기</button>
+</div>
+<section class="card">
+<div class="between"><span class="tag" id="kind"></span><span id="pos"></span></div>
+<div class="track"><div id="bar"></div></div>
+<div id="cue">
+<h2 id="phrase" lang="en"></h2>
+<div id="answer"><div id="sound"></div><div id="meaning"></div></div>
+</div>
+<form id="dictation" hidden><label for="input">들은 문장을 영어로 적으세요.</label>
+<div class="enter"><input id="input" lang="en" autocomplete="off" autocorrect="off" spellcheck="false"><button>확인</button></div>
+<p id="feedback" role="status"></p></form>
+<div class="controls">
+<button id="prev" aria-label="이전 문장">‹</button><button id="play">▶ 듣기</button><button id="next" aria-label="다음 문장">›</button>
+</div>
+<div class="between minor"><button id="star" aria-pressed="false">☆ 복습에 추가</button><button id="reveal">정답 보기</button><button id="done">✓ 연습 완료</button></div>
+<div class="settings">
+<label>속도<select id="rate"><option value="0.5">0.5배</option><option value="0.75">0.75배</option><option value="0.85">0.85배</option><option value="1">1배</option><option value="1.25">1.25배</option></select></label>
+<label>반복<select id="loops"><option value="1">1회</option><option value="2">2회</option><option value="3">3회</option><option value="5">5회</option><option value="0">계속</option></select></label>
+<label>따라 말할 틈<select id="gap"><option value="0">없음</option><option value="1">문장 길이</option><option value="2">두 배</option></select></label>
+</div>
+<p id="status" role="status"></p>
+</section>
+<details id="grammar"><summary>본문 문법</summary><div id="explain"></div></details>
+<details><summary>나의 연습 기록</summary>
+<div class="record"><p id="history"></p><label for="note">막힌 표현과 다음에 연습할 내용</label><textarea id="note" rows="3"></textarea><small>기록과 메모는 이 브라우저에만 저장됩니다.</small></div></details>
+</div>
+<aside>
+<div class="between"><h2 id="topic">레슨 문장</h2><button id="all">연속 듣기</button></div>
+<select id="track" aria-label="연습 범위"><option value="et">회화 · 연습 대화</option><option value="er">본문 · 끊어 읽기</option><option value="ep">핵심 표현 · 구문 예문</option><option value="ev">단어</option></select>
+<p id="scene"></p>
+<div id="lines"></div>
+</aside>
+</div>
+<div class="between foot"><button id="before">← 이전 레슨</button><span id="total"></span><button id="after">다음 레슨 →</button></div>
+</div>
+<footer>영어 성경은 World English Bible (British Edition)입니다. 회화는 교재의 연습용 대화입니다.<br>듣기는 기기의 영어 음성을 사용합니다. <a href="https://github.com/yooyoungjae0627/christian-note#readme">교재 목차</a></footer>
+</main>
+</body>
+</html>

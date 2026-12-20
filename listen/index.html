@@ -47,6 +47,7 @@ rt{font-size:.55em;color:var(--gold)}
 .ko{color:var(--sub);font-size:.88rem}
 .tag{font-size:.72rem;color:var(--sub)}
 .lessons a{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;text-decoration:none}
+.study{display:flex;flex-wrap:wrap;gap:14px;font-size:.9rem;margin:10px 0;color:var(--en);font-weight:bold}
 .nav{display:flex;justify-content:space-between;gap:8px;margin-top:20px}
 .nav a{flex:1;text-align:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;text-decoration:none;font-size:.9rem}
 footer{margin-top:28px;font-size:.75rem;color:var(--sub)}
@@ -120,6 +121,7 @@ footer{margin-top:28px;font-size:.75rem;color:var(--sub)}
     var html = "", L = null, target = null;
     if (key) { var no = parseInt(key, 10); L = data.lessons[no - 1] || null; if (key.indexOf("-") > 0) target = byId(key); }
     html += '<p class="eyebrow">LISTEN · ' + esc(data.title) + "</p>";
+    if (book === "genesis") html += '<nav class="study"><a href="english/?u=' + unit + '&amp;k=' + (target && target.lang === "en" ? target.id : L ? L.no : 1) + '">이 레슨 영어 연습</a><a href="shadowing-player/">유튜브 구간 연습</a></nav>';
     if (!L) {
       html += "<h1>" + esc(data.title) + " — 어학 듣기</h1><p class=\"muted\">" + esc(data.range) + " · 레슨을 고르세요.</p>" + voiceBar() + '<div class="lessons">' +
         data.lessons.map(function (x) { return '<a href="?b=' + book + "&u=" + unit + "&k=" + x.no + '"><b>레슨 ' + x.no + "</b> · " + esc(x.ref) + " " + esc(x.title) + "</a>"; }).join("") + "</div>";
@@ -153,7 +155,13 @@ footer{margin-top:28px;font-size:.75rem;color:var(--sub)}
     // 링크로 들어왔으면 그 언어 원어민 음성이 준비된 뒤 한 번 읽어 본다 — 브라우저가 막으면 「▶ 듣기」 안내
     if (target && synth) waitVoice(target.lang, function (v) { if (v) speakList([target]); });
   }
-  if (!unit) { app.innerHTML = "<h1>성경 어학 듣기</h1><p class=\"muted\">교재 PDF의 ▶ 버튼이나 QR로 들어오세요.</p>"; return; }
+  if (!unit) {
+    app.innerHTML = '<p class="eyebrow">CHRISTIAN NOTE</p><h1>성경 어학 듣기</h1><nav class="study"><a href="english/">창세기 영어 공부</a><a href="shadowing-player/">유튜브 구간 연습</a></nav><p class="muted">영어와 일본어를 들으려면 아래에서 단원을 고르세요.</p><div class="lessons" id="units"></div>';
+    fetch("english/guide.json").then(r => r.json()).then(units => {
+      document.getElementById("units").innerHTML = units.map(x => '<a href="?b=genesis&amp;u=' + x.unit + '">창세기 ' + x.unit + '단원 · ' + esc(x.title) + '</a>').join("");
+    }).catch(() => { document.getElementById("units").textContent = "단원 목록을 불러오지 못했습니다."; });
+    return;
+  }
   fetch("data/" + book + "-" + unit + ".json", { cache: "no-cache" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (d) {
     data = d;
     refreshVoices(); start();

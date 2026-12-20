@@ -23,6 +23,14 @@
 
 [복음세미나](03_주제별_성경해석/첫열매들/복음세미나.pdf) → [밀크 1–10강](01_밀크/README.md) 순서로 읽어 보세요. 성경 본문을 따라 공부하실 때는 [권별 해설서](02_성경해설서/README.md)에서 원하는 단원을 고르세요.
 
+## 영어 공부
+
+**[창세기 영어 공부 시작하기](https://yooyoungjae0627.github.io/christian-note/listen/english/)** · 30단원 285레슨
+
+회화와 성경 본문을 듣고 따라 말하거나, 한국어 뜻을 보고 영어로 말하거나, 들은 문장을 받아쓸 수 있습니다. 문법을 확인하고 어려운 문장은 별표로 표시하세요.
+
+[영어·일본어 듣기](02_성경해설서/구약/01_창세기/README.md) · [유튜브 구간 반복 플레이어](https://yooyoungjae0627.github.io/christian-note/listen/shadowing-player/)
+
 ## 구절 테스트
 
 **[밀크 7년 환란 구절 테스트](https://yooyoungjae0627.github.io/christian-note/cards/verse-cards-milk8.html)** · 60문항을 20개씩 나누어 풀 수 있습니다.
@@ -36,7 +44,7 @@
 
 ## 함께 쓰는 자료
 
-[창세기 영어·일본어 듣기](02_성경해설서/구약/01_창세기/README.md) · [성경 Q&A 바로 열기](https://cdn.jsdelivr.net/gh/yooyoungjae0627/christian-note@main/%EC%84%B1%EA%B2%BD%20Q%26A/%EC%84%B1%EA%B2%BD_Q%26A.pdf) · [강의 스크립트](memory-bank/README.md) · [성경 해석 챗봇 안내](chatbot/README.md)
+[성경 Q&A 바로 열기](https://cdn.jsdelivr.net/gh/yooyoungjae0627/christian-note@main/%EC%84%B1%EA%B2%BD%20Q%26A/%EC%84%B1%EA%B2%BD_Q%26A.pdf) · [강의 스크립트](memory-bank/README.md) · [성경 해석 챗봇 안내](chatbot/README.md)
 
 ---
 

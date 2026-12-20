@@ -88,7 +88,10 @@ for (const key of oldTestament) {
       if (!pdf || listed.has(pdf)) throw Error(prefix + " 단원 및 PDF 확인 필요");
       listed.add(pdf);
       const row = [pad(u.unit), link(u.title, pdf), u.from + "–" + u.to];
-      if (key === "창세기") row.push(link("듣기", "https://yooyoungjae0627.github.io/christian-note/listen/?b=genesis&u=" + u.unit));
+      if (key === "창세기") {
+        const base = "https://yooyoungjae0627.github.io/christian-note/listen/";
+        row.push(link("듣기", base + "?b=genesis&u=" + u.unit) + " · " + link("영어 연습", base + "english/?u=" + u.unit));
+      }
       return row;
     });
     const head = ["단원", "제목 · PDF", "본문"];
