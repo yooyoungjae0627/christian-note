@@ -2,8 +2,8 @@
 //   node tools/chapterbook/build.mjs genesis 12 [13 …]     장별 책
 //   node tools/chapterbook/build.mjs genesis all             합본(장별 원고를 그대로 묶음)
 //   node tools/chapterbook/build.mjs genesis|1sam|2sam|1ki|2ki unit 1 [2 …]    이야기 단원별 책(지침 §0-1, §0-2, §0-3)
-//   --out <폴더>  결과를 다른 폴더에(샘플용). 기본은 창세기/, 사무엘상·하/ 또는 열왕기상·하/
-// Edge 인쇄는 Claude Code 샌드박스 밖에서 실행한다(README 빌드 환경 메모).
+//   --out <폴더>  결과를 다른 폴더에(샘플용). 기본은 02_성경해설서/구약/01_창세기/, 02_성경해설서/구약/09_사무엘상·하/ 또는 02_성경해설서/구약/11_열왕기상·하/
+// Edge 인쇄는 Claude Code 샌드박스 밖에서 실행한다(docs/집필_안내.md 빌드 환경 메모).
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
@@ -11,7 +11,7 @@ import { R, TMP, BOOKS, TOPIC, mod, loadChapter, esc } from "./lib.mjs";
 import { chapterParts, relationsHtml, learning, sourcesTable, toc, page, howto, cover, qrFile } from "./html.mjs";
 import { coverSvg } from "./art.mjs";
 import * as comic from "./comic.mjs";
-import { edgePrint } from "../../첫열매들 성경해석/원본/tools/edge.mjs";
+import { edgePrint } from "../../03_주제별_성경해석/첫열매들/원본/tools/edge.mjs";
 
 const args = process.argv.slice(2);
 const oi = args.indexOf("--out"); const OUTDIR = oi >= 0 ? path.resolve(args.splice(oi, 2)[1]) : null;

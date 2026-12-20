@@ -4,11 +4,11 @@ import fs from "fs";
 import path from "path";
 import { fileURLToPath } from "url";
 import { verses } from "../kjv.mjs";
-import { edgePrint } from "../../첫열매들 성경해석/원본/tools/edge.mjs";
+import { edgePrint } from "../../03_주제별_성경해석/첫열매들/원본/tools/edge.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "../..");
-const SRC = path.resolve(process.argv[2] || path.join(ROOT, "성경 Q&A/원본"));
+const SRC = path.resolve(process.argv[2] || path.join(ROOT, "04_성경_Q&A/원본"));
 const book = JSON.parse(fs.readFileSync(path.join(SRC, "qa.json"), "utf8"));
 const OUT = path.join(path.dirname(SRC), book.pdf);
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

@@ -2,7 +2,7 @@
 //   교리  = docs/doctrine/*.md                     (밀크 교리 정리 — 옳고 그름의 기준)
 //   1순위 = memory-bank/첫열매들_강의스크립트/**    (첫열매들 영상 강의, 줄마다 시각 링크)
 //   2순위 = memory-bank/세대주의_해설/scofield/*    (스코필드 관주 해설 원문, 영어)
-//   3순위 = 사무엘상·하/강의스크립트/* + 이이레 목사 성경 해석/원본/*/transcript_raw.txt
+//   3순위 = 02_성경해설서/구약/09_사무엘상·하/강의스크립트/* + 03_주제별_성경해석/이이레_목사/원본/*/transcript_raw.txt
 // 조각: { id, tier, title, file, text(검색용 글자), display(모델에게 보여 줄 글자 — 시각 링크 포함) }
 import fs from "fs";
 import path from "path";
@@ -93,7 +93,7 @@ function sectionChunks(file, rel, tier, extra = "") {
   return out;
 }
 
-// "0:09 9초 글" 줄로 된 받아쓰기 원문(이이레 목사 성경 해석/원본/*/transcript_raw.txt)
+// "0:09 9초 글" 줄로 된 받아쓰기 원문(03_주제별_성경해석/이이레_목사/원본/*/transcript_raw.txt)
 function rawTranscriptChunks(dir, relDir) {
   const file = path.join(dir, "transcript_raw.txt");
   if (!fs.existsSync(file)) return [];
@@ -121,8 +121,8 @@ export function loadCorpus(root) {
     const url = fs.readFileSync(f, "utf8").match(/^\| 주소 \| (\S+) \|/m)?.[1];
     chunks.push(...sectionChunks(f, rel(f), "2순위", `출처: C. I. Scofield, Scofield Reference Notes (1917)${url ? " · " + url : ""}`));
   }
-  for (const f of mdFiles(path.join(root, "사무엘상·하/강의스크립트"))) chunks.push(...scriptChunks(f, rel(f), "3순위"));
-  const ire = path.join(root, "이이레 목사 성경 해석/원본");
+  for (const f of mdFiles(path.join(root, "02_성경해설서/구약/09_사무엘상·하/강의스크립트"))) chunks.push(...scriptChunks(f, rel(f), "3순위"));
+  const ire = path.join(root, "03_주제별_성경해석/이이레_목사/원본");
   if (fs.existsSync(ire)) {
     for (const e of fs.readdirSync(ire, { withFileTypes: true })) {
       if (e.isDirectory()) chunks.push(...rawTranscriptChunks(path.join(ire, e.name), rel(path.join(ire, e.name))));

@@ -17,7 +17,7 @@ import { useBook, loadUnit, unitDir } from "./units.mjs";
 import { qrFile } from "./html.mjs";
 const pathUrl = (p) => "file:///" + p.replace(/\\/g, "/");
 
-const JA_VERSES = { genesis: "창세기/원본/2판/verses-genesis-ja.json" };
+const JA_VERSES = { genesis: "02_성경해설서/구약/01_창세기/원본/2판/verses-genesis-ja.json" };
 export const langFile = (book, n) => { useBook(book); return path.join(unitDir(), `${book}-lang${String(n).padStart(2, "0")}.json`); };
 export const hasLang = (book, n) => { try { return fs.existsSync(langFile(book, n)); } catch { return false; } };
 const loadLang = (book, n) => JSON.parse(fs.readFileSync(langFile(book, n), "utf8"));

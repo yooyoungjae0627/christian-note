@@ -1,7 +1,7 @@
 // 이야기 단원별 책(지침 §0-1 창세기, §0-2 사무엘상·하, §0-3 열왕기상·하, 2026-10-23) — 단원 목록과 장별 원고로 단원 원고를 만들고 검사한다.
 //   node tools/chapterbook/units.mjs [genesis|1sam|2sam|1ki|2ki] make [N …] [--force]   단원 원고 만들기(있으면 건너뜀). 책을 빼면 genesis
 //   node tools/chapterbook/units.mjs [genesis|1sam|2sam|1ki|2ki] check [N …]            단원 원고 검사 — 종료 코드 0이어야 빌드
-//   단원 목록: 창세기/원본/단원/units.json(unitNN.json) · 사무엘상·하/원본/단원/units-1sam.json(1sam-unitNN.json) · units-2sam.json · 열왕기상·하/원본/단원/units-1ki.json(1ki-unitNN.json) · units-2ki.json
+//   단원 목록: 02_성경해설서/구약/01_창세기/원본/단원/units.json(unitNN.json) · 02_성경해설서/구약/09_사무엘상·하/원본/단원/units-1sam.json(1sam-unitNN.json) · units-2sam.json · 02_성경해설서/구약/11_열왕기상·하/원본/단원/units-1ki.json(1ki-unitNN.json) · units-2ki.json
 // 해설·칠판·인물·지도는 장별 원고를 그대로 쓰고, 단원 원고에는 제목·표지·표어·학습 자료만 둔다.
 import fs from "node:fs";
 import path from "node:path";
@@ -11,17 +11,18 @@ import { MOTIFS } from "./art.mjs";
 
 // 책마다 단원 목록 위치와 원고 이름
 const SPEC = {
-  genesis: { dir: "창세기/원본/단원", list: "units.json", file: (n) => `unit${n}.json` },
-  "1sam": { dir: "사무엘상·하/원본/단원", list: "units-1sam.json", file: (n) => `1sam-unit${n}.json` },
-  "2sam": { dir: "사무엘상·하/원본/단원", list: "units-2sam.json", file: (n) => `2sam-unit${n}.json` },
-  "1ki": { dir: "열왕기상·하/원본/단원", list: "units-1ki.json", file: (n) => `1ki-unit${n}.json` },
-  "2ki": { dir: "열왕기상·하/원본/단원", list: "units-2ki.json", file: (n) => `2ki-unit${n}.json` },
-  exod: { dir: "출애굽기/원본/단원", list: "units-exod.json", file: (n) => `exod-unit${n}.json` },
-  judg: { dir: "사사기/원본/단원", list: "units-judg.json", file: (n) => `judg-unit${n}.json` },
-  job: { dir: "욥기/원본/단원", list: "units-job.json", file: (n) => `job-unit${n}.json` },
-  ezek: { dir: "에스겔/원본/단원", list: "units-ezek.json", file: (n) => `ezek-unit${n}.json` },
-  esth: { dir: "에스더/원본/단원", list: "units-esth.json", file: (n) => `esth-unit${n}.json` },
+  genesis: { list: "units.json", file: (n) => `unit${n}.json` },
+  "1sam": { list: "units-1sam.json", file: (n) => `1sam-unit${n}.json` },
+  "2sam": { list: "units-2sam.json", file: (n) => `2sam-unit${n}.json` },
+  "1ki": { list: "units-1ki.json", file: (n) => `1ki-unit${n}.json` },
+  "2ki": { list: "units-2ki.json", file: (n) => `2ki-unit${n}.json` },
+  exod: { list: "units-exod.json", file: (n) => `exod-unit${n}.json` },
+  judg: { list: "units-judg.json", file: (n) => `judg-unit${n}.json` },
+  job: { list: "units-job.json", file: (n) => `job-unit${n}.json` },
+  ezek: { list: "units-ezek.json", file: (n) => `ezek-unit${n}.json` },
+  esth: { list: "units-esth.json", file: (n) => `esth-unit${n}.json` },
 };
+for (const [key, spec] of Object.entries(SPEC)) spec.dir = BOOKS[key].dir + "/원본/단원";
 let BOOK = "genesis";
 export let UNITS;
 export function useBook(b) { if (!SPEC[b]) throw new Error("단원 책이 아님 " + b); BOOK = b; UNITS = JSON.parse(fs.readFileSync(path.join(R, SPEC[b].dir, SPEC[b].list), "utf8")); }

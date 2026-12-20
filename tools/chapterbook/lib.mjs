@@ -1,6 +1,7 @@
 // 장별 해설서 2판 공통: 설정, 원고·본문 읽기, 칠판 표시, 근거 읽기, 외부 모듈.
 // 규칙 원본: docs/policy/장별해설서_제작지침.md
 import fs from "node:fs";
+import { shelves, libraryPath } from "../library-paths.mjs";
 import os from "node:os";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -14,19 +15,24 @@ export const TMP = path.join(os.tmpdir(), "chapterbook2");
 fs.mkdirSync(TMP, { recursive: true });
 
 export const BOOKS = {
-  genesis: { ko: "창세기", en: "GENESIS", chapters: 50, dir: "창세기", src: "창세기/원본/2판", verses: "창세기/원본/2판/verses-genesis.json", json: (n) => `chapter${String(n).padStart(2, "0")}.json`, out: (n) => `창세기_${String(n).padStart(2, "0")}장_교재`, all: "창세기_합본_교재", scofield: "genesis" },
-  "1sam": { ko: "사무엘상", en: "1 SAMUEL", chapters: 31, dir: "사무엘상·하", src: "사무엘상·하/원본/2판", verses: "사무엘상·하/원본/2판/verses-1sam.json", json: (n) => `1sam-${String(n).padStart(2, "0")}.json`, out: (n) => `사무엘상_${String(n).padStart(2, "0")}장_교재`, all: "사무엘상_합본_교재", scofield: "1-samuel" },
-  "2sam": { ko: "사무엘하", en: "2 SAMUEL", chapters: 24, dir: "사무엘상·하", src: "사무엘상·하/원본/2판", verses: "사무엘상·하/원본/2판/verses-2sam.json", json: (n) => `2sam-${String(n).padStart(2, "0")}.json`, out: (n) => `사무엘하_${String(n).padStart(2, "0")}장_교재`, all: "사무엘하_합본_교재", scofield: "2-samuel" },
-  "1ki": { ko: "열왕기상", en: "1 KINGS", chapters: 22, dir: "열왕기상·하", src: "열왕기상·하/원본/2판", verses: "열왕기상·하/원본/2판/verses-1ki.json", json: (n) => `1ki-${String(n).padStart(2, "0")}.json`, out: (n) => `열왕기상_${String(n).padStart(2, "0")}장_교재`, all: "열왕기상_합본_교재", scofield: "1-kings" },
-  "2ki": { ko: "열왕기하", en: "2 KINGS", chapters: 25, dir: "열왕기상·하", src: "열왕기상·하/원본/2판", verses: "열왕기상·하/원본/2판/verses-2ki.json", json: (n) => `2ki-${String(n).padStart(2, "0")}.json`, out: (n) => `열왕기하_${String(n).padStart(2, "0")}장_교재`, all: "열왕기하_합본_교재", scofield: "2-kings" },
-  exod: { ko: "출애굽기", en: "EXODUS", chapters: 40, dir: "출애굽기", src: "출애굽기/원본/2판", verses: "출애굽기/원본/2판/verses-exod.json", json: (n) => `exod-${String(n).padStart(2, "0")}.json`, out: (n) => `출애굽기_${String(n).padStart(2, "0")}장_교재`, all: "출애굽기_합본_교재", scofield: "exodus" },
-  judg: { ko: "사사기", en: "JUDGES", chapters: 21, dir: "사사기", src: "사사기/원본/2판", verses: "사사기/원본/2판/verses-judg.json", json: (n) => `judg-${String(n).padStart(2, "0")}.json`, out: (n) => `사사기_${String(n).padStart(2, "0")}장_교재`, all: "사사기_합본_교재", scofield: "judges" },
-  job: { ko: "욥기", en: "JOB", chapters: 42, dir: "욥기", src: "욥기/원본/2판", verses: "욥기/원본/2판/verses-job.json", json: (n) => `job-${String(n).padStart(2, "0")}.json`, out: (n) => `욥기_${String(n).padStart(2, "0")}장_교재`, all: "욥기_합본_교재", scofield: "job" },
-  ezek: { ko: "에스겔", en: "EZEKIEL", chapters: 48, dir: "에스겔", src: "에스겔/원본/2판", verses: "에스겔/원본/2판/verses-ezek.json", json: (n) => `ezek-${String(n).padStart(2, "0")}.json`, out: (n) => `에스겔_${String(n).padStart(2, "0")}장_교재`, all: "에스겔_합본_교재", scofield: "ezekiel" },
-  esth: { ko: "에스더", en: "ESTHER", chapters: 10, dir: "에스더", src: "에스더/원본/2판", verses: "에스더/원본/2판/verses-esth.json", json: (n) => `esth-${String(n).padStart(2, "0")}.json`, out: (n) => `에스더_${String(n).padStart(2, "0")}장_교재`, all: "에스더_합본_교재", scofield: "esther" },
+  genesis: { ko: "창세기", en: "GENESIS", chapters: 50, dir: shelves["창세기"], verseFile: "verses-genesis.json", json: (n) => `chapter${String(n).padStart(2, "0")}.json`, out: (n) => `창세기_${String(n).padStart(2, "0")}장_교재`, all: "창세기_합본_교재", scofield: "genesis" },
+  "1sam": { ko: "사무엘상", en: "1 SAMUEL", chapters: 31, dir: shelves["사무엘상·하"], verseFile: "verses-1sam.json", json: (n) => `1sam-${String(n).padStart(2, "0")}.json`, out: (n) => `사무엘상_${String(n).padStart(2, "0")}장_교재`, all: "사무엘상_합본_교재", scofield: "1-samuel" },
+  "2sam": { ko: "사무엘하", en: "2 SAMUEL", chapters: 24, dir: shelves["사무엘상·하"], verseFile: "verses-2sam.json", json: (n) => `2sam-${String(n).padStart(2, "0")}.json`, out: (n) => `사무엘하_${String(n).padStart(2, "0")}장_교재`, all: "사무엘하_합본_교재", scofield: "2-samuel" },
+  "1ki": { ko: "열왕기상", en: "1 KINGS", chapters: 22, dir: shelves["열왕기상·하"], verseFile: "verses-1ki.json", json: (n) => `1ki-${String(n).padStart(2, "0")}.json`, out: (n) => `열왕기상_${String(n).padStart(2, "0")}장_교재`, all: "열왕기상_합본_교재", scofield: "1-kings" },
+  "2ki": { ko: "열왕기하", en: "2 KINGS", chapters: 25, dir: shelves["열왕기상·하"], verseFile: "verses-2ki.json", json: (n) => `2ki-${String(n).padStart(2, "0")}.json`, out: (n) => `열왕기하_${String(n).padStart(2, "0")}장_교재`, all: "열왕기하_합본_교재", scofield: "2-kings" },
+  exod: { ko: "출애굽기", en: "EXODUS", chapters: 40, dir: shelves["출애굽기"], verseFile: "verses-exod.json", json: (n) => `exod-${String(n).padStart(2, "0")}.json`, out: (n) => `출애굽기_${String(n).padStart(2, "0")}장_교재`, all: "출애굽기_합본_교재", scofield: "exodus" },
+  judg: { ko: "사사기", en: "JUDGES", chapters: 21, dir: shelves["사사기"], verseFile: "verses-judg.json", json: (n) => `judg-${String(n).padStart(2, "0")}.json`, out: (n) => `사사기_${String(n).padStart(2, "0")}장_교재`, all: "사사기_합본_교재", scofield: "judges" },
+  job: { ko: "욥기", en: "JOB", chapters: 42, dir: shelves["욥기"], verseFile: "verses-job.json", json: (n) => `job-${String(n).padStart(2, "0")}.json`, out: (n) => `욥기_${String(n).padStart(2, "0")}장_교재`, all: "욥기_합본_교재", scofield: "job" },
+  ezek: { ko: "에스겔", en: "EZEKIEL", chapters: 48, dir: shelves["에스겔"], verseFile: "verses-ezek.json", json: (n) => `ezek-${String(n).padStart(2, "0")}.json`, out: (n) => `에스겔_${String(n).padStart(2, "0")}장_교재`, all: "에스겔_합본_교재", scofield: "ezekiel" },
+  esth: { ko: "에스더", en: "ESTHER", chapters: 10, dir: shelves["에스더"], verseFile: "verses-esth.json", json: (n) => `esth-${String(n).padStart(2, "0")}.json`, out: (n) => `에스더_${String(n).padStart(2, "0")}장_교재`, all: "에스더_합본_교재", scofield: "esther" },
 };
 
-// 외부 모듈은 저장소 밖 %TEMP%/topicbook/node_modules에서 읽는다(README 빌드 환경 메모)
+for (const book of Object.values(BOOKS)) {
+  book.src = book.dir + "/원본/2판";
+  book.verses = book.src + "/" + book.verseFile;
+}
+
+// 외부 모듈은 저장소 밖 %TEMP%/topicbook/node_modules에서 읽는다(docs/집필_안내.md 빌드 환경 메모)
 export const TOPIC = path.join(os.tmpdir(), "topicbook");
 export async function mod(name) {
   const dir = path.join(TOPIC, "node_modules", name);
@@ -109,16 +115,21 @@ export function transcript(file) {
 export const secOf = (t) => t.split(":").reduce((a, b) => a * 60 + +b, 0);
 let pdfIndex;
 export function pdfPage(file, page) {
-  pdfIndex ||= Object.fromEntries(JSON.parse(fs.readFileSync(path.join(R, "창세기/자료검토/전체_PDF_본문색인.json"), "utf8")).books.map((b) => [b.file, b]));
-  return pdfIndex[file]?.content.find((p) => p.page === page)?.text ?? null;
+  pdfIndex ||= Object.fromEntries(JSON.parse(fs.readFileSync(path.join(R, "02_성경해설서/구약/01_창세기/자료검토/전체_PDF_본문색인.json"), "utf8")).books.map((b) => [diskPath(b.file), b]));
+  return pdfIndex[diskPath(file)]?.content.find((p) => p.page === page)?.text ?? null;
 }
-// 원고·PDF 색인에는 폴더 이름을 바꾸기 전 경로(Theme/, Milk/, Samuel/)가 남아 있다 — 디스크에서는 새 폴더로 찾는다(2026-11-02)
-// 주제별 교재 완성본은 2026-11-04부터 파일 이름에 번호(NN_)가 없다 — 옛 이름(Theme/08_사탄_정확히_알기.pdf)이면 번호를 떼어 찾는다
-export const diskPath = (f) => { for (const [a, b] of [["Theme/", "첫열매들 성경해석/"], ["Milk/", "밀크(첫열매들)/"], ["Samuel/", "사무엘상·하/"]]) if (f.startsWith(a)) { const p = b + f.slice(a.length); if (a === "Theme/" && !fs.existsSync(path.join(R, p))) { const q = p.replace(/\/\d{2}_([^/]+)$/, "/$1"); if (fs.existsSync(path.join(R, q))) return q; } return p; } return f; };
+// 폴더 개편 전의 근거 파일명과 현재 경로를 모두 받는다. 예전 주제별 PDF에만 NN_이 붙었다.
+export function diskPath(file) {
+  const current = libraryPath(file);
+  if (current.startsWith(shelves["첫열매들 성경해석"] + "/") && !fs.existsSync(path.join(R, current))) {
+    const unnumbered = current.replace(/\/\d{2}_([^/]+\.pdf)$/, "/$1");
+    if (fs.existsSync(path.join(R, unnumbered))) return unnumbered;
+  }
+  return current;
+}
 export const squash = (s) => String(s).replace(/\s+/g, " ").trim();
 export const ffFile = (f) => f.startsWith("memory-bank/첫열매들_강의스크립트/");
-// 원고에는 폴더 이름을 바꾸기 전 경로(Samuel/강의스크립트/)가 남아 있다 — 둘 다 3순위로 본다(2026-10-31)
-export const sbcFile = (f) => f.startsWith("사무엘상·하/강의스크립트/") || f.startsWith("Samuel/강의스크립트/");
+export const sbcFile = (f) => libraryPath(f).startsWith(shelves["사무엘상·하"] + "/강의스크립트/");
 
 export const BASIS = {
   direct: { tag: "", cls: "" },

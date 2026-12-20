@@ -22,7 +22,10 @@ export function answerWithClaudeCode({ question, session, root, bin = process.en
   return new Promise((resolve, reject) => {
     const env = { ...process.env };
     delete env.ANTHROPIC_API_KEY; // 키가 있으면 구독이 아니라 API 요금으로 나간다 — 이 방식은 구독 로그인만 쓴다
-    const child = spawn(bin, args, { cwd: root, env, stdio: ["pipe", "pipe", "pipe"] });
+    // Windows에서는 .mjs 진입점의 shebang을 직접 실행할 수 없다.
+    const script = process.platform === "win32" && bin.endsWith(".mjs");
+    const child = spawn(script ? process.execPath : bin, script ? [bin, ...args] : args,
+      { cwd: root, env, stdio: ["pipe", "pipe", "pipe"] });
     let out = "", err = "";
     const timer = setTimeout(() => child.kill("SIGTERM"), timeoutMs);
     child.stdout.on("data", (d) => { out += d; });

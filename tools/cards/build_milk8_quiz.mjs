@@ -3,7 +3,7 @@
 //   「확인을 누르고 바로 넘어가게 하지 말고 다음 버튼을 눌러서 넘어가게」 「엔터 = 확인, 또 엔터 = 다음」
 //   「확인을 누르면 채점에 그 구절에 대한 개념을 볼 수 있게」(concept_milk8_quiz.mjs)
 //   「중요 = 굵게, 더 중요 = +밑줄, 더더 중요 = +형광펜」 「+, − 는 다른 색」 「지도가 필요하면 지도」
-// node tools/cards/build_milk8_quiz.mjs <pages dir(p010.jpg…)> "밀크(첫열매들)/원본/7년환란_밀크8강/slides" cards/verse-cards-milk8.html
+// node tools/cards/build_milk8_quiz.mjs <pages dir(p010.jpg…)> "01_밀크/원본/7년환란_밀크8강/slides" cards/verse-cards-milk8.html
 //   milk8_quiz_style.css·milk8_quiz_alias.js = 이전 카드(verse-cards-milk8-9-1-all.html)의 <style>·약어 사전을 그대로 떼어 둔 것
 //   pages dir = 밀크 8강 교재 PDF 쪽 그림(render_pages.mjs, 배율 1.5·품질 70)
 import fs from "fs";

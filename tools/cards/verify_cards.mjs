@@ -1,6 +1,6 @@
 import fs from "fs";
 const [,, html, paste] = process.argv;
-const h = fs.readFileSync(html, "utf8");
+const h = fs.readFileSync(html, "utf8").replace(/\r\n/g, "\n");
 let fail = 0; const bad = m => { fail++; console.log("FAIL", m); };
 const dataSrc = h.slice(h.indexOf("const DATA = ["), h.indexOf("\n];\n", h.indexOf("const DATA = [")) + 3);
 const DATA = new Function(dataSrc + "; return DATA;")();

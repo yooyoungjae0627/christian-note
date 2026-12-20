@@ -6,7 +6,7 @@
 // ex = story.txt에서 그 구절 슬라이드(@img sl) 바로 뒤 @p 문단들(다음 @img/@sec/@ch 전까지, 없으면 바로 앞 @p) — {N:…} 강조 표기만 벗김.
 // v  = 슬라이드 바로 앞 @p 문단의 끝 시각(구절 낭독 직전) — 영상 knuc5na2A9M.
 // pg = 9-1 교재 PDF 쪽과 그 쪽 슬라이드 그림 좌표(slide_boxes.mjs).
-//   node tools/cards/make_data_milk9-1_all.mjs tools/cards/range_milk9-1_full.txt "밀크(첫열매들)/원본/주의_날의_종류_밀크9-1강/story.txt" tools/cards/orig_milk9-1_all.js
+//   node tools/cards/make_data_milk9-1_all.mjs tools/cards/range_milk9-1_full.txt "01_밀크/원본/주의_날의_종류_밀크9-1강/story.txt" tools/cards/orig_milk9-1_all.js
 import fs from "fs";
 const [,, rangeTxt, storyTxt, outJs] = process.argv;
 const blocks = fs.readFileSync(rangeTxt, "utf8").replace(/\r/g, "").trim().split(/\n\n+/);

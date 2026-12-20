@@ -5,7 +5,7 @@ import { fileURLToPath } from "url";
 import { verses } from "../kjv.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
-const SRC = path.resolve(process.argv[2] || path.join(ROOT, "성경 Q&A/원본"));
+const SRC = path.resolve(process.argv[2] || path.join(ROOT, "04_성경_Q&A/원본"));
 const book = JSON.parse(fs.readFileSync(path.join(SRC, "qa.json"), "utf8"));
 const MB = path.join(ROOT, book.scripts);
 export const plain = (s) => s.replace(/==|__|\*\*/g, "");

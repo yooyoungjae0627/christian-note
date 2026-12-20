@@ -9,7 +9,7 @@ import { verses } from "../kjv.mjs";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const args = process.argv.slice(2);
 const pngDir = args.includes("--png") ? args[args.indexOf("--png") + 1] : null;
-const SRC = path.resolve(args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--png") || path.join(ROOT, "성경 Q&A/원본"));
+const SRC = path.resolve(args.find((a, i) => !a.startsWith("--") && args[i - 1] !== "--png") || path.join(ROOT, "04_성경_Q&A/원본"));
 const book = JSON.parse(fs.readFileSync(path.join(SRC, "qa.json"), "utf8"));
 const pdf = path.join(path.dirname(SRC), book.pdf);
 const mupdf = await import(pathToFileURL(process.env.MUPDF || path.join(os.tmpdir(), "topicbook/node_modules/mupdf/dist/mupdf.js")).href);

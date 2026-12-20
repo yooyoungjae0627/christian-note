@@ -1,5 +1,5 @@
 // 표준킹제임스성경 본문 찾기 — kingjamesbiblekorea.com/parallel (표준킹제임스성경 한영대역, 표준역 3판).
-// 세 시리즈·카드 공통 기본 역본(README.md §3, 사용자 지시 2026-10-10). 출처 표기는 끝에 `· 표준킹제임스성경`.
+// 세 시리즈·카드 공통 기본 역본(docs/집필_안내.md §3, 사용자 지시 2026-10-10). 출처 표기는 끝에 `· 표준킹제임스성경`.
 //   node tools/kjv.mjs "창세기 1:1-5" ["시편 23:1" …]   → 절마다 "책 장:절 | 한글 본문" 한 줄
 //   node tools/kjv.mjs --en "창세기 1:1"                 → 영어(KJV) 줄도 함께
 //   node tools/kjv.mjs --json "창세기 1:1-31"            → [{book, ref, ko, en, koHtml, enHtml}]

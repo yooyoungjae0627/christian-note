@@ -10,8 +10,8 @@ import fs from "fs";
 import { fileURLToPath } from "url";
 
 export const STORIES = {
-  "밀크 8강": "밀크(첫열매들)/원본/7년환란_밀크8강/story.txt",
-  "밀크 9-1강": "밀크(첫열매들)/원본/주의_날의_종류_밀크9-1강/story.txt",
+  "밀크 8강": "01_밀크/원본/7년환란_밀크8강/story.txt",
+  "밀크 9-1강": "01_밀크/원본/주의_날의_종류_밀크9-1강/story.txt",
 };
 
 // 문단마다 [벗긴 글자, [[단계, 시작, 끝], …]]
