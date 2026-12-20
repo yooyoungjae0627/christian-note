@@ -5,7 +5,7 @@
 //   - 화면 틀 = 밀크 7년 환란 구절 테스트(cards/verse-cards-milk8.html, 퀴즈 전용): Enter 확인 → 채점 · 한 번 더 Enter 다음,
 //     틀린 문제는 구간을 한 바퀴 돈 뒤 다시, 전체 초기화.
 //   - 구절 개념(📍)은 밀크 8강 1~60번에만 있다 → 58~60번만 개념이 나오고, 61번부터는 교재 설명(강의 원문)을 펼쳐 보인다.
-//   - 구간 = 20문제씩, 나머지는 마지막 구간에(72 → 20 · 20 · 32) — 정책 「퀴즈·목록 구간」 규칙.
+//   - 구간 = 두 덩이: 1구간 58~84(밀크 8강, 7년 환란 끝까지) · 2구간 85~129(밀크 9-1강, 주 예수의 날까지).
 //   - 교재 쪽 보기 = 129문항판에 들어 있던 밀크 8강·9-1강 교재 쪽 그림 그대로.
 // node tools/cards/build_final_quiz.mjs cards/verse-cards-final.html
 import fs from "fs";
@@ -73,8 +73,14 @@ rep(`  pvTarget = document.getElementById("pv" + p);`, `  const bid = item.pd ||
   pvTarget = document.getElementById(bid + p);`);
 rep(`"밀크 8강 교재 · <b>"`, `esc(item.lec || "") + " 교재 · <b>"`);
 // 구간: 20문제씩, 나머지는 마지막 구간
-repRe(/const QCH = 20, QNCH = 3;.*$/m, "const QCH = 20, QNCH = Math.max(1, Math.floor(DATA.length / QCH));   /* 20문제씩, 나머지는 마지막 구간 (72 → 20·20·32) */");
-rep("function qRange(c){ const s = (c - 1) * QCH; return [s, s + QCH]; }", "function qRange(c){ const s = (c - 1) * QCH; return [s, c === QNCH ? DATA.length : s + QCH]; }");
+// 구간 = 두 덩이 (사용자 지시 2026-12-21 「두 덩이로 분류해주는데 7년환란 마지막까지 / 그리고 주 예수의 날 범위까지」)
+//   1구간 = 58번 ~ 밀크 8강 마지막 문항(7년 환란 끝) · 2구간 = 밀크 9-1강 첫 문항 ~ 129번(주 예수의 날 끝)
+const CUT = DATA.findIndex(d => d.lec !== "밀크 8강");
+if (CUT < 1 || DATA.slice(CUT).some(d => d.lec !== "밀크 9-1강")) throw new Error("8강/9-1강 경계 " + CUT);
+repRe(/const QCH = 20, QNCH = 3;.*$/m, "const QCUT = [0, " + CUT + ", DATA.length], QNCH = 2;   /* 1구간 = 7년 환란 끝까지(밀크 8강) · 2구간 = 주 예수의 날까지(밀크 9-1강) */");
+rep(`<body data-quiz-only="20">`, `<body data-quiz-only="${CUT}">`);
+rep(`<span id="qTotal">20</span>`, `<span id="qTotal">${CUT}</span>`);
+rep("function qRange(c){ const s = (c - 1) * QCH; return [s, s + QCH]; }", "function qRange(c){ return [QCUT[c - 1], QCUT[c]]; }");
 rep(`(s + 1) + "–" + e`, `(s + BASE) + "–" + (e + BASE - 1)`);
 rep(`el("qNum").textContent = String(idx + 1).padStart(2, "0");`, `el("qNum").textContent = String(idx + BASE);`);
 // 개념이 없는 문항(61번~)은 교재 설명을 펼쳐 둔다
@@ -84,7 +90,7 @@ rep(`p.style.display = "";`, `p.style.display = "";
 h = h.replace("확인 → 채점과 구절 개념", "확인 → 채점과 구절 설명");
 h = h.replace(/^\/\/ 밀크 7년 환란 구절 테스트\(퀴즈 전용\) 데이터.*$/m, "// 화면 틀 = 밀크 7년 환란 구절 테스트(퀴즈 전용)와 같음");
 if (/EMPH8/.test(h) || /<(title|h1)>밀크 7년 환란/.test(h)) throw new Error("옛 이름·변수 남음");
-if (!h.includes(`<b id="qTotal">`) && !h.includes(`id="qTotal">20<`)) throw new Error("qTotal 표기");
+if (!h.includes(`id="qTotal">${CUT}<`)) throw new Error("qTotal 표기");
 
 fs.writeFileSync(out, h);
 console.log("written", out, N + "문항", (fs.statSync(out).size / 1048576).toFixed(2) + "MB");

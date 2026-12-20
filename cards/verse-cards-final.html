@@ -342,7 +342,7 @@ body.pv-lock{overflow:hidden}
 .quiz .done .stat{font-size:14px; color:#333; margin:-8px 0 18px}
 </style>
 </head>
-<body data-quiz-only="20">
+<body data-quiz-only="27">
 <header class="top">
   <div class="top-inner">
     <p class="brand">Firstfruits · 밀크 8 7년 환란 + 밀크 9-1 주의 날의 종류 · 58~129번</p>
@@ -359,7 +359,7 @@ body.pv-lock{overflow:hidden}
   <section class="quiz" id="quiz">
     <div class="quiz-top">
       <span class="quiz-label">퀴즈</span>
-      <span class="qtop-r"><span class="qcount"><b id="qPos">1</b> / <span id="qTotal">20</span> 문제</span>
+      <span class="qtop-r"><span class="qcount"><b id="qPos">1</b> / <span id="qTotal">27</span> 문제</span>
       <button class="qreset" id="qReset" type="button" title="맞힌 기록을 모두 지우고 1구간 1번부터">↺ 전체 초기화</button></span>
     </div>
     <div class="qchunks" id="qChunks"></div>
@@ -840,12 +840,12 @@ function closePdf(){
 const el = id => document.getElementById(id);
 const solved = new Set();     /* 맞힌 문항 */
 const firstTry = new Map();   /* 처음 제출 결과: true = 한 번에 맞힘 */
-const QCH = 20, QNCH = Math.max(1, Math.floor(DATA.length / QCH));   /* 20문제씩, 나머지는 마지막 구간 (72 → 20·20·32) */
+const QCUT = [0, 27, DATA.length], QNCH = 2;   /* 1구간 = 7년 환란 끝까지(밀크 8강) · 2구간 = 주 예수의 날까지(밀크 9-1강) */
 let qChunk = 1;
 let order = DATA.map((_, i) => i);
 let quizPos = 0;
 let graded = false;           /* 확인을 눌러 채점·개념이 보이는 상태 → 다음 Enter는 「다음」 */
-function qRange(c){ const s = (c - 1) * QCH; return [s, c === QNCH ? DATA.length : s + QCH]; }
+function qRange(c){ return [QCUT[c - 1], QCUT[c]]; }
 function QO(){ const [s, e] = qRange(qChunk); return order.filter(i => i >= s && i < e); }
 
 function chunkButtons(){
