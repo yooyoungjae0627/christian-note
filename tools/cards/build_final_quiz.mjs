@@ -48,7 +48,8 @@ let h = tpl;
 const rep = (x, y) => { if (!h.includes(x)) throw new Error("틀에서 못 찾음: " + x.slice(0, 70)); h = h.replace(x, y); };
 const repRe = (re, y) => { if (!re.test(h)) throw new Error("틀에서 못 찾음: " + re); h = h.replace(re, y); };
 
-rep("<title>밀크 7년 환란 구절 테스트</title>", "<title>마지막 파이널 테스트</title>");
+rep("<title>밀크 7년 환란 구절 테스트</title>", `<title>마지막 파이널 테스트</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E📖%3C/text%3E%3C/svg%3E">`);
 repRe(/<meta name="claude:search" content="[^"]*">/, `<meta name="claude:search" content="마지막 파이널 테스트 — 밀크 8강 7년 환란·밀크 9-1강 주의 날의 종류 구절 ${range} 암송 퀴즈와 전체 구절 목록. 책 이름과 장을 입력해 채점하고 교재 설명과 교재 쪽을 본다.">`);
 rep(`<p class="brand">Firstfruits · 밀크 8 · 7년 환란</p>`, `<p class="brand">Firstfruits · 밀크 8 7년 환란 + 밀크 9-1 주의 날의 종류 · ${range}</p>`);
 rep("<h1>밀크 7년 환란 구절 테스트</h1>", `<div class="title-row">
@@ -123,14 +124,16 @@ rep('  <footer class="end">', `  <section id="list" aria-labelledby="listTitle">
       </nav>
     </div>
     <p class="list-legend"><b>연두 형광 = 핵심</b> <span class="tone-chip p">+ 긍정</span> <span class="tone-chip n">− 부정</span></p>
-    <ol class="deck" id="deck"></ol>
-    <div class="dock" id="listDock" hidden>
-      <div class="score" id="scoreBox" role="status"></div>
-      <div class="dock-inner">
-        <button class="b-ghost" id="btnReset" type="button">↺ 전체 초기화</button>
-        <button class="b-outline" id="btnShuffle" type="button" aria-pressed="false">목록 섞기</button>
-        <button class="b-outline" id="btnRevealAll" type="button" aria-pressed="false">전체 정답 보기</button>
-        <button class="b-grade" id="btnGrade" type="button">전체 채점</button>
+    <div class="list-body">
+      <ol class="deck" id="deck"></ol>
+      <div class="dock" id="listDock">
+        <div class="score" id="scoreBox" role="status"></div>
+        <div class="dock-inner">
+          <button class="b-ghost" id="btnReset" type="button">↺ 전체 초기화</button>
+          <button class="b-outline" id="btnShuffle" type="button" aria-pressed="false">목록 섞기</button>
+          <button class="b-outline" id="btnRevealAll" type="button" aria-pressed="false">전체 정답 보기</button>
+          <button class="b-grade" id="btnGrade" type="button">전체 채점</button>
+        </div>
       </div>
     </div>
   </section>

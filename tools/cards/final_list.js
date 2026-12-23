@@ -173,6 +173,3 @@ const header = document.querySelector("header.top");
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
 }).observe(header);
-new IntersectionObserver(([entry]) => {
-  el("listDock").hidden = !entry.isIntersecting;
-}, {rootMargin:"0px 0px -150px 0px"}).observe(deck);

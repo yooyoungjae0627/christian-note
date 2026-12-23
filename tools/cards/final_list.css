@@ -1,5 +1,6 @@
 /* 전체 구절 목록과 상단 바로가기 */
 html{scroll-padding-top:calc(var(--header-height, 140px) + 12px); scroll-padding-bottom:100px}
+body{padding-bottom:6px}
 .title-row,.card-head{display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px}
 .title-row,.list-head{justify-content:space-between}
 .title-row nav,.list-head nav{display:flex; gap:6px; flex-wrap:wrap}
@@ -18,6 +19,7 @@ html{scroll-padding-top:calc(var(--header-height, 140px) + 12px); scroll-padding
 .deck .btn-peek[aria-pressed="true"]{color:var(--hl-b)}
 .deck .feedback .msg:empty{display:none}
 .deck .ex[open] .exlegend{display:none}
+#listDock{position:sticky; bottom:0; margin:14px -18px 0}
 #listDock .score{max-width:824px; margin:0 auto; padding:7px 12px; text-align:center; font-size:14px; border:0}
 #listDock .arm{background:#b82520; color:white}
 #listDock .dock-inner{padding-bottom:max(10px,env(safe-area-inset-bottom))}
@@ -30,7 +32,6 @@ html{scroll-padding-top:calc(var(--header-height, 140px) + 12px); scroll-padding
   .deck .ans{font-size:16px}
   .deck .vb{padding:8px 10px}
   #listDock button{padding:8px 4px}
-  body{padding-bottom:145px}
   html{scroll-padding-bottom:140px}
 }
 @media(max-width:360px){

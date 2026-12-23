@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>마지막 파이널 테스트</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E📖%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="마지막 파이널 테스트 — 밀크 8강 7년 환란·밀크 9-1강 주의 날의 종류 구절 1~71번 암송 퀴즈와 전체 구절 목록. 책 이름과 장을 입력해 채점하고 교재 설명과 교재 쪽을 본다.">
 <style>
 :root{
@@ -342,6 +343,7 @@ body.pv-lock{overflow:hidden}
 .quiz .done .stat{font-size:14px; color:#333; margin:-8px 0 18px}
 /* 전체 구절 목록과 상단 바로가기 */
 html{scroll-padding-top:calc(var(--header-height, 140px) + 12px); scroll-padding-bottom:100px}
+body{padding-bottom:6px}
 .title-row,.card-head{display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px}
 .title-row,.list-head{justify-content:space-between}
 .title-row nav,.list-head nav{display:flex; gap:6px; flex-wrap:wrap}
@@ -360,6 +362,7 @@ html{scroll-padding-top:calc(var(--header-height, 140px) + 12px); scroll-padding
 .deck .btn-peek[aria-pressed="true"]{color:var(--hl-b)}
 .deck .feedback .msg:empty{display:none}
 .deck .ex[open] .exlegend{display:none}
+#listDock{position:sticky; bottom:0; margin:14px -18px 0}
 #listDock .score{max-width:824px; margin:0 auto; padding:7px 12px; text-align:center; font-size:14px; border:0}
 #listDock .arm{background:#b82520; color:white}
 #listDock .dock-inner{padding-bottom:max(10px,env(safe-area-inset-bottom))}
@@ -372,7 +375,6 @@ html{scroll-padding-top:calc(var(--header-height, 140px) + 12px); scroll-padding
   .deck .ans{font-size:16px}
   .deck .vb{padding:8px 10px}
   #listDock button{padding:8px 4px}
-  body{padding-bottom:145px}
   html{scroll-padding-bottom:140px}
 }
 @media(max-width:360px){
@@ -417,14 +419,16 @@ html{scroll-padding-top:calc(var(--header-height, 140px) + 12px); scroll-padding
       </nav>
     </div>
     <p class="list-legend"><b>연두 형광 = 핵심</b> <span class="tone-chip p">+ 긍정</span> <span class="tone-chip n">− 부정</span></p>
-    <ol class="deck" id="deck"></ol>
-    <div class="dock" id="listDock" hidden>
-      <div class="score" id="scoreBox" role="status"></div>
-      <div class="dock-inner">
-        <button class="b-ghost" id="btnReset" type="button">↺ 전체 초기화</button>
-        <button class="b-outline" id="btnShuffle" type="button" aria-pressed="false">목록 섞기</button>
-        <button class="b-outline" id="btnRevealAll" type="button" aria-pressed="false">전체 정답 보기</button>
-        <button class="b-grade" id="btnGrade" type="button">전체 채점</button>
+    <div class="list-body">
+      <ol class="deck" id="deck"></ol>
+      <div class="dock" id="listDock">
+        <div class="score" id="scoreBox" role="status"></div>
+        <div class="dock-inner">
+          <button class="b-ghost" id="btnReset" type="button">↺ 전체 초기화</button>
+          <button class="b-outline" id="btnShuffle" type="button" aria-pressed="false">목록 섞기</button>
+          <button class="b-outline" id="btnRevealAll" type="button" aria-pressed="false">전체 정답 보기</button>
+          <button class="b-grade" id="btnGrade" type="button">전체 채점</button>
+        </div>
       </div>
     </div>
   </section>
@@ -1338,9 +1342,6 @@ const header = document.querySelector("header.top");
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");
 }).observe(header);
-new IntersectionObserver(([entry]) => {
-  el("listDock").hidden = !entry.isIntersecting;
-}, {rootMargin:"0px 0px -150px 0px"}).observe(deck);
 
 chunkButtons();
 el("quizBody").innerHTML = QUIZ_MARKUP;
