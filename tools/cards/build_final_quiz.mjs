@@ -25,9 +25,13 @@ if (OLD.length !== 129) throw new Error("129문항판 아님: " + OLD.length);
 const excluded = new Map([
   [68, "사도행전 1"],
   [85, "히브리서 9"],
+  [88, "전도서 12"],
+  [89, "베드로전서 1"],
   [95, "창세기 1"],
   [98, "야고보서 2"],
-  [104, "에베소서 5"]
+  [104, "에베소서 5"],
+  [111, "고린도전서 15"],
+  [117, "고린도전서 15"]
 ]);
 for (const [n, chapter] of excluded) {
   const item = OLD[n - 1];
