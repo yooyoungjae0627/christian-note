@@ -1,10 +1,10 @@
 // 마지막 파이널 테스트 — 위에는 퀴즈, 아래에는 구간별 구절 목록 (사용자 지시 2026-12-21
 //   「58번에서 129번까지 통합해서 퀴즈 모드 카드를 만들어주는데 제목은 마지막 파이널 테스트로」)
-//   - 밀크 8 + 9-1 구절 테스트 129문항판(git 98cccfb5)의 58~129번에서 사도행전 1:8 한 문항을 뺀 71문항.
+//   - 밀크 8 + 9-1 구절 테스트 129문항판(git 98cccfb5)의 58~129번에서 사도행전 1:8과 창세기 1:4, 18을 뺀 70문항.
 //   - 화면 틀 = 밀크 7년 환란 구절 테스트(cards/verse-cards-milk8.html, 퀴즈 전용): Enter 확인 → 채점 · 한 번 더 Enter 다음,
 //     틀린 문제는 구간을 한 바퀴 돈 뒤 다시, 전체 초기화.
 //   - 구절 개념(📍)은 1~3번(원본 58~60번)에만 나오고, 4번부터는 교재 설명(강의 원문)을 펼쳐 보인다.
-//   - 1구간 1~26번(밀크 8강, 7년 환란 끝까지) · 2구간 27~71번(밀크 9-1강, 주 예수의 날까지).
+//   - 1구간 1~26번(밀크 8강, 7년 환란 끝까지) · 2구간 27~70번(밀크 9-1강, 주 예수의 날까지).
 //   - 교재 쪽 보기 = 129문항판에 들어 있던 밀크 8강·9-1강 교재 쪽 그림 그대로.
 // node tools/cards/build_final_quiz.mjs cards/verse-cards-final.html
 import fs from "fs";
@@ -21,10 +21,13 @@ const between = (s, a, b, from = 0) => { const i = s.indexOf(a, from); if (i < 0
 let [a, b] = between(old, "const DATA = [", "\n];");
 const OLD = new Function(old.slice(a, b + 3) + "\nreturn DATA;")();
 if (OLD.length !== 129) throw new Error("129문항판 아님: " + OLD.length);
-// 원본 68번(기존 파이널 11번)만 제외하고, 구절 개념도 원본 순번으로 연결한다.
-const excluded = 68;
-if (OLD[excluded - 1].b !== "사도행전" || OLD[excluded - 1].c !== 1) throw new Error("제외 문항 확인 필요");
-const sourceNumbers = Array.from({length: TO - FROM + 1}, (_, i) => FROM + i).filter(n => n !== excluded);
+// 제외할 문항과 구절 개념은 번호가 바뀌지 않는 129문항판을 기준으로 연결한다.
+const excluded = new Map([[68, "사도행전 1"], [95, "창세기 1"]]);
+for (const [n, chapter] of excluded) {
+  const item = OLD[n - 1];
+  if (`${item.b} ${item.c}` !== chapter) throw new Error(`제외 문항 확인 필요: 원본 ${n}번`);
+}
+const sourceNumbers = Array.from({length: TO - FROM + 1}, (_, i) => FROM + i).filter(n => !excluded.has(n));
 const DATA = sourceNumbers.map(n => OLD[n - 1]);
 const N = DATA.length;
 const range = `1~${N}번`;
@@ -63,7 +66,7 @@ rep(`aria-label="밀크 8강 교재 보기"`, `aria-label="교재 보기"`);
 [a, b] = between(h, '<div class="pv-pages">', "\n  </div></div></div>");
 h = h.slice(0, a) + PAGES + "\n  </div></div>" + h.slice(b + "\n  </div></div>".length);
 // 데이터
-repRe(/^\/\/ 밀크 8강 교재 설명 강조.*$/m, `// 마지막 파이널 테스트 데이터 = 129문항판(git ${SRC_COMMIT})의 ${FROM}~${TO}번 중 ${excluded}번 제외 · 교재 설명 강조 EMPH(밀크 8강·9-1강) 그대로`);
+repRe(/^\/\/ 밀크 8강 교재 설명 강조.*$/m, `// 마지막 파이널 테스트 데이터 = 129문항판(git ${SRC_COMMIT})의 ${FROM}~${TO}번 중 ${[...excluded.keys()].join("·")}번 제외 · 교재 설명 강조 EMPH(밀크 8강·9-1강) 그대로`);
 repRe(/^const EMPH8 = .*$/m, EMPH_LINE);
 [a, b] = between(h, "const DATA = [", "\n];");
 h = h.slice(0, a) + "const DATA = [\n" + DATA.map(d => "  " + JSON.stringify(d)).join(",\n") + h.slice(b);
