@@ -22,7 +22,12 @@ let [a, b] = between(old, "const DATA = [", "\n];");
 const OLD = new Function(old.slice(a, b + 3) + "\nreturn DATA;")();
 if (OLD.length !== 129) throw new Error("129문항판 아님: " + OLD.length);
 // 제외할 문항과 구절 개념은 번호가 바뀌지 않는 129문항판을 기준으로 연결한다.
-const excluded = new Map([[68, "사도행전 1"], [95, "창세기 1"], [98, "야고보서 2"]]);
+const excluded = new Map([
+  [68, "사도행전 1"],
+  [95, "창세기 1"],
+  [98, "야고보서 2"],
+  [104, "에베소서 5"]
+]);
 for (const [n, chapter] of excluded) {
   const item = OLD[n - 1];
   if (`${item.b} ${item.c}` !== chapter) throw new Error(`제외 문항 확인 필요: 원본 ${n}번`);
