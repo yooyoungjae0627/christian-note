@@ -1,4 +1,4 @@
-// 마지막 파이널 테스트 — 위에는 퀴즈, 아래에는 전체 구절 목록 (사용자 지시 2026-12-21
+// 마지막 파이널 테스트 — 위에는 퀴즈, 아래에는 구간별 구절 목록 (사용자 지시 2026-12-21
 //   「58번에서 129번까지 통합해서 퀴즈 모드 카드를 만들어주는데 제목은 마지막 파이널 테스트로」)
 //   - 밀크 8 + 9-1 구절 테스트 129문항판(git 98cccfb5)의 58~129번에서 사도행전 1:8 한 문항을 뺀 71문항.
 //   - 화면 틀 = 밀크 7년 환란 구절 테스트(cards/verse-cards-milk8.html, 퀴즈 전용): Enter 확인 → 채점 · 한 번 더 Enter 다음,
@@ -50,7 +50,7 @@ const repRe = (re, y) => { if (!re.test(h)) throw new Error("틀에서 못 찾�
 
 rep("<title>밀크 7년 환란 구절 테스트</title>", `<title>마지막 파이널 테스트</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E📖%3C/text%3E%3C/svg%3E">`);
-repRe(/<meta name="claude:search" content="[^"]*">/, `<meta name="claude:search" content="마지막 파이널 테스트 — 밀크 8강 7년 환란·밀크 9-1강 주의 날의 종류 구절 ${range} 암송 퀴즈와 전체 구절 목록. 책 이름과 장을 입력해 채점하고 교재 설명과 교재 쪽을 본다.">`);
+repRe(/<meta name="claude:search" content="[^"]*">/, `<meta name="claude:search" content="마지막 파이널 테스트 — 밀크 8강 7년 환란·밀크 9-1강 주의 날의 종류 구절 ${range} 암송 퀴즈와 구간별 구절 목록. 책 이름과 장을 입력해 채점하고 교재 설명과 교재 쪽을 본다.">`);
 rep(`<p class="brand">Firstfruits · 밀크 8 · 7년 환란</p>`, `<p class="brand">Firstfruits · 밀크 8 7년 환란 + 밀크 9-1 주의 날의 종류 · ${range}</p>`);
 rep("<h1>밀크 7년 환란 구절 테스트</h1>", `<div class="title-row">
       <h1>마지막 파이널 테스트</h1>
@@ -107,7 +107,7 @@ h = h.replace(/^\/\/ 밀크 7년 환란 구절 테스트\(퀴즈 전용\) 데이
 if (/EMPH8/.test(h) || /<(title|h1)>밀크 7년 환란/.test(h)) throw new Error("옛 이름·변수 남음");
 if (!h.includes(`id="qTotal">${CUT}<`)) throw new Error("qTotal 표기");
 
-// 129문항판의 형광펜·역본·소제목 처리를 그대로 사용한다. 목록은 구간을 숨기지 않는다.
+// 129문항판의 형광펜·역본·소제목 처리를 그대로 사용한다. 목록 구간은 퀴즈와 별도로 선택한다.
 const oldPart = (start, end) => old.slice(...between(old, start, end));
 const painters = [
   oldPart("const TONE_P = ", "const STD = "),
@@ -117,10 +117,10 @@ const painters = [
 rep("</style>", readPart("final_list.css") + "\n</style>");
 rep('  <footer class="end">', `  <section id="list" aria-labelledby="listTitle">
     <div class="list-head">
-      <h2 id="listTitle">전체 구절 목록 <span id="total">${N}</span></h2>
-      <nav aria-label="목록 구간 바로가기">
-        <a href="#list1">1구간 · 1–${CUT}번</a>
-        <a href="#list2">2구간 · ${CUT + 1}–${N}번</a>
+      <h2 id="listTitle" aria-live="polite">구절 목록 <span id="total">${CUT}</span><span>문항</span></h2>
+      <nav aria-label="목록 구간 선택">
+        <a href="#list1" id="list1" aria-controls="deck">1구간 · 1–${CUT}번</a>
+        <a href="#list2" id="list2" aria-controls="deck">2구간 · ${CUT + 1}–${N}번</a>
       </nav>
     </div>
     <p class="list-legend"><b>연두 형광 = 핵심</b> <span class="tone-chip p">+ 긍정</span> <span class="tone-chip n">− 부정</span></p>
@@ -131,8 +131,8 @@ rep('  <footer class="end">', `  <section id="list" aria-labelledby="listTitle">
         <div class="dock-inner">
           <button class="b-ghost" id="btnReset" type="button">↺ 전체 초기화</button>
           <button class="b-outline" id="btnShuffle" type="button" aria-pressed="false">목록 섞기</button>
-          <button class="b-outline" id="btnRevealAll" type="button" aria-pressed="false">전체 정답 보기</button>
-          <button class="b-grade" id="btnGrade" type="button">전체 채점</button>
+          <button class="b-outline" id="btnRevealAll" type="button" aria-pressed="false">구간 정답 보기</button>
+          <button class="b-grade" id="btnGrade" type="button">구간 채점</button>
         </div>
       </div>
     </div>

@@ -1,4 +1,4 @@
-/* 전체 구절 목록. 배열과 채점 기록은 원래 문항 번호 순서로 유지한다. */
+/* 구간별 구절 목록. 배열과 채점 기록은 원래 문항 번호 순서로 유지한다. */
 const deck = el("deck");
 let pdfOpener = null;
 const cards = DATA.map((item, idx) => {
@@ -29,23 +29,48 @@ const cards = DATA.map((item, idx) => {
   return card;
 });
 
-function arrangeList(shuffle) {
-  const button = el("btnShuffle");
-  button.setAttribute("aria-pressed", String(shuffle));
-  button.textContent = shuffle ? "번호순으로" : "목록 섞기";
-  for (let c = 1; c <= QNCH; c++) {
-    const [s, e] = qRange(c);
-    const group = cards.slice(s, e);
-    for (const card of group) card.removeAttribute("id");
-    if (shuffle) {
-      for (let i = group.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [group[i], group[j]] = [group[j], group[i]];
-      }
-    }
-    group[0].id = "list" + c;
-    deck.append(...group);
+// 문항을 새로 그리지 않고 같은 카드를 옮겨 입력한 답과 펼친 설명을 보존한다.
+const listGroups = Array.from({length: QNCH}, (_, i) => ({
+  link: el("list" + (i + 1)),
+  items: cards.slice(...qRange(i + 1)),
+  shuffled: false
+}));
+let listGroup;
+
+function renderList() {
+  const {items, shuffled} = listGroup;
+  for (const group of listGroups) {
+    group.link.setAttribute("aria-current", String(group === listGroup));
   }
+  deck.replaceChildren(...items);
+  el("total").textContent = items.length;
+  el("scoreBox").classList.remove("show");
+  setRevealButton(items.every(card => !card.querySelector(".list-ref").hidden));
+  const button = el("btnShuffle");
+  button.setAttribute("aria-pressed", String(shuffled));
+  button.textContent = shuffled ? "번호순으로" : "목록 섞기";
+}
+
+function selectListFromHash() {
+  const group = listGroups.find(g => g.link.hash === location.hash);
+  if (!group && listGroup) return; // 퀴즈와 목록 사이를 오갈 때는 선택 유지
+  listGroup = group || listGroups[0];
+  renderList();
+}
+
+function toggleListOrder() {
+  const {items, shuffled} = listGroup;
+  if (shuffled) {
+    items.sort((a, b) => a.dataset.idx - b.dataset.idx);
+  } else {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+  }
+  listGroup.shuffled = !shuffled;
+  renderList();
+  el("list").scrollIntoView();
 }
 
 function listFeedback(card, kind, label, message = "") {
@@ -55,7 +80,7 @@ function listFeedback(card, kind, label, message = "") {
   feedback.className = kind ? "feedback show " + kind : "feedback";
   feedback.querySelector(".mark").textContent = label;
   feedback.querySelector(".msg").textContent = message;
-  el("scoreBox").classList.remove("show");
+  if (deck.contains(card)) el("scoreBox").classList.remove("show");
 }
 
 function revealCard(card, show) {
@@ -63,18 +88,18 @@ function revealCard(card, show) {
   button.setAttribute("aria-pressed", String(show));
   button.textContent = show ? "숨기기" : "정답";
   card.querySelector(".list-ref").hidden = !show;
-  if (!show && el("btnRevealAll").getAttribute("aria-pressed") === "true") setRevealButton(false);
+  if (!show && deck.contains(card) && el("btnRevealAll").getAttribute("aria-pressed") === "true") setRevealButton(false);
 }
 
 function setRevealButton(show) {
   const button = el("btnRevealAll");
   button.setAttribute("aria-pressed", String(show));
-  button.textContent = show ? "정답 숨기기" : "전체 정답 보기";
+  button.textContent = show ? "정답 숨기기" : "구간 정답 보기";
 }
 
 function revealList(show) {
   setRevealButton(show);
-  cards.forEach(card => revealCard(card, show));
+  listGroup.items.forEach(card => revealCard(card, show));
 }
 
 function clearListCard(idx) {
@@ -86,7 +111,11 @@ function clearListCard(idx) {
 
 function resetList() {
   cards.forEach((_, idx) => clearListCard(idx));
-  arrangeList(false);
+  listGroups.forEach((group, i) => {
+    group.items = cards.slice(...qRange(i + 1));
+    group.shuffled = false;
+  });
+  renderList();
 }
 
 // 퀴즈와 목록 중 어느 쪽에서 제출하든 같은 문제는 한 번만 센다.
@@ -151,24 +180,25 @@ deck.addEventListener("click", e => {
 });
 
 el("btnGrade").addEventListener("click", () => {
-  let blank = 0;
-  cards.forEach((card, idx) => {
-    if (card.querySelector(".ans").value.trim()) checkListCard(idx);
-    else blank++;
-  });
+  const {items} = listGroup;
+  let blank = 0, right = 0;
+  for (const card of items) {
+    if (!card.querySelector(".ans").value.trim()) { blank++; continue; }
+    const idx = +card.dataset.idx;
+    checkListCard(idx);
+    if (solved.has(idx)) right++;
+  }
   syncQuiz();
   const score = el("scoreBox");
-  score.textContent = `정답 ${solved.size} / ${DATA.length} · 오답 ${DATA.length - solved.size - blank} · 미입력 ${blank}`;
+  score.textContent = `정답 ${right} / ${items.length} · 오답 ${items.length - right - blank} · 미입력 ${blank}`;
   score.classList.add("show");
 });
 el("btnRevealAll").addEventListener("click", e => revealList(e.currentTarget.getAttribute("aria-pressed") !== "true"));
-el("btnShuffle").addEventListener("click", e => {
-  arrangeList(e.currentTarget.getAttribute("aria-pressed") !== "true");
-  el("list").scrollIntoView();
-});
+el("btnShuffle").addEventListener("click", toggleListOrder);
 el("btnReset").addEventListener("click", e => resetAsk(e.currentTarget));
 
-arrangeList(false);
+window.addEventListener("hashchange", selectListFromHash);
+selectListFromHash();
 const header = document.querySelector("header.top");
 new ResizeObserver(() => {
   document.documentElement.style.setProperty("--header-height", header.offsetHeight + "px");

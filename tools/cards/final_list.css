@@ -1,4 +1,4 @@
-/* 전체 구절 목록과 상단 바로가기 */
+/* 구간별 구절 목록과 상단 바로가기 */
 html{scroll-padding-top:calc(var(--header-height, 140px) + 12px); scroll-padding-bottom:100px}
 body{padding-bottom:6px}
 .title-row,.card-head{display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px}
@@ -7,6 +7,9 @@ body{padding-bottom:6px}
 .title-row a,.list-head a{font-size:12.5px; text-decoration:none; color:var(--hl-b); border:1px solid var(--edge-2); border-radius:6px; padding:4px 10px}
 .title-row a:hover,.list-head a:hover{border-color:var(--hl-b)}
 .list-head{flex-wrap:wrap; align-items:center; padding-bottom:14px}
+.list-head a{scroll-margin-top:4px; padding:8px 12px}
+.list-head a[aria-current="true"]{color:var(--gold); background:rgba(216,179,107,.15); border-color:var(--gold); font-weight:700}
+.list-head h2 span{color:var(--gold)}
 .list-head #total{font:600 14px var(--mono); color:var(--gold); margin-left:4px}
 .list-legend{font-size:13px; margin:12px 0 0}
 .list-legend b{color:#B9E86B; margin-right:6px}
@@ -24,6 +27,7 @@ body{padding-bottom:6px}
 #listDock .arm{background:#b82520; color:white}
 #listDock .dock-inner{padding-bottom:max(10px,env(safe-area-inset-bottom))}
 @media(max-width:600px){
+  .list-head a{scroll-margin-top:44px}
   .title-row a{padding:4px 7px}
   .brand{letter-spacing:.1em}
   .top-inner{gap:5px}
