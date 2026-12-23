@@ -1,4 +1,4 @@
-// 마지막 파이널 테스트 — 퀴즈 전용 카드 빌드 (사용자 지시 2026-12-21
+// 마지막 파이널 테스트 — 위에는 퀴즈, 아래에는 전체 구절 목록 (사용자 지시 2026-12-21
 //   「58번에서 129번까지 통합해서 퀴즈 모드 카드를 만들어주는데 제목은 마지막 파이널 테스트로」)
 //   - 밀크 8 + 9-1 구절 테스트 129문항판(git 98cccfb5)의 58~129번에서 사도행전 1:8 한 문항을 뺀 71문항.
 //   - 화면 틀 = 밀크 7년 환란 구절 테스트(cards/verse-cards-milk8.html, 퀴즈 전용): Enter 확인 → 채점 · 한 번 더 Enter 다음,
@@ -28,6 +28,16 @@ const sourceNumbers = Array.from({length: TO - FROM + 1}, (_, i) => FROM + i).fi
 const DATA = sourceNumbers.map(n => OLD[n - 1]);
 const N = DATA.length;
 const range = `1~${N}번`;
+// 목록의 정답을 펼칠 때만 원본 범위에 적힌 절 번호까지 보여 준다.
+const readPart = name => fs.readFileSync(new URL(name, import.meta.url), "utf8").replace(/\r\n/g, "\n").trim();
+const blocks = readPart("range_final_quiz.txt").split(/\n\n+/);
+if (blocks.length !== N) throw new Error("목록 문항 수 불일치");
+const refs = DATA.map(({b, c, t}, i) => {
+  const [head, ...lines] = blocks[i].split("\n");
+  const prefix = `${i + 1}. ${b} ${c}:`;
+  if (!head.startsWith(prefix) || lines.join("\n") !== t) throw new Error("목록 원문 불일치 " + (i + 1));
+  return head.slice(prefix.length).replace(/ \([^)]+\)$/, "");
+});
 [a, b] = between(old, "const EMPH = ", ";\n");
 const EMPH_LINE = old.slice(a, b + 1);
 const PAGES = old.slice(old.indexOf('<div class="pv-pages">'), old.indexOf('\n  </div></div>', old.indexOf('data-book="q"')));
@@ -39,11 +49,14 @@ const rep = (x, y) => { if (!h.includes(x)) throw new Error("틀에서 못 찾�
 const repRe = (re, y) => { if (!re.test(h)) throw new Error("틀에서 못 찾음: " + re); h = h.replace(re, y); };
 
 rep("<title>밀크 7년 환란 구절 테스트</title>", "<title>마지막 파이널 테스트</title>");
-repRe(/<meta name="claude:search" content="[^"]*">/, `<meta name="claude:search" content="마지막 파이널 테스트 — 밀크 8강 7년 환란·밀크 9-1강 주의 날의 종류 구절 ${range} ${N}문항 암송 퀴즈. 구절을 보고 책 이름과 장을 입력해 채점하고 교재 설명과 교재 쪽을 본다.">`);
+repRe(/<meta name="claude:search" content="[^"]*">/, `<meta name="claude:search" content="마지막 파이널 테스트 — 밀크 8강 7년 환란·밀크 9-1강 주의 날의 종류 구절 ${range} 암송 퀴즈와 전체 구절 목록. 책 이름과 장을 입력해 채점하고 교재 설명과 교재 쪽을 본다.">`);
 rep(`<p class="brand">Firstfruits · 밀크 8 · 7년 환란</p>`, `<p class="brand">Firstfruits · 밀크 8 7년 환란 + 밀크 9-1 주의 날의 종류 · ${range}</p>`);
-rep("<h1>밀크 7년 환란 구절 테스트</h1>", "<h1>마지막 파이널 테스트</h1>");
+rep("<h1>밀크 7년 환란 구절 테스트</h1>", `<div class="title-row">
+      <h1>마지막 파이널 테스트</h1>
+      <nav aria-label="바로가기"><a href="#quiz">퀴즈 ↑</a><a href="#list">구절 목록 ↓</a></nav>
+    </div>`);
 rep(`<span id="totalCount">60</span>`, `<span id="totalCount">${N}</span>`);
-repRe(/<footer class="end">[^<]*<\/footer>/, `<footer class="end">${N} VERSES · ${range} · 밀크 8: 7년 환란 · 밀크 9-1: 주의 날의 종류</footer>`);
+repRe(/<footer class="end">[^<]*<\/footer>/, `<footer class="end"><span id="footTotal">${N}</span> VERSES · ${range} · 밀크 8: 7년 환란 · 밀크 9-1: 주의 날의 종류</footer>`);
 rep(`aria-label="밀크 8강 교재 보기"`, `aria-label="교재 보기"`);
 // 교재 쪽: 밀크 8강 + 9-1강 두 권
 [a, b] = between(h, '<div class="pv-pages">', "\n  </div></div></div>");
@@ -80,7 +93,7 @@ rep(`"밀크 8강 교재 · <b>"`, `esc(item.lec || "") + " 교재 · <b>"`);
 const CUT = DATA.findIndex(d => d.lec !== "밀크 8강");
 if (CUT < 1 || DATA.slice(CUT).some(d => d.lec !== "밀크 9-1강")) throw new Error("8강/9-1강 경계 " + CUT);
 repRe(/const QCH = 20, QNCH = 3;.*$/m, "const QCUT = [0, " + CUT + ", DATA.length], QNCH = 2;   /* 1구간 = 7년 환란 끝까지(밀크 8강) · 2구간 = 주 예수의 날까지(밀크 9-1강) */");
-rep(`<body data-quiz-only="20">`, `<body data-quiz-only="${CUT}">`);
+rep(`<body data-quiz-only="20">`, `<body>`);
 rep(`<span id="qTotal">20</span>`, `<span id="qTotal">${CUT}</span>`);
 rep("function qRange(c){ const s = (c - 1) * QCH; return [s, s + QCH]; }", "function qRange(c){ return [QCUT[c - 1], QCUT[c]]; }");
 rep(`String(idx + 1).padStart(2, "0")`, `String(idx + 1)`);
@@ -92,6 +105,55 @@ h = h.replace("확인 → 채점과 구절 개념", "확인 → 채점과 구절
 h = h.replace(/^\/\/ 밀크 7년 환란 구절 테스트\(퀴즈 전용\) 데이터.*$/m, "// 화면 틀 = 밀크 7년 환란 구절 테스트(퀴즈 전용)와 같음");
 if (/EMPH8/.test(h) || /<(title|h1)>밀크 7년 환란/.test(h)) throw new Error("옛 이름·변수 남음");
 if (!h.includes(`id="qTotal">${CUT}<`)) throw new Error("qTotal 표기");
+
+// 129문항판의 형광펜·역본·소제목 처리를 그대로 사용한다. 목록은 구간을 숨기지 않는다.
+const oldPart = (start, end) => old.slice(...between(old, start, end));
+const painters = [
+  oldPart("const TONE_P = ", "const STD = "),
+  oldPart("function verHtml(", "function toSec("),
+  oldPart("const THEMES = ", "/* ---------- 교재 쪽 보기")
+].join("");
+rep("</style>", readPart("final_list.css") + "\n</style>");
+rep('  <footer class="end">', `  <section id="list" aria-labelledby="listTitle">
+    <div class="list-head">
+      <h2 id="listTitle">전체 구절 목록 <span id="total">${N}</span></h2>
+      <nav aria-label="목록 구간 바로가기">
+        <a href="#list1">1구간 · 1–${CUT}번</a>
+        <a href="#list2">2구간 · ${CUT + 1}–${N}번</a>
+      </nav>
+    </div>
+    <p class="list-legend"><b>연두 형광 = 핵심</b> <span class="tone-chip p">+ 긍정</span> <span class="tone-chip n">− 부정</span></p>
+    <ol class="deck" id="deck"></ol>
+    <div class="dock" id="listDock" hidden>
+      <div class="score" id="scoreBox" role="status"></div>
+      <div class="dock-inner">
+        <button class="b-ghost" id="btnReset" type="button">↺ 전체 초기화</button>
+        <button class="b-outline" id="btnShuffle" type="button" aria-pressed="false">목록 섞기</button>
+        <button class="b-outline" id="btnRevealAll" type="button" aria-pressed="false">전체 정답 보기</button>
+        <button class="b-grade" id="btnGrade" type="button">전체 채점</button>
+      </div>
+    </div>
+  </section>
+  <footer class="end">`);
+rep(`  if (t.id === "qInput" || graded) {`, `  if (t.closest("#list")) return;
+  if (t.id === "qInput" || graded) {`);
+rep(`  if (!firstTry.has(idx)) firstTry.set(idx, right);`, `  recordAnswer(idx, inp.value, right);`);
+rep(`    solved.add(idx);\n    setFeedback("ok"`, `    setFeedback("ok"`);
+// 한쪽에서 초기화를 눌러도 다른 쪽의 확인 제한 시간이 연장되지 않도록 한다.
+rep("let resetTimer = null;", "const resetTimers = new WeakMap();");
+rep("clearTimeout(resetTimer);", "clearTimeout(resetTimers.get(b));");
+rep("resetTimer = setTimeout(", "resetTimers.set(b, setTimeout(");
+rep('b.textContent = "↺ 전체 초기화"; }, 3000);', 'b.textContent = "↺ 전체 초기화"; }, 3000));');
+rep(`  solved.clear(); firstTry.clear();`, `  solved.clear(); firstTry.clear(); resetList();`);
+rep(`solved.delete(i); firstTry.delete(i);`, `solved.delete(i); firstTry.delete(i); clearListCard(i);`);
+rep(`  const i = el("qInput"); if (i) i.focus({preventScroll:true});\n}`, `  pdfOpener?.focus({preventScroll:true});\n}`);
+rep(`openPdf(+t.dataset.pdf);`, `pdfOpener = t; openPdf(+t.dataset.pdf);`);
+rep("\nchunkButtons();", () => `\n${painters}
+const VERSE_NUMBERS = ${JSON.stringify(refs)};
+${readPart("final_list.js")}
+
+chunkButtons();`);
+rep(`el("qInput").focus({preventScroll:true});\n</script>`, `if (!location.hash) el("qInput").focus({preventScroll:true});\n</script>`);
 
 fs.writeFileSync(out, h);
 console.log("written", out, N + "문항", (fs.statSync(out).size / 1048576).toFixed(2) + "MB");

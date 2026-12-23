@@ -1,0 +1,40 @@
+/* 전체 구절 목록과 상단 바로가기 */
+html{scroll-padding-top:calc(var(--header-height, 140px) + 12px); scroll-padding-bottom:100px}
+.title-row,.card-head{display:flex; align-items:center; flex-wrap:wrap; gap:8px 12px}
+.title-row,.list-head{justify-content:space-between}
+.title-row nav,.list-head nav{display:flex; gap:6px; flex-wrap:wrap}
+.title-row a,.list-head a{font-size:12.5px; text-decoration:none; color:var(--hl-b); border:1px solid var(--edge-2); border-radius:6px; padding:4px 10px}
+.title-row a:hover,.list-head a:hover{border-color:var(--hl-b)}
+.list-head{flex-wrap:wrap; align-items:center; padding-bottom:14px}
+.list-head #total{font:600 14px var(--mono); color:var(--gold); margin-left:4px}
+.list-legend{font-size:13px; margin:12px 0 0}
+.list-legend b{color:#B9E86B; margin-right:6px}
+.deck .card{scroll-margin-top:0; min-width:0; overflow-wrap:anywhere}
+.deck .card-head{margin-bottom:16px}
+.deck .pagenum{font-size:15px; font-weight:700; color:var(--ink)}
+.deck .cat{margin:0 0 0 auto}
+.deck .themes{justify-content:flex-end}
+.deck .list-ref{color:var(--gold); font-size:15px; text-align:right; font-weight:700; margin-top:10px}
+.deck .btn-peek[aria-pressed="true"]{color:var(--hl-b)}
+.deck .feedback .msg:empty{display:none}
+.deck .ex[open] .exlegend{display:none}
+#listDock .score{max-width:824px; margin:0 auto; padding:7px 12px; text-align:center; font-size:14px; border:0}
+#listDock .arm{background:#b82520; color:white}
+#listDock .dock-inner{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+@media(max-width:600px){
+  .title-row a{padding:4px 7px}
+  .brand{letter-spacing:.1em}
+  .top-inner{gap:5px}
+  .deck .cat{width:100%; text-align:left}
+  .deck .themes{justify-content:flex-start}
+  .deck .ans{font-size:16px}
+  .deck .vb{padding:8px 10px}
+  #listDock button{padding:8px 4px}
+  body{padding-bottom:145px}
+  html{scroll-padding-bottom:140px}
+}
+@media(max-width:360px){
+  .title-row{gap:4px}
+  .title-row a{font-size:12px; padding:4px}
+  h1{font-size:16px}
+}

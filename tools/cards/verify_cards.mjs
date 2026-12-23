@@ -39,7 +39,20 @@ DATA.forEach((it, i) => {
 });
 // 퀴즈 전용 카드(밀크 7년 환란 구절 테스트, 2026-12-20)는 <body data-quiz-only="구간 문항 수"> — 전체 수(totalCount)와 구간 수(qTotal)만 본다
 const quizOnly = /data-quiz-only="(\d+)"/.exec(h);
-const COUNT_IDS = quizOnly ? [["totalCount", DATA.length], ["qTotal", +quizOnly[1]]] : ["total","totalCount","qTotal","footTotal"].map(id => [id, DATA.length]);
+// 전체 목록과 구간 퀴즈를 함께 쓰는 파이널은 퀴즈에만 첫 구간 문항 수를 표시한다.
+const cut = /const QCUT = \[0, (\d+), DATA\.length\]/.exec(h);
+const COUNT_IDS = quizOnly ? [["totalCount", DATA.length], ["qTotal", +quizOnly[1]]]
+  : ["total","totalCount","qTotal","footTotal"].map(id => [id, id === "qTotal" && cut ? +cut[1] : DATA.length]);
+if (cut && !quizOnly) {
+  if (+cut[1] !== DATA.findIndex(it => it.lec !== DATA[0].lec)) bad("퀴즈 구간 경계");
+  if (!h.includes('id="deck"')) bad("전체 구절 목록 없음");
+  const refs = JSON.parse(h.match(/^const VERSE_NUMBERS = (.+);$/m)?.[1] ?? "[]");
+  if (refs.length !== blocks.length) bad("목록 절 번호 개수");
+  blocks.forEach((block, i) => {
+    const head = block.split("\n")[0].replace(/ \([^)]+\)$/, "");
+    if (head !== `${i+1}. ${DATA[i].b} ${DATA[i].c}:${refs[i]}`) bad(`${i+1} 목록 정답 불일치`);
+  });
+}
 for (const [id, want] of COUNT_IDS) {
   const m = h.match(new RegExp('id="' + id + '">([0-9]+)<'));
   if (!m || +m[1] !== want) bad(`${id} 표기 ${m && m[1]}`);
