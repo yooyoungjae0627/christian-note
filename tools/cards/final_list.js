@@ -109,13 +109,31 @@ function clearListCard(idx) {
   revealCard(card, false);
 }
 
-function resetList() {
-  cards.forEach((_, idx) => clearListCard(idx));
+function resetAll() {
+  solved.clear();
+  firstTry.clear();
+  order = DATA.map((_, i) => i);
+  qChunk = 1;
+  quizPos = 0;
+
+  // 화면에서 분리된 구간에도 입력한 답과 펼친 설명이 남아 있다.
+  cards.forEach((card, idx) => {
+    clearListCard(idx);
+    card.querySelector("details[open]")?.removeAttribute("open");
+  });
   listGroups.forEach((group, i) => {
     group.items = cards.slice(...qRange(i + 1));
     group.shuffled = false;
   });
+  listGroup = listGroups[0];
+  el("scoreBox").textContent = "";
   renderList();
+  renderQuiz();
+
+  // 새로고침하거나 2구간을 다시 눌러도 이전 #list2가 선택을 덮어쓰지 않도록 한다.
+  if (location.hash) history.replaceState(history.state, "", location.href.split("#")[0]);
+  window.scrollTo(0, 0);
+  el("qInput").focus({preventScroll:true});
 }
 
 // 퀴즈와 목록 중 어느 쪽에서 제출하든 같은 문제는 한 번만 센다.
@@ -195,7 +213,6 @@ el("btnGrade").addEventListener("click", () => {
 });
 el("btnRevealAll").addEventListener("click", e => revealList(e.currentTarget.getAttribute("aria-pressed") !== "true"));
 el("btnShuffle").addEventListener("click", toggleListOrder);
-el("btnReset").addEventListener("click", e => resetAsk(e.currentTarget));
 
 window.addEventListener("hashchange", selectListFromHash);
 selectListFromHash();

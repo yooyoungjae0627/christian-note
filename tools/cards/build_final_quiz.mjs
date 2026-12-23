@@ -137,17 +137,27 @@ rep('  <footer class="end">', `  <section id="list" aria-labelledby="listTitle">
       </div>
     </div>
   </section>
+  <dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetInfo">
+    <h2 id="resetTitle">전체 초기화할까요?</h2>
+    <p id="resetInfo">퀴즈와 두 구간의 답안, 채점 기록을 모두 지우고 1구간 1번부터 다시 시작합니다.</p>
+    <div class="reset-actions">
+      <button class="b-outline" id="resetCancel" type="button" autofocus>취소</button>
+      <button id="resetConfirm" type="button">초기화하기</button>
+    </div>
+  </dialog>
   <footer class="end">`);
 rep(`  if (t.id === "qInput" || graded) {`, `  if (t.closest("#list")) return;
   if (t.id === "qInput" || graded) {`);
 rep(`  if (!firstTry.has(idx)) firstTry.set(idx, right);`, `  recordAnswer(idx, inp.value, right);`);
 rep(`    solved.add(idx);\n    setFeedback("ok"`, `    setFeedback("ok"`);
-// 한쪽에서 초기화를 눌러도 다른 쪽의 확인 제한 시간이 연장되지 않도록 한다.
-rep("let resetTimer = null;", "const resetTimers = new WeakMap();");
-rep("clearTimeout(resetTimer);", "clearTimeout(resetTimers.get(b));");
-rep("resetTimer = setTimeout(", "resetTimers.set(b, setTimeout(");
-rep('b.textContent = "↺ 전체 초기화"; }, 3000);', 'b.textContent = "↺ 전체 초기화"; }, 3000));');
-rep(`  solved.clear(); firstTry.clear();`, `  solved.clear(); firstTry.clear(); resetList();`);
+// 파이널에서는 퀴즈와 두 목록을 함께 초기화한다. 두 버튼이 같은 확인 창을 연다.
+[a, b] = between(h, "/* 전체 초기화 (", "function chunkRestart()");
+h = h.slice(0, a) + h.slice(b);
+repRe(/^\.qreset\.arm\{.*\}\n/m, "");
+rep('case "qReset": resetAsk(t); break;', `case "qReset":
+    case "btnReset": el("resetDialog").showModal(); break;
+    case "resetCancel": el("resetDialog").close(); break;
+    case "resetConfirm": el("resetDialog").close(); resetAll(); break;`);
 rep(`solved.delete(i); firstTry.delete(i);`, `solved.delete(i); firstTry.delete(i); clearListCard(i);`);
 rep(`  const i = el("qInput"); if (i) i.focus({preventScroll:true});\n}`, `  pdfOpener?.focus({preventScroll:true});\n}`);
 rep(`openPdf(+t.dataset.pdf);`, `pdfOpener = t; openPdf(+t.dataset.pdf);`);

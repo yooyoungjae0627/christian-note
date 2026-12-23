@@ -24,8 +24,15 @@ body{padding-bottom:6px}
 .deck .ex[open] .exlegend{display:none}
 #listDock{position:sticky; bottom:0; margin:14px -18px 0}
 #listDock .score{max-width:824px; margin:0 auto; padding:7px 12px; text-align:center; font-size:14px; border:0}
-#listDock .arm{background:#b82520; color:white}
 #listDock .dock-inner{padding-bottom:max(10px,env(safe-area-inset-bottom))}
+#resetDialog{width:min(380px,calc(100% - 32px)); padding:22px; color:var(--ink); background:var(--stage-2); border:1px solid var(--edge-2); border-radius:12px; word-break:keep-all}
+#resetDialog::backdrop{background:rgba(0,0,0,.68)}
+#resetTitle{font-size:19px; margin:0}
+#resetInfo{font-size:15px; margin:10px 0 22px}
+.reset-actions{display:flex; justify-content:flex-end; gap:10px}
+.reset-actions button{min-height:44px; padding:8px 16px; border-radius:6px; font-size:15px; font-weight:600}
+#resetConfirm{color:white; background:#b82520; border:1px solid transparent}
+#resetConfirm:hover{background:#ce312b}
 @media(max-width:600px){
   .list-head a{scroll-margin-top:44px}
   .title-row a{padding:4px 7px}
