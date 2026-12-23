@@ -32,7 +32,8 @@ const excluded = new Map([
   [104, "에베소서 5"],
   [107, "마태복음 8"],
   [111, "고린도전서 15"],
-  [117, "고린도전서 15"]
+  [117, "고린도전서 15"],
+  [121, "베드로전서 3"]
 ]);
 for (const [n, chapter] of excluded) {
   const item = OLD[n - 1];
