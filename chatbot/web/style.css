@@ -83,6 +83,13 @@ body.chat { height:100vh; height:100dvh; overflow:hidden; min-height:0 }
 .identity { margin:22px 0 10px; color:var(--green); gap:7px; font-weight:700; font-size:.97rem }
 .identity .icon { width:23px; height:23px }
 .answer { white-space:pre-wrap }
+.focus { font-weight:750; color:#1c4234 }
+.focus.f2,.focus.f3 { text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:.19em }
+.focus.f3 { background:linear-gradient(transparent 30%,#ffe492 30% 95%,transparent 95%); box-decoration-break:clone; -webkit-box-decoration-break:clone }
+.verse { margin:1.2em 0; padding:1em 1.2em; border-left:3px solid #bc9554; background:#fffdf6; white-space:pre-wrap; font-family:Georgia,"Batang",serif; line-height:1.95; overflow-wrap:anywhere }
+.verse-title { font:600 .87rem/1.6 system-ui,sans-serif; color:#72522e; margin-bottom:.35rem }
+.english,.original { border-top:1px solid #ded8c6; padding-top:.75em; margin-top:.75em }
+.original { font-size:.96em }
 .wait { display:flex; gap:10px; align-items:center; font-size:.96rem; color:var(--muted); padding-bottom:25px }
 .wait::before { content:""; width:16px; height:16px; border:2px solid #c6dbcc; border-top-color:var(--green); border-radius:50%; animation:spin .9s linear infinite }
 @keyframes spin { to { transform:rotate(360deg) } }

@@ -6,6 +6,9 @@
     },
     "basis": { "type": "string" },
     "application": { "type": "string" },
+    "focus": { "type":"array", "items":{"type":"string"} },
+    "ref": { "type":"string" },
+    "language": { "type":"string", "enum":["ko","english","original","both"] },
     "citations": {
       "type": "array",
       "items": {
@@ -86,6 +89,9 @@
     "answer",
     "basis",
     "application",
+    "focus",
+    "ref",
+    "language",
     "citations",
     "diagram"
   ],

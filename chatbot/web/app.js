@@ -161,16 +161,49 @@ function sources(data, search) {
   if (data.length > visible) section.append(rest);
   return section;
 }
+function emphasize(parent, text, phrases = []) {
+  const ranges = [];
+  for (let level = 3; level > 0; level--) {
+    const phrase = phrases[level-1];
+    if (!phrase) continue;
+    const start = text.indexOf(phrase), end = start + phrase.length;
+    if (start < 0 || ranges.some(r=>start < r.end && end > r.start)) continue;
+    ranges.push({start,end,level});
+  }
+  let cursor = 0;
+  for (const {start,end,level} of ranges.sort((a,b)=>a.start-b.start)) {
+    parent.append(text.slice(cursor,start),el("strong","focus f"+level,text.slice(start,end)));
+    cursor = end;
+  }
+  parent.append(text.slice(cursor));
+}
 function showAnswer(box, data, search, question) {
   box.replaceChildren();
   const p = el("div","answer");
   for (const part of data.text.split(/(https:\/\/(?:youtu\.be\/[\w-]{11}\?t=\d+|www\.biblestudytools\.com\/[^\s)]+))/g)) {
-    p.append(part.startsWith("https://") && /^https:\/\/(youtu\.be|www\.biblestudytools\.com)\//.test(part) ? link(part,part) : part);
+    if (/^https:\/\/(youtu\.be|www\.biblestudytools\.com)\//.test(part)) p.append(link(part,part));
+    else emphasize(p,part,data.focus);
   }
   if (!search || !data.sources?.length) box.append(p);
   if (data.verse) {
     const v = el("div","verse");
-    v.append(el("strong","",data.verse.title),data.verse.quote);
+    const {title,quote,english,original,lexicon,key} = data.verse;
+    v.append(el("div","verse-title",title));
+    emphasize(v,quote, key ? ["","",key[0]] : data.focus);
+    if (english) {
+      const en = el("div","english");
+      en.lang = "en";
+      en.append(el("div","verse-title","King James Version · KJV"));
+      emphasize(en,english,["","",key?.[1]]);
+      v.append(en);
+    }
+    if (original) {
+      const note = el("div","original",original);
+      const source = link(lexicon,"원어 대조");
+      source.replaceChildren("원어 대조");
+      note.append(" ",source);
+      v.append(note);
+    }
     box.append(v);
   }
   if (data.diagram) box.append(diagram(data.diagram, question));
@@ -178,7 +211,10 @@ function showAnswer(box, data, search, question) {
   const tools = el("div","tools");
   const copy = button(search ? "검색 결과 복사" : "답변 복사","copy",async () => {
     const lines = [data.text];
-    if (data.verse) lines.push(data.verse.title + "\n" + data.verse.quote);
+    if (data.verse) {
+      const {title,quote,english,original,lexicon} = data.verse;
+      lines.push([title,quote,english && "King James Version · KJV",english,original,lexicon].filter(Boolean).join("\n"));
+    }
     for (const s of data.sources ?? []) lines.push([s.title,s.time,s.url,search ? s.quote : ""].filter(Boolean).join(" "));
     try {
       await navigator.clipboard.writeText(lines.join("\n\n"));

@@ -1,6 +1,7 @@
 // 검색과 출처 복원은 서버에서 한다. 모델에는 이번 요청에만 쓰는 줄 번호를 준다.
 import { search, tokenize } from "./search.mjs";
 import { plain } from "./format.mjs";
+import { focusPhrases, studyVerse, groundedRef } from "./study.mjs";
 
 const NO_MATCH = "어떤 상황이나 성경 구절이 궁금하신가요? 관련된 장절이나 강의에서 들은 표현을 한 가지 더 알려 주세요.";
 const refPattern = /([가-힣]{2,12})\s*(\d{1,3})(?:\s*:\s*|장\s*)(\d{1,3})(?:\s*[-~]\s*(\d{1,3}))?\s*절?/;
@@ -226,7 +227,7 @@ async function exactVerse(question, getVerse) {
     const vs = await Promise.race([getVerse(name), new Promise(resolve => {
       timer = setTimeout(resolve, 6000);
     })]);
-    if (vs?.length) return { title: name + " · 표준킹제임스성경", quote: vs.map(v => v.ko).join("\n") };
+    if (vs?.length) return { name, rows:vs };
   } catch { /* 조회할 수 없을 때는 장절만 표기한다. */ }
   finally { clearTimeout(timer); }
   return null;
@@ -253,11 +254,12 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
   return async ({ question, session }) => {
     const { refs, apply, context } = passages(index, question, session.history);
     if (![...refs.values()].some(line => line.tier === "1순위")) return { text: NO_MATCH };
-    const verse = await exactVerse(question, getVerse);
+    let found = await exactVerse(question, getVerse);
+    const verse = found && studyVerse(found.rows, found.name, "", "ko");
     const input = {
       history: session.history.slice(-2), question, passages: context,
       responseMode: apply ? "원리 적용" : "직접 설명",
-      verse: verse ?? "본문을 조회하지 않았거나 조회할 수 없음. 장절만 적을 것.",
+      verse: verse?.quote ?? "필요한 장절을 자료에서 골라 ref에 적을 것.",
     };
     const raw = await generate(system.map(block => block.text).join("\n\n"), JSON.stringify(input));
     const result = JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$/gi, ""));
@@ -283,6 +285,12 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     }
     if (/https?:\/\//i.test(JSON.stringify(diagram))) return { text: NO_MATCH, verse };
     const labels = [diagram.title, ...diagram.items.flatMap(item => [item.label, item.detail])];
-    return { text, sources: sources.slice(0, 3), verse, diagram: labels.some(discussesCoverage) ? undefined : diagram };
+    if (!found && !reference(question)) {
+      const ref = groundedRef(result.ref, context);
+      if (ref) found = await exactVerse(ref, getVerse);
+    }
+    const passage = found && studyVerse(found.rows, found.name, question, result.language);
+    const focus = focusPhrases(text, result.focus);
+    return { text, focus, sources: sources.slice(0, 3), verse:passage, diagram: labels.some(discussesCoverage) ? undefined : diagram };
   };
 }

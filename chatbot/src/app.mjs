@@ -79,6 +79,7 @@ export function createApp({
       const extra = {};
       if (result.sources?.length) extra.sources = result.sources;
       if (result.verse) extra.verse = result.verse;
+      if (result.focus?.some(Boolean)) extra.focus = result.focus;
       if (result.diagram) extra.diagram = result.diagram;
       const response = reply(200, text, extra);
       session.last = result.sources?.length ? { question, response } : null;
