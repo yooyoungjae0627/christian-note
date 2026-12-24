@@ -51,19 +51,6 @@ function icon(name) {
   return image;
 }
 
-// 필기 삽화의 행과 열. 버튼 아이콘과 답변용 그림을 구분한다.
-const sketches = [
-  "bible", "path", "ring", "boat", "home",
-  "sun", "wheat", "seed", "heart", "person",
-  "church", "water", "dove", "gift", "crown",
-  "people", "light", "scroll", "tree", "lamb",
-];
-function sketch(kind) {
-  const cell = Math.max(0, sketches.indexOf(kind));
-  const drawing = el("i", "drawing col" + cell % 5 + " row" + Math.floor(cell / 5));
-  drawing.setAttribute("aria-hidden", "true");
-  return drawing;
-}
 document.querySelectorAll("[data-icon]").forEach(node => node.append(icon(node.dataset.icon)));
 
 const samples = [
@@ -115,27 +102,29 @@ function selectMode(next) {
   $("note").textContent = mode === "search" ? "AI를 사용하지 않고 강의 원문에서 직접 찾습니다." : "AI가 정리한 설명은 출처의 강의 원문과 함께 확인해 주세요.";
   size();
 }
-function diagram(data) {
+function diagram(data, question) {
   const figure = el("figure");
   const timeline = data.type === "timeline";
-  const tree = data.type === "structure";
-  const row = el(timeline ? "ol" : tree ? "ul" : "div", "diagram " + data.type +
+  const floor = lessonArt.plan(data);
+  const tree = !floor && data.type === "structure";
+  const row = el(timeline ? "ol" : tree ? "ul" : "div", "diagram " + (floor ? "group" : data.type) +
     (timeline && data.items.length > 3 ? " long" : ""));
   const kinds = { timeline:"시간 순서", structure:"구조도", flow:"흐름", compare:"비교", group:"핵심 요소" };
   figure.setAttribute("aria-label", kinds[data.type] + " · " + data.title);
   if (tree) figure.classList.add("tree-figure");
-  data.items.forEach(({ icon:kind, label, detail }, i) => {
+  data.items.forEach(({ label, detail }, i) => {
     if (i && data.type === "flow") row.append(icon("arrow"));
     const box = el(timeline || tree ? "li" : "div", "node");
     if (timeline) box.append(el("em", "step", String(i + 1)));
     const name = timeline ? label.replace(/^[①-⑥]\s*/, "") : label;
-    const motifs = { "유월절":"lamb", "영":"dove", "혼":"heart", "몸":"person" };
-    const subject = Object.hasOwn(motifs, name) ? motifs[name] : kind;
-    box.append(sketch(subject), el("b","",name), el("span","",detail));
+    if (!floor) box.append(lessonArt.scene(data, i, question));
+    box.append(el("b","",name), el("span","",detail));
     row.append(box);
   });
   const caption = el("figcaption","",data.title);
-  figure.append(caption, row);
+  figure.append(caption);
+  if (floor) figure.append(floor);
+  figure.append(row);
   return figure;
 }
 function link(url, label) {
@@ -172,7 +161,7 @@ function sources(data, search) {
   if (data.length > visible) section.append(rest);
   return section;
 }
-function showAnswer(box, data, search) {
+function showAnswer(box, data, search, question) {
   box.replaceChildren();
   const p = el("div","answer");
   for (const part of data.text.split(/(https:\/\/(?:youtu\.be\/[\w-]{11}\?t=\d+|www\.biblestudytools\.com\/[^\s)]+))/g)) {
@@ -184,7 +173,7 @@ function showAnswer(box, data, search) {
     v.append(el("strong","",data.verse.title),data.verse.quote);
     box.append(v);
   }
-  if (data.diagram) box.append(diagram(data.diagram));
+  if (data.diagram) box.append(diagram(data.diagram, question));
   if (data.sources?.length) box.append(sources(data.sources, search));
   const tools = el("div","tools");
   const copy = button(search ? "검색 결과 복사" : "답변 복사","copy",async () => {
@@ -260,7 +249,7 @@ async function ask(message, selected = mode) {
     if (!response.ok) {
       answer.replaceChildren(el("p","error",data.text));
       if (response.status >= 500) answer.append(button("다시 시도","refresh",() => ask(text,selected)));
-    } else showAnswer(answer, data, search);
+    } else showAnswer(answer, data, search, text);
     scroll.scrollTop = turn.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop;
   } catch {
     answer.replaceChildren(el("p","error","연결이 끊어졌어요. 잠시 후 다시 시도해 주세요."),button("다시 시도","refresh",() => ask(text,selected)));

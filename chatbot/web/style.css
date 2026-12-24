@@ -170,8 +170,10 @@ figcaption { font-size:1.28rem; line-height:1.45; letter-spacing:-.045em; margin
 .node { flex:1; min-width:0; position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; line-height:1.55 }
 .node b { font-size:1.16rem; letter-spacing:-.04em }
 .node span { font-size:.95rem; color:#4e5347; text-wrap:balance; padding:0 4px }
-.drawing { display:block; width:min(100%,144px); aspect-ratio:1; flex:none; align-self:center }
-.node .drawing { margin:0; mix-blend-mode:multiply; filter:contrast(1.14); background-image:url("/notebook.png"); background-repeat:no-repeat; background-size:500% 400%; background-position:0 4% }
+.drawing { display:block; width:min(100%,198px); aspect-ratio:240/156; flex:none; align-self:center; mix-blend-mode:multiply; filter:contrast(1.12) }
+.drawing > svg { mix-blend-mode:multiply }
+.floorplan { display:block; width:100%; max-width:550px; margin:0 auto 20px }
+.floorplan + .diagram .node { display:flex; flex-direction:column }
 .compare .node+.node,.group .node+.node { border-left:1px solid #dbc69b; padding-left:var(--gap) }
 .step { position:relative; z-index:1; font:italic 1.08rem/28px Georgia,serif; color:#89622e; background:var(--paper); width:32px; margin:4px 0; text-align:center }
 .timeline .node:not(:last-child)::after,.structure li::before,.structure li:not(:last-child)::after,.tree-figure figcaption::after { content:""; position:absolute; background:var(--rail) }
@@ -211,12 +213,3 @@ figcaption { font-size:1.28rem; line-height:1.45; letter-spacing:-.045em; margin
   .structure li:first-child::before { height:calc(50% + 8px) }
   .structure li:nth-child(n)::after { content:""; position:absolute; background:var(--rail); top:calc(50% - 1px); left:-13px; height:1px; width:13px }
 }
-.drawing.col1 { background-position-x:26.5% }
-.drawing.col2 { background-position-x:50% }
-.drawing.col3 { background-position-x:74.8% }
-.drawing.col4 { background-position-x:100% }
-.drawing.row1 { background-position-y:35.4% }
-.drawing.row2 { background-position-y:67.5% }
-.drawing.row3 { background-position-y:100% }
-.drawing.col0.row2,.drawing.col0.row3 { background-size:467% 374% }
-.drawing.col0.row2 { background-position-y:68.5% }
