@@ -76,6 +76,7 @@ const assets = new Map([
   ["/app.js", ["app.js", "text/javascript"]],
   ["/style.css", ["style.css", "text/css"]],
   ["/firstfruits.png", ["firstfruits.png", "image/png"]],
+  ["/notebook.png", ["notebook.png", "image/png"]],
   ["/harvest.png", ["harvest.png", "image/png"]],
 ]);
 setInterval(() => {

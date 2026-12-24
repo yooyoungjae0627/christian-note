@@ -86,17 +86,6 @@ body.chat { height:100vh; height:100dvh; overflow:hidden; min-height:0 }
 .wait { display:flex; gap:10px; align-items:center; font-size:.96rem; color:var(--muted); padding-bottom:25px }
 .wait::before { content:""; width:16px; height:16px; border:2px solid #c6dbcc; border-top-color:var(--green); border-radius:50%; animation:spin .9s linear infinite }
 @keyframes spin { to { transform:rotate(360deg) } }
-figure { margin-top:23px; border-radius:20px; border:1px solid #dae3d8; background:#f2f6ef; padding:20px 22px 22px; text-align:center }
-figcaption { font-weight:720; font-size:1.1rem; color:var(--green); margin-bottom:16px }
-.diagram { display:flex; align-items:stretch; gap:12px }
-.node { flex:1; min-width:0; background:#fffefa; padding:12px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; line-height:1.5 }
-.node .drawing { width:86px; height:76px; color:#25634f }
-.node:nth-of-type(2) .drawing { color:#9a6022 }
-.node:nth-of-type(3) .drawing { color:#435f83 }
-.node span { display:block; font-size:.93rem; color:#505d54; text-wrap:balance }
-.diagram>.icon { align-self:center; color:#739881 }
-.verse { background:#fffaf0; border-left:3px solid #c79543; padding:13px 18px; margin:17px 0; white-space:pre-line }
-.verse strong { display:block; color:#795a30; font-size:.9rem }
 .sources { margin-top:24px }
 .sources h3 { font-size:1rem; margin:0 0 10px }
 .source { background:#fffefa; border-radius:15px; padding:12px 17px 14px; font-size:.94rem; line-height:1.68; border:1px solid var(--line); margin:8px 0 }
@@ -149,18 +138,6 @@ details summary { cursor:pointer; color:var(--green); font-size:.95rem; padding:
   #cards .badge { width:35px; height:35px; border-radius:11px; font-size:1rem }
   footer { font-size:.75rem; margin-top:12px; text-wrap:balance }
   .turn { padding:20px 0 10px; font-size:1.02rem }
-  figure { padding:16px 11px 11px }
-  figcaption { font-size:1rem; margin-bottom:10px }
-  .diagram { gap:7px }
-  .node { padding:10px 7px }
-  .node .drawing { width:72px; height:64px }
-  .node span { font-size:.88rem }
-  .diagram.three,.diagram.flow { flex-direction:column }
-  .diagram.flow>.icon { transform:rotate(90deg); height:16px }
-  .three .node,.flow .node { display:grid; grid-template-columns:75px 1fr; text-align:left; gap:2px 9px; padding:8px 10px; align-content:center }
-  .three .drawing,.flow .drawing { grid-row:span 2 }
-  .three b,.flow b { align-self:end }
-  .three span,.flow span { align-self:start }
   .source { padding:12px 13px; font-size:.92rem }
   .source-links { gap:8px }
   .source-links a { padding:8px }
@@ -180,34 +157,66 @@ details summary { cursor:pointer; color:var(--green); font-size:.95rem; padding:
 }
 @media(prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important } }
 
-/* 사건의 선후 관계와 상위 개념의 가지를 서로 다른 선으로 표시한다. */
-.kind { display:block; font-size:.78rem; letter-spacing:.1em; color:#79602e; margin-bottom:3px }
-.timeline,.structure { margin:0; padding:0; list-style:none; position:relative; gap:10px }
-.timeline { flex-direction:column; counter-reset:event }
-.timeline .node,.structure .node { position:relative }
-.timeline .node { margin-left:42px; display:grid; grid-template-columns:67px 1fr; text-align:left; align-items:center; column-gap:12px; row-gap:2px; padding:10px 14px }
-.timeline .drawing { grid-row:span 2; width:64px; height:54px }
-.timeline .node b { align-self:end }
-.timeline .node span { align-self:start; text-wrap:pretty }
-.step { position:absolute; top:50%; left:-37px; transform:translateY(-50%); border-radius:50%; width:28px; line-height:28px; text-align:center; font-size:.88rem; font-style:normal; font-weight:700; color:white; background:#246049; box-shadow:0 0 0 4px #f2f6ef; z-index:1 }
-.timeline .node:not(:last-child)::after { content:""; position:absolute; top:50%; left:-24px; width:2px; height:calc(100% + 10px); background:#8bac99 }
-.timeline .node:last-child .step { background:#986325 }
-.tree-figure figcaption { color:#fff; background:#255944; border-radius:13px; width:fit-content; padding:9px 24px; margin:0 auto 34px; position:relative }
-.tree-figure .kind { color:#f2dbab }
-.tree-figure figcaption::after,.structure li::before,.structure li::after { content:""; position:absolute; background:#87a795 }
-.tree-figure figcaption::after { top:100%; height:18px; width:2px; left:calc(50% - 1px) }
-.structure li::before { top:-17px; left:calc(50% - 1px); height:17px; width:2px }
-.structure li:not(:last-child)::after { top:-18px; height:2px; left:50%; width:calc(100% + 10px) }
-@media(max-width:700px) {
-  .timeline .node,.structure .node { display:grid; grid-template-columns:48px 1fr; text-align:left; gap:2px 9px; padding:10px }
-  .timeline .node { margin-left:37px }
-  .timeline .node .drawing,.structure .node .drawing { grid-row:span 2; width:48px; height:46px }
-  .structure { flex-direction:column; margin-left:25px }
-  .tree-figure figcaption { margin:0 0 13px; width:100% }
-  .tree-figure figcaption::after { display:none }
-  .structure li::before { top:auto; bottom:50%; height:calc(100% + 10px); width:2px; left:-15px }
-  .structure li:first-child::before { height:calc(50% + 13px) }
-  .structure li:nth-child(n)::after { top:calc(50% - 1px); left:-15px; height:2px; width:15px }
-  .structure .node b { align-self:end }
-  .structure .node span { align-self:start }
+/* 한 장의 삽화와 같은 크기로 읽히는 도식. 실제 글자는 글자 크기 설정을 따른다. */
+figure {
+  --rail:#baa989; --gap:18px;
+  margin:30px 0 20px; padding:25px 8px 28px; text-align:center;
+  border-block:1px solid #ddd6c6;
 }
+figcaption,.node b { font-family:"Noto Serif KR","Nanum Myeongjo","Batang","바탕",serif; font-weight:700; color:#354737; text-wrap:balance }
+figcaption { font-size:1.28rem; line-height:1.45; letter-spacing:-.045em; margin-bottom:18px }
+.diagram { display:flex; gap:var(--gap); padding:0; margin:0; list-style:none; position:relative }
+.diagram>.icon { align-self:center; color:#b28b48; width:24px; height:24px }
+.node { flex:1; min-width:0; position:relative; display:flex; flex-direction:column; align-items:center; gap:4px; line-height:1.55 }
+.node b { font-size:1.16rem; letter-spacing:-.04em }
+.node span { font-size:.95rem; color:#4e5347; text-wrap:balance; padding:0 4px }
+.drawing { display:block; width:min(100%,144px); aspect-ratio:1; flex:none; align-self:center }
+.node .drawing { margin:0; mix-blend-mode:multiply; filter:contrast(1.14); background-image:url("/notebook.png"); background-repeat:no-repeat; background-size:500% 400%; background-position:0 4% }
+.compare .node+.node,.group .node+.node { border-left:1px solid #dbc69b; padding-left:var(--gap) }
+.step { position:relative; z-index:1; font:italic 1.08rem/28px Georgia,serif; color:#89622e; background:var(--paper); width:32px; margin:4px 0; text-align:center }
+.timeline .node:not(:last-child)::after,.structure li::before,.structure li:not(:last-child)::after,.tree-figure figcaption::after { content:""; position:absolute; background:var(--rail) }
+.timeline .node:not(:last-child)::after { top:18px; left:50%; width:calc(100% + var(--gap)); height:1px }
+.tree-figure figcaption { position:relative; padding-bottom:10px; margin-bottom:32px }
+.tree-figure figcaption::after { top:100%; height:16px; width:1px; left:calc(50% - 1px) }
+.structure li::before { top:-16px; left:calc(50% - 1px); height:15px; width:1px }
+.structure li:not(:last-child)::after { top:-17px; height:1px; left:50%; width:calc(100% + var(--gap)) }
+@media(min-width:701px) {
+  .timeline.long { flex-direction:column; gap:0; max-width:560px; margin:auto }
+  .timeline.long .node { display:grid; grid-template-columns:38px 106px 1fr; text-align:left; gap:0 18px }
+  .timeline.long .step,.timeline.long .drawing { grid-row:span 2 }
+  .timeline.long .drawing { width:100% }
+  .timeline.long b { align-self:end }
+  .timeline.long span { align-self:start; padding:0 }
+  .timeline.long .node:not(:last-child)::after { left:14px; top:50%; height:100%; width:1px }
+}
+@media(max-width:700px) {
+  figure { --gap:10px; padding:19px 2px 17px; border-radius:0 }
+  figcaption { font-size:1.2rem; margin-bottom:12px }
+  .node b { font-size:1.06rem }
+  .node span { font-size:.91rem; padding:0 }
+  .diagram:not(.compare) { flex-direction:column; gap:0 }
+  .diagram:not(.compare) .node { display:grid; grid-template-columns:clamp(72px,22vw,96px) 1fr; gap:0 12px; text-align:left; padding:5px 0 }
+  .diagram:not(.compare) b { align-self:end }
+  .diagram:not(.compare) span { align-self:start; text-wrap:pretty }
+  .diagram:not(.compare) .drawing { grid-row:span 2; width:100% }
+  .diagram.flow>.icon { transform:rotate(90deg); height:18px; margin-left:clamp(24px,11vw - 12px,36px); align-self:flex-start }
+  .group .node+.node { border-left:none; border-top:1px solid #e8dcc2 }
+  .timeline .node { margin-left:36px }
+  .step { position:absolute; top:50%; left:-31px; transform:translateY(-50%); margin:0; width:24px; line-height:24px; font-size:.86rem }
+  .timeline .node:not(:last-child)::after { top:50%; left:-20px; width:1px; height:100% }
+  .structure { margin-left:22px }
+  .tree-figure figcaption { margin-bottom:7px; border-bottom:1px solid var(--rail) }
+  .tree-figure figcaption::after { display:none }
+  .structure li::before { top:auto; bottom:50%; height:100%; width:1px; left:-13px }
+  .structure li:first-child::before { height:calc(50% + 8px) }
+  .structure li:nth-child(n)::after { content:""; position:absolute; background:var(--rail); top:calc(50% - 1px); left:-13px; height:1px; width:13px }
+}
+.drawing.col1 { background-position-x:26.5% }
+.drawing.col2 { background-position-x:50% }
+.drawing.col3 { background-position-x:74.8% }
+.drawing.col4 { background-position-x:100% }
+.drawing.row1 { background-position-y:35.4% }
+.drawing.row2 { background-position-y:67.5% }
+.drawing.row3 { background-position-y:100% }
+.drawing.col0.row2,.drawing.col0.row3 { background-size:467% 374% }
+.drawing.col0.row2 { background-position-y:68.5% }

@@ -45,14 +45,24 @@ function svgElement(tag, attrs) {
   for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, v);
   return node;
 }
-function icon(name, illustration = false) {
-  const image = svgElement("svg", { viewBox: illustration ? "-7 -4 38 34" : "0 0 24 24", "aria-hidden": true, class: illustration ? "icon drawing" : "icon" });
-  if (illustration) {
-    image.append(svgElement("path", { d:"M-3 11Q1-4 14-2T28 12Q26 27 12 26T-3 11", fill:"currentColor", opacity:".11", stroke:"none" }),
-      svgElement("path", { d:"M-4 3h4M-2 1v4M25 17h5m-2.5-2.5v5M21 0l1-2", stroke:"#d49c40", "stroke-width":"1.15" }));
-  }
-  image.append(svgElement("path", { d:Object.hasOwn(shapes,name) ? shapes[name] : shapes.bible, fill:illustration ? "#fffaf0" : "inherit", "stroke-width":illustration ? "1.4" : "1.8" }));
+function icon(name) {
+  const image = svgElement("svg", { viewBox: "0 0 24 24", "aria-hidden": true, class: "icon" });
+  image.append(svgElement("path", { d: Object.hasOwn(shapes,name) ? shapes[name] : shapes.bible, "stroke-width":"1.8" }));
   return image;
+}
+
+// 필기 삽화의 행과 열. 버튼 아이콘과 답변용 그림을 구분한다.
+const sketches = [
+  "bible", "path", "ring", "boat", "home",
+  "sun", "wheat", "seed", "heart", "person",
+  "church", "water", "dove", "gift", "crown",
+  "people", "light", "scroll", "tree", "lamb",
+];
+function sketch(kind) {
+  const cell = Math.max(0, sketches.indexOf(kind));
+  const drawing = el("i", "drawing col" + cell % 5 + " row" + Math.floor(cell / 5));
+  drawing.setAttribute("aria-hidden", "true");
+  return drawing;
 }
 document.querySelectorAll("[data-icon]").forEach(node => node.append(icon(node.dataset.icon)));
 
@@ -110,7 +120,7 @@ function diagram(data) {
   const timeline = data.type === "timeline";
   const tree = data.type === "structure";
   const row = el(timeline ? "ol" : tree ? "ul" : "div", "diagram " + data.type +
-    (!tree && !timeline && data.items.length === 3 ? " three" : ""));
+    (timeline && data.items.length > 3 ? " long" : ""));
   const kinds = { timeline:"시간 순서", structure:"구조도", flow:"흐름", compare:"비교", group:"핵심 요소" };
   figure.setAttribute("aria-label", kinds[data.type] + " · " + data.title);
   if (tree) figure.classList.add("tree-figure");
@@ -118,11 +128,13 @@ function diagram(data) {
     if (i && data.type === "flow") row.append(icon("arrow"));
     const box = el(timeline || tree ? "li" : "div", "node");
     if (timeline) box.append(el("em", "step", String(i + 1)));
-    box.append(icon(kind,true), el("b","",label), el("span","",detail));
+    const name = timeline ? label.replace(/^[①-⑥]\s*/, "") : label;
+    const motifs = { "유월절":"lamb", "영":"dove", "혼":"heart", "몸":"person" };
+    const subject = Object.hasOwn(motifs, name) ? motifs[name] : kind;
+    box.append(sketch(subject), el("b","",name), el("span","",detail));
     row.append(box);
   });
   const caption = el("figcaption","",data.title);
-  if (timeline || tree) caption.prepend(el("small","kind",kinds[data.type]));
   figure.append(caption, row);
   return figure;
 }
