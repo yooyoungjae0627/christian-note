@@ -12,21 +12,36 @@ import { answer, TOOLS, REFUSAL_TEXT } from "../src/agent.mjs";
 import { answerWithClaudeCode } from "../src/claudecode.mjs";
 import { plain } from "../src/format.mjs";
 import { createApp } from "../src/app.mjs";
+import { createGroundedAnswer, findLectures } from "../src/retrieval.mjs";
+import { openLibrary } from "../src/library.mjs";
+import { cloudGenerator, personalGenerator } from "../src/generate.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const chunks = loadCorpus(ROOT);
 const index = buildIndex(chunks);
 
-test("자료: 네 순위 모두 읽히고 강의 조각에는 시각 링크가 있다", () => {
+test("자료: 네 순위 모두 읽히고 시각과 링크는 강의 원문과 일치한다", () => {
   for (const tier of TIERS) assert.ok(chunks.some((c) => c.tier === tier), `${tier} 조각 없음`);
   const scripts = chunks.filter((c) => c.tier === "1순위");
   assert.ok(scripts.length > 1000);
-  for (const c of scripts) assert.match(c.display, /^\[\d+(:\d+)+\]\(https:\/\/youtu\.be\/[\w-]{11}\?t=\d+\) /, c.file);
+  let file, rows;
+  for (const c of scripts) {
+    if (file !== c.file) {
+      file = c.file;
+      rows = new Set(fs.readFileSync(path.join(ROOT, file), "utf8").split(/\r?\n/).map(s => s.trimEnd()));
+    }
+    for (const row of c.display.split("\n")) {
+      const m = row.match(/^\[([\d:]+)\](?:\(https:\/\/youtu\.be\/[\w-]{11}\?t=(\d+)\))? (.+)$/);
+      assert.ok(m, file);
+      if (m[2]) assert.equal(+m[2], m[1].split(":").reduce((v,n) => v * 60 + Number(n), 0), file);
+      assert.ok(rows.has("- " + (m[2] ? row : m[1] + " " + m[3])), file + " " + row);
+    }
+  }
   for (const c of chunks) assert.ok(/[가-힣a-zA-Z]/.test(c.display), `빈 조각: ${c.file}`);
   // 스크립트 파일마다 조각이 하나 이상 있어야 한다(형식이 달라 통째로 빠진 파일이 없는지)
   const dir = path.join(ROOT, "memory-bank/첫열매들_강의스크립트");
   const withLines = fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".md") && !f.endsWith("README.md"))
-    .filter((f) => /^- \[\d+:\d+/m.test(fs.readFileSync(path.join(dir, f), "utf8")));
+    .filter((f) => /^- \[?\d+:\d+/m.test(fs.readFileSync(path.join(dir, f), "utf8")));
   const indexed = new Set(scripts.map((c) => c.file));
   for (const f of withLines) assert.ok(indexed.has(`memory-bank/첫열매들_강의스크립트/${f.split(path.sep).join("/")}`), `빠진 강의: ${f}`);
 });
@@ -137,8 +152,8 @@ test("웹 흐름: AI가 꺼져 있으면 강의 대목과 시각 링크만 · �
   const noAI = createApp({ index, answerFn: null, dailyTotal: 1 });
   const r = await noAI({ message: "징계와 가시의 차이", sessionId: SID, ip: "1.1.1.1" });
   assert.equal(r.status, 200);
-  assert.match(r.body.text, /AI 답변이 꺼져/);
-  assert.match(r.body.text, /https:\/\/youtu\.be\/[\w-]{11}\?t=\d+/);
+  assert.equal(r.body.sources.length, 3);
+  assert.ok(r.body.sources.some(s => /^https:\/\/youtu\.be\/[\w-]{11}\?t=\d+$/.test(s.url) && s.title && s.quote));
   const r2 = await noAI({ message: "다른 사람", sessionId: "session-0002", ip: "2.2.2.2" });
   assert.equal(r2.status, 429);
   assert.match(r2.body.text, /하루 질문 수가 다 찼습니다/);
@@ -179,4 +194,133 @@ let input = ""; process.stdin.on("data", (d) => (input += d)); process.stdin.on(
   await assert.rejects(answerWithClaudeCode({ question: "x", session: {}, root: ROOT, bin: path.join(dir, "none") }), /claude 실행 실패/);
   delete process.env.ANTHROPIC_API_KEY;
   fs.rmSync(dir, { recursive: true });
+});
+
+test("쇼츠 제목을 찾으면 새 강의의 원본 재생 시각이 먼저 나온다", () => {
+  for (const [question, id] of [["운이 좋아지려면?", "xtD_LFsToco"], ["회개 엉엉 울어야 돼요?", "ToMUPzTfI8M"]]) {
+    const [hit] = findLectures(index, question);
+    assert.ok(hit.url.startsWith("https://youtu.be/" + id + "?t="));
+    assert.equal(hit.tier, "1순위");
+  }
+});
+
+const diagram = { type: "flow", title: "회개", items: [
+  { label: "방향", detail: "돌아서기", icon: "person" },
+  { label: "아버지 집", detail: "다시 걷기", icon: "heart" },
+] };
+
+test("답변 근거는 보낸 자료의 번호로만 복원하고 URL과 무근거 답변을 차단한다", async () => {
+  let payload, data = { answer: "예시 답변", citations: [1, 1, 90000], diagram };
+  const respond = createGroundedAnswer({
+    system: buildSystem(ROOT, { passages: true }), index,
+    generate: async (system, input) => { payload = JSON.parse(input); return JSON.stringify(data); },
+    getVerse: async name => [{ ko: "원문 " + name }],
+  });
+  const ask = () => respond({ question: "요한복음 9장 41절 회개", session: { history: Array(6).fill({ content: "앞 질문" }) } });
+  const result = await ask();
+  assert.equal(payload.history.length, 2);
+  assert.equal(result.sources.length, 1);
+  assert.match(result.sources[0].url, /^https:\/\/youtu\.be\/[\w-]{11}\?t=\d+$/);
+  assert.deepEqual(result.diagram, diagram);
+  assert.equal(result.verse.quote, "원문 요한복음 9:41");
+  data.citations = [99999];
+  assert.match((await ask()).text, /찾지 못했습니다/);
+  data = { answer: "가짜 https://example.org", citations: [1], diagram };
+  assert.equal((await ask()).sources, undefined);
+  data = { answer: "답", citations: [1], diagram: { ...diagram, items: [] } };
+  await assert.rejects(ask, /그림 형식/);
+});
+
+test("질문을 다시 보내면 같은 세션에서만 재사용하고 강의 추가 뒤에는 다시 찾는다", async t => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ff-library-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const put = (file, body) => {
+    const dest = path.join(root, file);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.writeFileSync(dest, body);
+  };
+  const folder = "memory-bank/첫열매들_강의스크립트/";
+  put("docs/policy/성경해석_지침.md", "지침");
+  put(folder + "a.md", "# 회개\n- 0:04 회개");
+  const getLibrary = openLibrary(root);
+  const before = getLibrary();
+  assert.equal(before.lectures, 1);
+  assert.equal(before, getLibrary());
+  assert.equal(findLectures(before.index, "회개")[0].url, undefined);
+  let calls = 0;
+  const app = createApp({ getLibrary, dailyLimit: 2, answerFn: async () => {
+    calls++;
+    return { text: "답", sources: [{ title: "회개" }] };
+  } });
+  const q = { message: "회개", sessionId: SID };
+  assert.equal((await app({ ...q, mode: "search" })).body.sources.length, 1);
+  assert.equal(calls, 0);
+  assert.equal((await app(q)).status, 200);
+  assert.equal((await app(q)).status, 200);
+  assert.equal(calls, 1);
+  await app({ ...q, sessionId: "session-0002" });
+  assert.equal(calls, 2);
+  put(folder + "b.md", "# 부활\n- [0:42](https://youtu.be/ToMUPzTfI8M?t=42) 부활");
+  assert.equal(getLibrary().lectures, 2);
+  assert.equal((await app(q)).status, 200);
+  assert.equal(calls, 3);
+  assert.equal((await app({ ...q, mode: "search", message: "부활" })).body.sources[0].time, "0:42");
+});
+
+test("교회 모델은 설정된 HTTPS 서버에만 인증 헤더와 질문을 전달한다", async () => {
+  assert.throws(() => cloudGenerator({ url: "http://example.org", model: "test" }), /HTTPS/);
+  const generate = cloudGenerator({
+    url: "https://example.org/v1/chat/completions", model: "church", key: "only-server",
+    request: async (url, opts) => {
+      assert.equal(url.hostname, "example.org");
+      assert.equal(opts.headers.Authorization, "Bearer only-server");
+      assert.equal(opts.redirect, "error");
+      assert.ok(!opts.body.includes("only-server"));
+      assert.equal(JSON.parse(opts.body).messages[1].content, "질문");
+      return { ok: true, json: async () => ({ choices: [{ message: { content: "답변" } }] }) };
+    },
+  });
+  assert.equal(await generate("지침", "질문"), "답변");
+});
+
+test("개인 모드는 API 키 로그인을 거부하고 ChatGPT 로그인만 허용한다", async t => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "ff-cli-"));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const bin = path.join(dir, "fake.mjs");
+  const fake = login => {
+    fs.writeFileSync(bin, `#!/usr/bin/env node
+if (process.argv[2] === "login") console.error(${JSON.stringify(login)});
+else {
+  let input = "";
+  for await (const part of process.stdin) input += part;
+  console.log(JSON.stringify({type:"item.completed", item:{type:"agent_message",text:JSON.stringify({args:process.argv.slice(2),input})}}));
+}`);
+    fs.chmodSync(bin, 0o755);
+  };
+  const generate = personalGenerator({ bin });
+  fake("Logged in using an API key");
+  await assert.rejects(() => generate("지침", "회개"), /ChatGPT/);
+  fake("Logged in using ChatGPT");
+  const r = JSON.parse(await generate("지침", "회개"));
+  assert.match(r.input, /회개/);
+  assert.ok(!r.args.includes("회개"));
+  for (const arg of ["--ephemeral", "read-only", "--ignore-user-config", "--no-read-memories", "--output-schema"]) assert.ok(r.args.includes(arg));
+});
+
+test("쇼츠 검색에서 비유의 앞뒤 설명을 한 번씩만 보내고 시각 두 곳을 링크한다", async () => {
+  const respond = createGroundedAnswer({
+    system: [], index, generate: async (_, input) => {
+      const { passages } = JSON.parse(input);
+      const part = passages.split("\n\n")[0];
+      assert.match(part, /쇼츠 214/);
+      assert.match(part, /확실한 믿음을/);
+      assert.match(part, /회개의 내용이 중요/);
+      assert.equal(part.match(/회개의 내용이 중요/g).length, 1);
+      const id = term => Number(part.split("\n").find(line => line.includes(term)).match(/\[(\d+)\]/)[1]);
+      return JSON.stringify({answer:"답",citations:[id("근데 중간에 아버지가"),id("회개의 내용이 중요")],diagram});
+    },
+  });
+  const r = await respond({question:"회개 엉엉 울어야 돼요?",session:{history:[]}});
+  assert.deepEqual(r.sources.map(s => s.time), ["0:53", "1:59"]);
+  assert.match(r.sources[0].quote, /구원을 얻었다고/);
 });

@@ -1,0 +1,181 @@
+* { box-sizing:border-box }
+:root {
+  --paper:#faf9f5; --ink:#1b3029; --green:#205941; --muted:#606b64; --line:#e3e5dc;
+  --width:780px; --pad:24px;
+  font:16px/1.6 "Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;
+  color:var(--ink); background:var(--paper); letter-spacing:-.025em;
+}
+:root.large { font-size:19px }
+body,h1,h2,h3,p,figure { margin:0 }
+body { min-height:100vh; min-height:100dvh; display:flex; flex-direction:column; word-break:keep-all; overflow-wrap:anywhere }
+[hidden] { display:none!important }
+button,textarea,input { font:inherit; letter-spacing:inherit; color:inherit }
+button,a,textarea,input { -webkit-tap-highlight-color:transparent }
+button { border:0; background:none; cursor:pointer; padding:0; display:inline-flex; justify-content:center; gap:7px; align-items:center; min-height:40px; font-weight:550; transition:background .18s,border-color .18s,color .18s }
+button:disabled { cursor:default }
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible { outline:3px solid #ba8735; outline-offset:3px }
+a { color:var(--green); text-underline-offset:3px }
+i,[data-icon] { display:inline-flex; align-items:center; justify-content:center; flex-shrink:0 }
+.icon { width:1.25em; height:1.25em; display:block; flex-shrink:0; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round }
+header,.brand,nav,.toolbar,.modes,.examples-title,footer,.identity,.tools,.source-links { display:flex; align-items:center }
+header { background:#fff; justify-content:space-between; flex:none; border-bottom:1px solid var(--line); padding:max(15px,env(safe-area-inset-top)) clamp(22px,4.2vw,76px) 15px }
+.brand { gap:10px; color:#194c3a }
+.logo { width:128px; height:48px; display:grid; place-content:center; overflow:hidden }
+.logo img { display:block; max-width:none; margin-top:7px }
+.brand>span { border-left:1px solid #d5d9d1; padding-left:18px; margin-left:7px; font-size:.96rem; color:#49574e; font-weight:550; line-height:1.18 }
+nav { gap:22px; color:#48554d; font-size:.9rem }
+nav b { font-size:1.08rem; font-weight:600 }
+nav b span { font-size:.84em; vertical-align:top }
+#reset,#auth button { border-radius:12px; background:var(--green); color:white; padding:0 16px; min-height:42px }
+main { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 var(--pad); width:100% }
+#scroll,#dock,#examples { width:min(var(--width),100%); flex-shrink:0 }
+#intro { text-align:center; margin:clamp(20px,4.3vh,74px) 0 30px }
+.art { width:min(100%,clamp(340px,60.3vh,560px)); height:auto; display:block; margin:0 auto 14px }
+h1 { font-family:"Noto Serif KR","Nanum Myeongjo","Batang",serif; color:#173e31; font-weight:700; letter-spacing:-.065em; font-size:clamp(1.86rem,3.25vw,2.6rem); line-height:1.38 }
+#lead { color:var(--muted); font-size:1.06rem; margin:10px auto 0; letter-spacing:-.035em; text-wrap:balance }
+#form { padding:19px 20px 16px 23px; border:1.5px solid #bdcec1; border-radius:24px; box-shadow:0 9px 28px #233e2d0b,0 2px 5px #233e2d07; background:white; transition:border-color .2s,box-shadow .2s }
+#form:focus-within { border-color:#477862; box-shadow:0 0 0 3px #215e4312,0 9px 32px #233e2d10 }
+textarea { display:block; padding:0; width:100%; font-size:1.11rem; line-height:1.65; border:0; resize:none; outline:none; max-height:9rem; min-height:3.4rem; background:none; border-radius:0 }
+textarea::placeholder { color:#79837d }
+.toolbar { justify-content:space-between; margin-top:9px; gap:6px }
+.modes { gap:3px; flex:none }
+.modes button { color:#667169; padding:0 13px; font-size:.92rem; border-radius:11px; min-height:38px }
+.modes button[aria-pressed=true] { background:#e6f1e9; color:#19543d; font-weight:650 }
+#count { font-size:.8rem; color:var(--muted); margin-left:auto }
+#send { background:var(--green); border-radius:50%; height:44px; width:44px; color:white; font-size:1.25rem; flex:none }
+#send:disabled { background:#517967 }
+#status,.error { color:#993e2f; padding-top:10px; font-size:.95rem }
+#examples { margin:27px 0 22px }
+.examples-title { justify-content:space-between; padding:0 4px 9px 1px }
+h2 { font-size:1.03rem; font-weight:680; letter-spacing:-.035em }
+#more { font-size:.88rem; color:var(--muted); font-weight:500 }
+#more .icon { width:1.1em }
+#cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px }
+#cards button { justify-content:flex-start; text-align:left; font-weight:520; font-size:.99rem; padding:14px 16px; min-height:73px; gap:13px; border-radius:16px; background:#fffefa; border:1px solid #e4e5dc; box-shadow:0 2px 3px #492e1b03 }
+#cards .badge { background:#e6efe6; color:#296345; width:40px; height:40px; border-radius:13px; display:grid; place-items:center; flex:none; font-size:1.13rem }
+#cards button:nth-child(2) .badge { background:#faf0da; color:#9b651e }
+#cards button:nth-child(3) .badge { background:#e7eff4; color:#416e86 }
+#cards button:nth-child(4) .badge { background:#f3e9e3; color:#995c40 }
+#cards button>.icon { margin-left:auto; width:17px; color:#8e988e }
+footer { gap:6px; margin-top:clamp(12px,3vh,48px); justify-content:center; color:#747b72; font-size:.83rem; text-align:center; padding-bottom:max(18px,env(safe-area-inset-bottom)) }
+footer .icon { width:15px }
+dialog { border:0; padding:28px; color:inherit; border-radius:20px; max-width:min(92vw,465px); background:var(--paper); box-shadow:0 18px 90px #14382233 }
+dialog::backdrop { background:#0f211c60 }
+dialog h2 { font-size:1.3rem; margin:2px 0 12px }
+dialog h3 { font-size:1.03rem; margin:20px 0 6px; color:var(--green) }
+dialog p { font-size:.95rem; color:#48564d; margin-top:6px }
+.close { position:absolute; right:17px; top:18px; width:40px }
+#auth { display:flex; flex-wrap:wrap; gap:12px }
+#auth p { width:100% }
+#code { width:0; flex:1; border-radius:10px; border:1px solid #b4c3b9; padding:8px }
+body.chat { height:100vh; height:100dvh; overflow:hidden; min-height:0 }
+.chat main { min-height:0 }
+.chat #scroll { overflow-y:auto; width:calc(100% + 2 * var(--pad)); flex:1; padding:0 var(--pad); overscroll-behavior:contain }
+#log { max-width:var(--width); margin:auto }
+.chat #intro,.chat #examples { display:none }
+.chat #dock { margin-top:10px }
+.chat #form { padding:12px 16px 12px 20px; border-radius:20px }
+.chat textarea { min-height:1.85rem; max-height:min(15vh,7rem) }
+.chat footer { margin-top:10px; padding-bottom:max(12px,env(safe-area-inset-bottom)) }
+.turn { padding:28px 0 16px; font-size:1.065rem; line-height:1.85 }
+.turn+.turn { border-top:1px solid var(--line) }
+.question { background:#e5efe6; color:#194936; border-radius:18px 18px 4px; width:fit-content; max-width:92%; margin-left:auto; padding:12px 19px; white-space:pre-wrap; font-weight:550 }
+.identity { margin:22px 0 10px; color:var(--green); gap:7px; font-weight:700; font-size:.97rem }
+.identity .icon { width:23px; height:23px }
+.answer { white-space:pre-wrap }
+.wait { display:flex; gap:10px; align-items:center; font-size:.96rem; color:var(--muted); padding-bottom:25px }
+.wait::before { content:""; width:16px; height:16px; border:2px solid #c6dbcc; border-top-color:var(--green); border-radius:50%; animation:spin .9s linear infinite }
+@keyframes spin { to { transform:rotate(360deg) } }
+figure { margin-top:23px; border-radius:20px; border:1px solid #dae3d8; background:#f2f6ef; padding:20px 22px 22px; text-align:center }
+figcaption { font-weight:720; font-size:1.1rem; color:var(--green); margin-bottom:16px }
+.diagram { display:flex; align-items:stretch; gap:12px }
+.node { flex:1; min-width:0; background:#fffefa; padding:12px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; gap:6px; line-height:1.5 }
+.node .drawing { width:86px; height:76px; color:#25634f }
+.node:nth-of-type(2) .drawing { color:#9a6022 }
+.node:nth-of-type(3) .drawing { color:#435f83 }
+.node span { display:block; font-size:.93rem; color:#505d54; text-wrap:balance }
+.diagram>.icon { align-self:center; color:#739881 }
+.verse { background:#fffaf0; border-left:3px solid #c79543; padding:13px 18px; margin:17px 0; white-space:pre-line }
+.verse strong { display:block; color:#795a30; font-size:.9rem }
+.sources { margin-top:24px }
+.sources h3 { font-size:1rem; margin:0 0 10px }
+.source { background:#fffefa; border-radius:15px; padding:12px 17px 14px; font-size:.94rem; line-height:1.68; border:1px solid var(--line); margin:8px 0 }
+.source-links { justify-content:space-between; gap:10px; color:var(--green) }
+.source-links a,.source-links time { display:inline-flex; gap:5px; align-items:center; border-radius:9px; padding:7px 11px; white-space:nowrap; text-decoration:none; font-weight:650; background:#e6efe6; font-variant-numeric:tabular-nums }
+.source-links time { background:none; padding:0 }
+.source-links .icon { width:16px; height:16px; fill:currentColor }
+.source p { color:#545f58; margin-top:6px }
+.source small { display:block; margin-top:7px }
+details summary { cursor:pointer; color:var(--green); font-size:.95rem; padding:8px 0 }
+.tools { gap:18px; color:#56655b; font-size:.88rem; margin-top:8px }
+@media(hover:hover) {
+  nav button:hover,#more:hover,.tools button:hover { color:#0f5736 }
+  #cards button:hover { border-color:#90a995; background:white }
+  #reset:hover,#send:not(:disabled):hover { background:#133f2e }
+  .source-links a:hover { background:#cfe5d5 }
+}
+@media(max-height:820px) and (min-width:701px) {
+  .art { width:clamp(300px,47vh,390px); margin-bottom:7px }
+  #intro { margin:20px 0 23px }
+  #examples { margin:15px 0 }
+  #cards button { min-height:64px; padding:11px 14px }
+  footer { margin-top:10px }
+  h1 { font-size:2.15rem }
+  textarea { min-height:2.9rem }
+}
+@media(max-width:700px) {
+  :root { --pad:16px }
+  header { padding:max(env(safe-area-inset-top),11px) 16px 11px }
+  .brand { gap:6px }
+  .logo { height:42px }
+  .logo img { width:270px; height:auto }
+  nav { gap:6px }
+  nav button:not(#reset) { min-width:36px; font-size:1rem }
+  nav button>span,.brand>span { display:none }
+  #reset { padding:0 11px; min-height:39px; gap:3px; border-radius:11px; font-size:.86rem }
+  .art { width:min(98%,390px); margin-bottom:13px }
+  #intro { margin:24px auto 23px }
+  h1 { font-size:1.85rem }
+  #lead { max-width:22em; margin-top:8px; font-size:.96rem }
+  #form,.chat #form { padding:13px; border-radius:19px }
+  textarea { font-size:1rem; padding-left:3px }
+  .modes button { font-size:.87rem; padding:0 9px; min-height:39px; gap:5px }
+  #send { width:41px; height:41px }
+  #count { font-size:.7rem }
+  #examples { margin:18px auto 12px }
+  .examples-title { padding-bottom:6px }
+  #cards { grid-template-columns:1fr; gap:9px }
+  #cards button { min-height:57px; padding:10px 13px; gap:11px; font-size:.95rem; border-radius:14px }
+  #cards .badge { width:35px; height:35px; border-radius:11px; font-size:1rem }
+  footer { font-size:.75rem; margin-top:12px; text-wrap:balance }
+  .turn { padding:20px 0 10px; font-size:1.02rem }
+  figure { padding:16px 11px 11px }
+  figcaption { font-size:1rem; margin-bottom:10px }
+  .diagram { gap:7px }
+  .node { padding:10px 7px }
+  .node .drawing { width:72px; height:64px }
+  .node span { font-size:.88rem }
+  .diagram.three,.diagram.flow { flex-direction:column }
+  .diagram.flow>.icon { transform:rotate(90deg); height:16px }
+  .three .node,.flow .node { display:grid; grid-template-columns:75px 1fr; text-align:left; gap:2px 9px; padding:8px 10px; align-content:center }
+  .three .drawing,.flow .drawing { grid-row:span 2 }
+  .three b,.flow b { align-self:end }
+  .three span,.flow span { align-self:start }
+  .source { padding:12px 13px; font-size:.92rem }
+  .source-links { gap:8px }
+  .source-links a { padding:8px }
+  .chat footer { display:none }
+  .chat #dock { padding-bottom:max(10px,env(safe-area-inset-bottom)) }
+}
+@media(max-width:380px) {
+  :root { --pad:12px }
+  header { padding-left:10px; padding-right:10px }
+  nav { gap:2px }
+  .logo { width:108px }
+  .logo img { width:245px }
+  #count { display:none }
+  #intro { margin:15px auto }
+  .modes button { padding:0 7px }
+  #cards button { font-size:.9rem }
+}
+@media(prefers-reduced-motion:reduce) { * { animation:none!important; transition:none!important } }

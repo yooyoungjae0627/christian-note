@@ -1,90 +1,72 @@
-# 첫열매들 성경 해석 챗봇 (웹 채팅)
+# 첫열매들 성경 공부 도우미
 
-성도가 웹 채팅 화면(브라우저, 앱의 웹뷰)에서 성경·교리를 물으면, 이 저장소에 모아 둔 첫열매들 강의와 교리 정리에서 찾아 **강의 제목·분:초 링크와 함께** 답하는 서버입니다.
+첫열매들 강의와 밀크 교리 자료를 찾아 설명과 그림, 강의 제목, 시각, 원문을 보여 주는 비공식 웹 앱입니다. 교회 배포 전 유영재 성도가 직접 검수하는 개인용 시제품입니다.
 
-- **규칙은 새로 만들지 않았습니다.** 답하는 순서와 근거의 순위는 [`docs/policy/성경해석_지침.md`](../docs/policy/성경해석_지침.md), 옳고 그름의 기준은 [`docs/doctrine/00_교리_총정리.md`](../docs/doctrine/00_교리_총정리.md)입니다. 챗봇은 이 문서들(과 `memory-bank/이단_판정/`)을 그대로 읽어 따릅니다. 문서를 고치면 챗봇도 바뀝니다.
-- **AI를 다시 학습시키는 방식(파인튜닝)이 아닙니다.** Claude가 질문마다 저장소 자료를 찾아 읽고 답합니다. 새 강의 스크립트를 `memory-bank/`에 넣으면 그 강의도 답에 쓰이고, 답마다 출처를 확인할 수 있습니다.
+## 이 PC에서 사용하기
 
-## 답하는 방식 세 가지 (`CHATBOT_BACKEND`)
+Windows에서 [개인용 실행 파일](start-personal.cmd)을 두 번 누르면 [성경 공부 도우미](http://127.0.0.1:8787/)가 열립니다. Node.js 20 이상, Codex CLI와 본인의 ChatGPT 로그인이 필요합니다. 명령줄에서는 저장소 루트에서 다음과 같이 실행합니다.
 
-| 값 | 무엇으로 답하나 | 언제 |
-|---|---|---|
-| `claude-code` | **개인 Claude Code 구독**(Pro/Max 로그인). 서버에서 `claude -p`를 저장소 폴더에서 실행해 자료를 직접 찾아 읽게 한다. 읽기·찾기와 `node tools/kjv.mjs`만 허용 | **본인 혼자 시험하는 프로토타입** |
-| `api` | Claude API 키(`ANTHROPIC_API_KEY`, 쓴 만큼 요금). 서버 안의 검색 도구로 자료를 찾는다 | 성도들에게 열 때 |
-| `search` | AI 없이 관련 강의 대목 3개와 시각 링크만 보여 준다 | 키도 로그인도 없을 때(기본값) |
-
-> **`claude-code` 방식은 본인 시험용입니다.** Anthropic은 구독 계정으로 다른 사용자들의 요청을 대신 처리하는 것을 허용하지 않습니다([Legal and compliance](https://code.claude.com/docs/en/legal-and-compliance)). 성도들에게 주소를 나눌 때는 `api` 방식으로 바꿉니다. 화면과 나머지 코드는 그대로이고 환경 변수만 바뀝니다.
-
-## 시험해 보기
-
-Node 20 이상. Windows에서는 저장소가 OneDrive 안에 있으므로 `node_modules`를 저장소 안에 두지 않으려면 OneDrive 밖에 저장소를 따로 받아 실행합니다.
-
-```bash
-cd chatbot
-npm install
-npm test                                                     # 테스트 8개 (키·로그인 없이 돈다)
-node cli.mjs --search 1순위 "징계 가시"                       # 검색만
-node cli.mjs --claude-code "징계와 가시는 어떻게 다른가요?"    # 개인 Claude Code 구독으로 답 (claude 로그인 필요)
-ANTHROPIC_API_KEY=sk-ant-... node cli.mjs "성령은 누구신가요?"  # API 키로 답
+```powershell
+codex login status
+node chatbot/personal.mjs
 ```
 
-## 서버 실행
+- **AI 답변**을 선택하고 질문하거나 추천 질문을 누릅니다. 그림 아래의 재생 시간을 누르면 해당 구간이 열립니다. 강의별로 자막에 오인식이 있을 수 있습니다. 시각만 보관된 자료는 링크를 만들지 않습니다.
+- **강의 검색**은 서버 안에서 관련 강의 최대 세 곳을 찾습니다. 이 기능은 GPT를 호출하지 않습니다. 답변 화면에서도 전환할 수 있습니다.
+- **가+**로 글자를 키울 수 있습니다. **새 대화**를 누르면 화면을 비우고 새 대화 번호를 사용합니다.
+- 개인 모드는 이 PC의 127.0.0.1에서만 실행합니다. 계정을 공유하거나 외부에 중계하지 마세요. 개인 모드의 AI 답변은 [ChatGPT의 Codex 사용량](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan)을 씁니다. 별도 API 키를 전달하지 않으며 앱에 충전 기능은 없습니다.
+- `codex`를 찾지 못하면 환경 변수 `CODEX_BIN`으로 실행 파일 경로를 지정합니다. 실행 파일은 Windows용 Codex 앱에서도 경로를 찾습니다. 콘솔에서 직접 실행한 서버는 Ctrl+C로 종료합니다.
 
-```bash
-CHATBOT_BACKEND=claude-code CHATBOT_ACCESS_CODE=1234 node chatbot/src/server.mjs
-# → http://localhost:8787 을 브라우저(또는 앱의 웹뷰)로 연다
+로그인 없이 검색만 시험하려면 `node chatbot/src/server.mjs`를 실행합니다. `CHATBOT_BACKEND`를 지정하지 않으면 검색 전용으로 시작합니다. 기존 서버가 켜져 있으면 다른 포트를 지정합니다.
+
+## 답변의 근거와 비용
+
+1. [검색기](src/search.mjs)가 한글을 두 글자 단위로 나누어 BM25로 찾습니다. [검색 자료 선택](src/retrieval.mjs) 단계에서 질문의 단어가 본문에 모인 부분과 장절 일치를 우선합니다. 외부 임베딩 서비스는 쓰지 않습니다.
+2. 일반 질문은 강의 네 구간까지, 비교 질문은 주제별 최대 두 구간을 추가로 찾습니다. 한 구간에서 인접한 자막 6줄을 고릅니다. 최상위 쇼츠가 68줄, 자막 1,400자 이내면 겹치는 자막을 빼고 그 한 편의 문맥을 모두 보냅니다. 이때 다른 강의 구간은 둘로 제한합니다.
+3. [성경해석 지침](../docs/policy/성경해석_지침.md)과 [교리 총정리](../docs/doctrine/00_교리_총정리.md)·밀크 강별 정리의 관련 대목을 사용합니다. 입력에는 이번 질문과 직전 문답 한 쌍만 보탭니다. 개인 모드와 교회 모델 모드에서는 첫열매들 강의 인용이 없는 해설을 표시하지 않습니다. 성경 본문은 명시된 장절을 [조회 도구](../tools/kjv.mjs)로 확인했을 때만 따로 붙입니다.
+4. 모델이 [구조화된 응답](src/reply.schema.json)으로 고른 줄 번호를 서버에서 실제 자막과 연결합니다. 화면의 주소와 재생 시각은 저장된 원문에서 가져옵니다. 시각 링크가 정확해도 해석이 질문에 맞는지는 검수가 필요합니다.
+5. 그림은 모델이 고른 짧은 문구와 기호로 브라우저가 직접 그립니다. 질문마다 그림 생성 서비스를 호출하지 않습니다. 같은 대화에서 바로 전 질문을 그대로 다시 보내면 근거가 있는 응답을 재사용합니다. 자료가 바뀌면 이전 결과는 무효입니다.
+
+## 자료가 늘어날 때
+
+이 PC의 Codex에 월요일 오전 9시 한국 시간으로 등록한 주간 작업이 [공식 채널](https://www.youtube.com/@firstfruitskr)을 확인합니다. 예약 자체는 저장소를 복제해도 복사되지 않습니다. 로컬 실행 환경과 네트워크가 필요합니다. 자막이 없거나 원문을 검증할 수 없는 영상은 재시도 대상으로 남깁니다.
+
+- 영상 ID를 기준으로 [메모리 뱅크](../memory-bank/첫열매들_강의스크립트/), [교재 원고와 PDF](../03_주제별_성경해석/첫열매들/)의 누락분만 보강합니다. 교재는 한 편에 한 권씩입니다.
+- 서버는 60초마다 로컬 강의·교리·지침 파일의 변경을 확인합니다. 자료가 달라졌을 때만 검색 색인을 다시 만듭니다. 모델 재학습은 필요하지 않습니다. PDF는 열람용이고 챗봇은 원문과 교리 문서를 검색합니다.
+- 별도 서버로 옮길 때에는 그 서버의 저장소도 최신화해야 합니다. 웹 서버 자체가 GitHub에 접속해 내려받지는 않습니다.
+
+## 교회 모델 연결
+
+개인 시연 이후 교회가 준비한 채팅 완성 API의 주소와 모델을 서버에 지정합니다. 아래 예시의 주소와 모델명은 실제 서비스 값으로 교체합니다. 응답은 `choices[0].message.content`에 JSON 문자열을 담는 형식입니다. 별도의 AI 서버나 유료 요금제가 자동 개설되지 않습니다.
+
+```powershell
+$env:CHATBOT_BACKEND = "cloud"
+$env:CHATBOT_LLM_URL = "https://ai.example.org/v1/chat/completions"
+$env:CHATBOT_MODEL = "church-model"
+node chatbot/src/server.mjs
 ```
 
-| 환경 변수 | 뜻 | 기본값 |
-|---|---|---|
-| `CHATBOT_BACKEND` | `claude-code` · `api` · `search` (위 표) | 키가 있으면 `api`, 없으면 `search` |
-| `ANTHROPIC_API_KEY` | `api` 방식의 Claude API 키. 저장소에 올리지 않는다. (`claude-code` 방식에서는 쓰지 않고, 있어도 넘기지 않는다) | 없음 |
-| `CHATBOT_ACCESS_CODE` | 인증 번호. 화면에서 처음 한 번 넣으면 그 브라우저에 기억된다. 비우면 주소를 아는 누구나 쓴다 | 없음 |
-| `CHATBOT_DAILY_LIMIT` | 한 사람(접속 주소)의 하루 질문 수 | 30 |
-| `CHATBOT_DAILY_TOTAL` | 서버 전체의 하루 질문 수(비용·사용량 보호) | 300 |
-| `CHATBOT_MODEL` | 모델. `api` 방식 기본값은 `claude-opus-5-5`, `claude-code` 방식은 Claude Code의 설정을 따른다 | — |
-| `CHATBOT_EFFORT` | `api` 방식의 생각 깊이(`low`·`medium`·`high`) | `low` |
-| `CHATBOT_TRUST_PROXY` | nginx 같은 프록시 뒤에 둘 때 `1` (접속 주소를 `X-Forwarded-For`에서 읽는다) | 꺼짐 |
-| `CLAUDE_BIN` | `claude` 실행 파일 경로 | `claude` |
-| `PORT` | 포트 | 8787 |
-
-### 개인 서버(AWS 등)에 올릴 때
-
-1. 저장소 전체를 받고 `cd chatbot && npm install`.
-2. `claude-code` 방식이면 서버에 Claude Code를 설치하고 본인 계정으로 로그인해 둔다(`claude`를 한 번 실행). Claude Code의 공식 요구 사양은 **메모리 4GB 이상**이다 — 1GB짜리 무료 서버(t3.micro)에서는 뜨지 않을 수 있다.
-3. `get_verse`·`node tools/kjv.mjs`는 `kingjamesbiblekorea.com`에 접속하므로 그 사이트로 나가는 접속이 열려 있어야 한다. 막혀 있으면 챗봇은 본문 없이 장절만 적는다.
-4. 인터넷에 열 때는 https(예: nginx + 인증서) 뒤에 두고 `CHATBOT_ACCESS_CODE`를 꼭 건다.
-5. 자료를 새로 넣었으면 `git pull` 뒤 서버를 다시 켠다(`api`·`search` 방식은 켤 때 자료를 읽어 둔다. `claude-code` 방식은 질문마다 파일을 직접 읽으므로 다시 켜지 않아도 된다).
-
-## 구조
-
-```
-웹 화면(web/index.html) ──POST /api/chat──▶ src/server.mjs ─▶ src/app.mjs   인증 번호·하루 횟수·대화 이어 가기
-                                                                │
-                              ┌─────────────────────────────────┼──────────────────────────┐
-                              ▼                                 ▼                          ▼
-                    src/claudecode.mjs                    src/agent.mjs              (search 방식)
-                    claude -p (저장소에서                  Claude API + 도구            src/search.mjs
-                    Grep·Read·kjv.mjs)                    search / get_verse
-```
-
-| 파일 | 하는 일 |
+| 환경 변수 | 용도 |
 |---|---|
-| `web/index.html` | 채팅 화면 한 장(휴대폰 우선, 어두운 화면 지원). 답은 글로만 넣고 주소만 링크로 바꾼다 |
-| `src/server.mjs` | HTTP 서버 — `GET /`, `GET /api/info`, `POST /api/chat` |
-| `src/app.mjs` | 요청 처리 흐름 |
-| `src/claudecode.mjs` | 개인 Claude Code로 답하기(`claude -p`) |
-| `src/agent.mjs` | Claude API로 답하기(도구 루프) |
-| `src/prompt.mjs` | 두 방식의 시스템 프롬프트(지침·교리 문서를 가리키거나 그대로 싣는다 + 답 형식) |
-| `src/corpus.mjs`, `src/search.mjs` | 자료를 조각으로 나누고 낱말로 찾기(BM25, 한글 두 글자 단위) — `api`·`search` 방식에서 쓴다 |
-| `cli.mjs` | 터미널에서 시험 |
-| `test/` | 테스트 |
+| `CHATBOT_API_KEY` | 교회 모델이 인증을 요구할 때 서버의 비밀 설정으로만 주입 |
+| `CHATBOT_HOST`, `PORT` | 기본 127.0.0.1과 8787. 외부 수신 시 교회용 모드에서만 수신할 IP 지정 |
+| `CHATBOT_ACCESS_CODE` | 외부 수신 시 필수인 접속 코드. 신원별 로그인 기능은 별도로 구성 |
+| `CHATBOT_DAILY_LIMIT`, `CHATBOT_DAILY_TOTAL` | 기본 접속 IP당 30회, 전체 300회. 한국 시간 자정이나 서버 재시작 때 초기화. AI 모드의 강의 검색은 별도 IP당 300회 |
+| `CHATBOT_TRUST_PROXY` | 신뢰하는 프록시가 수신한 주소 헤더를 덮어쓰고 서버로 직접 접근할 수 없을 때만 1 |
+| `CHATBOT_BACKEND` | 기본 search, 개인 codex, 교회 cloud. 기존 claude-code, api 방식도 명시적으로 선택 가능 |
 
-## 알아 둘 것
+교회 웹뷰는 HTTPS로 서비스하고 인증과 접속 제한을 적용합니다. 외부 강의 링크가 유튜브에서 열리는지도 기기에서 확인합니다. 웹 앱은 질문 본문을 서버 로그에 남기지 않습니다. 대화는 서버 메모리에서 마지막 이용 후 30분까지 이어집니다. 질문과 관련 자료는 선택한 AI 제공자에게 전송되므로 개인 정보는 적지 마세요. 외부 모델과 프록시의 보관 정책은 배포 전에 따로 확인합니다.
 
-- **검수.** AI가 정리한 답입니다. "자료에 없으면 없다고 말한다", 출처 링크를 지침대로 걸어 두었지만, 다른 사람에게 열기 전에 자주 나올 질문 20~30개를 돌려 보고 답을 검수하는 것을 권합니다. 화면 머리에도 "비공식 도우미, 링크의 강의 원문으로 확인"이라고 나갑니다.
-- **교회의 허락.** 강의 영상과 교재의 저작권은 교회에 있습니다. 성도들에게 나누기 전에 교회에 알리고 허락을 받는 것이 좋습니다.
-- **답하는 시간.** `claude-code` 방식은 질문 하나에 40~50초쯤 걸렸습니다(2026-11-11 시험 두 번). 화면에는 그동안 "강의 자료를 찾고 있습니다"가 보입니다.
-- **개인 정보.** 질문 글은 답을 만들기 위해 Claude(Anthropic)로 보내집니다. 서버 기록에는 질문 글을 남기지 않고 걸린 시간·토큰 수만 남깁니다. 대화는 30분 동안만 이어 갑니다. (`claude-code` 방식에서는 Claude Code가 자기 세션 기록을 서버의 `~/.claude/`에 남깁니다.)
-- **2순위.** 저장소에 보관된 스코필드 관주 해설(영어 원문)만 씁니다. 무디·라킨·럭크만은 보관본이 없어 인용하지 않습니다.
-- **`api`·`search` 방식의 검색 범위.** 밀크 교재 원문(`source_text/`)과 완성된 교재 원고는 검색 조각에 넣지 않았습니다. 필요하면 `src/corpus.mjs`에 더합니다.
+기존 Claude API 모드는 `@anthropic-ai/sdk`와 `ANTHROPIC_API_KEY`가 필요합니다. 기존 Claude Code 모드는 `CLAUDE_BIN`으로 실행 파일을 지정할 수 있으며 로컬 CLI의 기록 정책을 따릅니다. 그림과 줄 번호 검증은 codex와 cloud에서 적용됩니다.
+
+## 검사
+
+```powershell
+npm.cmd --prefix chatbot test
+node chatbot/cli.mjs --search 1순위 "회개 엉엉 울어야 돼요"
+node tools/library.mjs
+```
+
+검사에서는 실제 모델 호출을 대역으로 바꿉니다. 원문과 시각 일치, 근거 없는 답변 차단, 검색과 AI 사용량 분리, 자료 추가 후 재검색, 개인 계정과 교회 서버 연결 방식을 확인합니다.
+
+화면 상단은 [제공받은 로고](web/firstfruits.png)를 그대로 사용합니다. [첫 수확 삽화](web/harvest.png)는 내장 이미지 생성 도구로 한 번 만들었습니다. [그림 제작 문구](illustration.md)를 함께 보관합니다.

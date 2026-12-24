@@ -1,0 +1,86 @@
+{
+  "type": "object",
+  "properties": {
+    "answer": {
+      "type": "string"
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "diagram": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "flow",
+            "compare",
+            "group"
+          ]
+        },
+        "title": {
+          "type": "string"
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              },
+              "icon": {
+                "type": "string",
+                "enum": [
+                  "bible",
+                  "path",
+                  "ring",
+                  "boat",
+                  "home",
+                  "sun",
+                  "wheat",
+                  "seed",
+                  "heart",
+                  "person",
+                  "church",
+                  "water",
+                  "dove",
+                  "gift",
+                  "crown",
+                  "people",
+                  "light",
+                  "scroll",
+                  "tree"
+                ]
+              }
+            },
+            "required": [
+              "label",
+              "detail",
+              "icon"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "title",
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "answer",
+    "citations",
+    "diagram"
+  ],
+  "additionalProperties": false
+}

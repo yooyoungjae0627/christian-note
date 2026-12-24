@@ -1,6 +1,5 @@
 // 질문 하나에 답한다: Claude가 search·get_verse 도구로 저장소 자료를 찾아보고 답을 쓴다.
 // 도구 호출 루프를 직접 돌리는 이유: 웹 요청 하나가 붙잡고 기다리므로 전체 시간·횟수를 서버가 끊어야 한다.
-import Anthropic from "@anthropic-ai/sdk";
 import { TIERS } from "./corpus.mjs";
 import { search, formatHits } from "./search.mjs";
 
@@ -60,7 +59,11 @@ const textOf = (content) => content.filter((b) => b.type === "text").map((b) => 
 
 // history: 이전 문답 [{ role: "user"|"assistant", content: "글" }, …] — 글만 넘긴다.
 // 돌려주는 값: { text, usage, turns }
-export async function answer({ question, history = [], system, index, getVerse, client = new Anthropic({ maxRetries: 1 }), deadline = Date.now() + 150_000 }) {
+export async function answer({ question, history = [], system, index, getVerse, client, deadline = Date.now() + 150_000 }) {
+  if (!client) {
+    const { default: Anthropic } = await import("@anthropic-ai/sdk");
+    client = new Anthropic({ maxRetries: 1 });
+  }
   const messages = [...history, { role: "user", content: question }];
   const usage = { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 };
 

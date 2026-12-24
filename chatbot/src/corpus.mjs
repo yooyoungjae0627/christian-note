@@ -2,7 +2,7 @@
 //   교리  = docs/doctrine/*.md                     (밀크 교리 정리 — 옳고 그름의 기준)
 //   1순위 = memory-bank/첫열매들_강의스크립트/**    (첫열매들 영상 강의, 줄마다 시각 링크)
 //   2순위 = memory-bank/세대주의_해설/scofield/*    (스코필드 관주 해설 원문, 영어)
-//   3순위 = 02_성경해설서/구약/09_사무엘상·하/강의스크립트/* + 03_주제별_성경해석/이이레_목사/원본/*/transcript_raw.txt
+//   3순위 = 02_성경해설서/구약/09_사무엘상·하/강의스크립트/* + memory-bank/이이레_강의스크립트/ 등
 // 조각: { id, tier, title, file, text(검색용 글자), display(모델에게 보여 줄 글자 — 시각 링크 포함) }
 import fs from "fs";
 import path from "path";
@@ -61,10 +61,12 @@ function windows(lines, base) {
 function scriptChunks(file, rel, tier) {
   const md = fs.readFileSync(file, "utf8");
   const title = titleOf(md, path.basename(file, ".md"));
-  const lines = [...md.matchAll(/^- \[(\d+(?::\d+)+)\]\((https:\/\/youtu\.be\/[^)\s]+)\) (.+)$/gm)].map((m) => ({
-    time: m[1], link: m[2], text: m[3].trim(),
+  const lines = [...md.matchAll(/^- (?:\[(\d+(?::\d+)+)\]\((https:\/\/youtu\.be\/[\w-]{11}\?t=\d+)\)|(\d+(?::\d+)+)) (.+)$/gm)].map((m) => ({
+    time: m[1] ?? m[3], link: m[2], text: m[4].trim(),
   }));
-  return windows(lines, { tier, title, file: rel });
+  const m = md.match(/^\| 본 강의[^|]*\| \[(.+?)\]\([^)]+\) \[([\d:]+)\]\((https:\/\/youtu\.be\/[\w-]{11}\?t=\d+)\)/m);
+  const original = m && { title: m[1], time: m[2], url: m[3] };
+  return windows(lines, { tier, title, file: rel, original });
 }
 
 // 제목(##, ###) 단위로 나누는 문서(교리 정리, 스코필드 해설)
@@ -82,7 +84,7 @@ function sectionChunks(file, rel, tier, extra = "") {
       out.push({ tier, title: where, file: rel, text: `${where}\n${part}`, display: extra ? `${extra}\n${part}` : part });
     }
   };
-  for (const line of md.split("\n")) {
+  for (const line of md.split(/\r?\n/)) {
     const m = line.match(/^(#{2,3}) (.+)$/);
     if (m) {
       flush();
@@ -116,16 +118,23 @@ export function loadCorpus(root) {
   const chunks = [];
 
   for (const f of mdFiles(path.join(root, "docs/doctrine"))) chunks.push(...sectionChunks(f, rel(f), "교리"));
+  for (const f of mdFiles(path.join(root, "memory-bank/이단_판정"))) chunks.push(...sectionChunks(f, rel(f), "교리"));
   for (const f of mdFiles(path.join(root, "memory-bank/첫열매들_강의스크립트"))) chunks.push(...scriptChunks(f, rel(f), "1순위"));
   for (const f of mdFiles(path.join(root, "memory-bank/세대주의_해설/scofield"))) {
     const url = fs.readFileSync(f, "utf8").match(/^\| 주소 \| (\S+) \|/m)?.[1];
     chunks.push(...sectionChunks(f, rel(f), "2순위", `출처: C. I. Scofield, Scofield Reference Notes (1917)${url ? " · " + url : ""}`));
   }
   for (const f of mdFiles(path.join(root, "02_성경해설서/구약/09_사무엘상·하/강의스크립트"))) chunks.push(...scriptChunks(f, rel(f), "3순위"));
+  const archived = new Set();
+  for (const f of mdFiles(path.join(root, "memory-bank/이이레_강의스크립트"))) {
+    const parts = scriptChunks(f, rel(f), "3순위");
+    if (parts.length) archived.add(path.basename(f, ".md"));
+    chunks.push(...parts);
+  }
   const ire = path.join(root, "03_주제별_성경해석/이이레_목사/원본");
   if (fs.existsSync(ire)) {
     for (const e of fs.readdirSync(ire, { withFileTypes: true })) {
-      if (e.isDirectory()) chunks.push(...rawTranscriptChunks(path.join(ire, e.name), rel(path.join(ire, e.name))));
+      if (e.isDirectory() && !archived.has(e.name)) chunks.push(...rawTranscriptChunks(path.join(ire, e.name), rel(path.join(ire, e.name))));
     }
   }
   chunks.forEach((c, i) => { c.id = i; });

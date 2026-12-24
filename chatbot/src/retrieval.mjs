@@ -1,0 +1,185 @@
+// 검색과 출처 복원은 서버에서 한다. 모델에는 이번 요청에만 쓰는 줄 번호를 준다.
+import { search, tokenize } from "./search.mjs";
+import { plain } from "./format.mjs";
+
+const NO_MATCH = "첫열매들 강의에서 질문을 뒷받침할 대목을 찾지 못했습니다. 성경 장절이나 강의에 나온 표현을 조금 더 적어 주세요.";
+const refPattern = /([가-힣]{2,12})\s*(\d{1,3})(?:\s*:\s*|장\s*)(\d{1,3})(?:\s*[-~]\s*(\d{1,3}))?\s*절?/;
+const reference = (q) => q.match(refPattern)?.slice(1);
+
+export function keywords(question) {
+  return (question.normalize("NFC").match(/[가-힣]+|[a-z]+|\d+/gi) ?? [])
+    .filter(w => !/^(어떻게|무엇.*|어떤|무슨|다른가요|다르나요|다를까요|차이.*|궁금.*|알려.*|설명.*|주세요|줘요|해주세요|해줘.*|왜|언제|뜻.*|의미.*|관련.*|그럼|그러면|그렇다면|거예요|대해|있나요|인가요|누구.*|나요|에서|하나요|하면|단어|하신|말인가요|구절|말씀|장|절)$/.test(w))
+    .map(w => w.replace(/(.+?)(이라는|이라고|이란|이랑|인가요|일까요|이에요|이세요|에게|에서|은|는|이|가|을|를|과|와|의|로|란|란요)$/, "$1"))
+    .filter(w => !/^(것|없나요|절|장)$/.test(w)).join(" ");
+}
+
+function ranked(index, q, tier, limit, accept) {
+  const hits = search(index, keywords(q) || q, { tier, k: 50, accept });
+  const ref = reference(q);
+  const terms = (keywords(q).split(" ")).filter(w => /[가-힣a-z]/i.test(w));
+  const scored = hits.map(({ chunk, score }) => {
+    const body = chunk.text.slice(chunk.title.length);
+    // 제목이 모든 창에 반복된다. 실제로 질문 낱말을 말한 창을 우선한다.
+    for (const t of new Set(terms)) {
+      if (body.includes(t)) score += t.length > 1 ? 4 : 1;
+    }
+    if (ref) {
+      const [book, ch, v] = ref;
+      const compact = chunk.text.replace(/\s/g, "");
+      if (compact.includes(book + ch + "장") || compact.includes(book + ch + ":")) score += 12;
+      if (compact.includes(ch + "장" + v + "절") || compact.includes(ch + ":" + v)) score += 15;
+    }
+    return { chunk, score };
+  });
+  const out = [];
+  for (const { chunk } of scored.sort((a, b) => b.score - a.score)) {
+    if (out.filter(c => c.file === chunk.file).length >= (limit >= 4 ? 2 : 1)) continue;
+    out.push(chunk);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+function lines(chunk) {
+  const { tier, title, display, original } = chunk;
+  if (tier === "교리") {
+    return display.split(/\r?\n/).filter(line => /[가-힣]/.test(line))
+      .map(line => ({ tier, title: plain(title), quote: plain(line) }));
+  }
+  return [...display.matchAll(/^\[([\d:]+)\](?:\((https:\/\/youtu\.be\/[\w-]{11}\?t=\d+)\))? (.+)$/gm)]
+    .map(([, time, url, quote]) => ({ tier, title, time, url, quote, original }));
+}
+
+// 자동 자막은 문장 중간에서 끊어진다. 클릭한 시각부터 첫 온전한 설명까지 원문을 잇는다.
+function excerpt(rows, start) {
+  const text = rows.slice(start, start + 8).map(line => line.quote).join(" ");
+  const end = text.slice(0, 180).match(/^.{42,}?[.!?。](?=\s|$)/u);
+  if (end) return end[0];
+  return text.length > 150 ? text.slice(0, 150).replace(/\s+\S*$/, "") + "…" : text;
+}
+
+export function findLectures(index, question) {
+  const terms = new Set(tokenize(keywords(question)));
+  const strength = (line) => tokenize(line.quote).reduce((n, t) => n + Number(terms.has(t)), 0);
+  return ranked(index, question, "1순위", 3).flatMap(chunk => {
+    const group = lines(chunk);
+    if (!group.length) return [];
+    const best = group.reduce((a, b) => strength(b) > strength(a) ? b : a);
+    const quote = excerpt(group, group.indexOf(best));
+    return [{ ...best, quote }];
+  });
+}
+
+// 쇼츠에서 질문 단어 직후에 나오는 결론이 잘리지 않게 한다.
+// 한 번에 가장 잘 맞은 한 편만, 분량 상한 안에서 겹치는 자막을 제거한다.
+function topShort(index, chunk) {
+  if (!chunk?.file.includes("/5_쇼츠/")) return null;
+  const rows = new Set();
+  let start = chunk.id;
+  while (start > 0 && index.chunks[start - 1].file === chunk.file) start--;
+  for (let i = start; index.chunks[i]?.file === chunk.file; i++) {
+    const next = index.chunks[i];
+    for (const row of next.display.split("\n")) rows.add(row);
+    if (rows.size > 68) return null;
+  }
+  const display = [...rows].join("\n");
+  const whole = { ...chunk, display, whole: true };
+  return lines(whole).reduce((n, line) => n + line.quote.length, 0) <= 1400 ? whole : null;
+}
+
+function passages(index, question, history) {
+  const previous = history.at(-2)?.content;
+  const followUp = previous && (keywords(question).length < 5 || /^(그|이어서|더 |그러면|또 |왜)/.test(question));
+  const query = followUp ? previous + " " + question : question;
+  const primary = ranked(index, query, "1순위", 4);
+  const compare = query.match(/([가-힣]+)(?:와|과|랑)\s+([가-힣]+)/);
+  if (compare && /차이|비교|다르|다른|구분/.test(query)) {
+    for (const term of compare.slice(1)) {
+      const [best] = ranked(index, term, "1순위", 1);
+      if (best && !primary.includes(best)) primary.push(best);
+    }
+  }
+  const short = topShort(index, primary[0]);
+  const chunks = [
+    ...(short ? [short, ...primary.filter(c => c.file !== short.file).slice(0, 2)] : primary),
+    ...ranked(index, query, "교리", 1, c => c.file.includes("00_교리")),
+    ...ranked(index, query, "교리", 1, c => c.file.includes("/milk")),
+    ...ranked(index, query, "교리", 1, c => c.file.includes("이단_판정") &&
+      c.file.split("/").pop().slice(0, -3).split("_").some(name => query.includes(name))),
+  ];
+  const terms = new Set(tokenize(keywords(query)));
+  const refs = new Map();
+  const context = chunks.map(chunk => {
+    const all = lines(chunk);
+    const size = chunk.whole ? all.length : chunk.tier === "교리" ? 4 : 6;
+    // 연속한 줄 중 질문의 핵심어가 가장 많이 모인 곳을 앞뒤 문맥과 함께 보낸다.
+    let start = 0, bestScore = -1;
+    for (let i = 0; i <= all.length - size; i++) {
+      const words = tokenize(all.slice(i, i + size).map(l => l.quote).join(" "));
+      const matches = words.filter(word => terms.has(word));
+      const score = new Set(matches).size * 5 + matches.length;
+      if (score > bestScore) { bestScore = score; start = i; }
+    }
+    const group = all.slice(start, start + size);
+    const numbered = group.map((line, i) => {
+      const id = refs.size + 1;
+      const quote = line.time ? excerpt(all, start + i) : line.quote;
+      refs.set(id, { ...line, quote: quote.length > 280 ? quote.slice(0, 280) + "…" : quote });
+      return "[" + id + "] " + line.quote;
+    });
+    return "【" + chunk.tier + "】 " + chunk.title + "\n" + numbered.join("\n");
+  });
+  return { refs, context: context.join("\n\n") };
+}
+
+async function exactVerse(question, getVerse) {
+  const ref = reference(question);
+  if (!ref || !getVerse) return null;
+  const [book, ch, a, z] = ref;
+  if (z && (+z < +a || +z - +a > 19)) return null;
+  const name = book + " " + ch + ":" + a + (z ? "-" + z : "");
+  let timer;
+  try {
+    const vs = await Promise.race([getVerse(name), new Promise(resolve => {
+      timer = setTimeout(resolve, 6000);
+    })]);
+    if (vs?.length) return { title: name + " · 표준킹제임스성경", quote: vs.map(v => v.ko).join("\n") };
+  } catch { /* 조회할 수 없을 때는 장절만 표기한다. */ }
+  finally { clearTimeout(timer); }
+  return null;
+}
+
+export function createGroundedAnswer({ system, index, generate, getVerse }) {
+  return async ({ question, session }) => {
+    const { refs, context } = passages(index, question, session.history);
+    if (![...refs.values()].some(line => line.tier === "1순위")) return { text: NO_MATCH };
+    const verse = await exactVerse(question, getVerse);
+    const input = {
+      history: session.history.slice(-2), question, passages: context,
+      verse: verse ?? "본문을 조회하지 않았거나 조회할 수 없음. 장절만 적을 것.",
+    };
+    const raw = await generate(system.map(block => block.text).join("\n\n"), JSON.stringify(input));
+    const result = JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$/gi, ""));
+    if (typeof result?.answer !== "string" || !Array.isArray(result.citations)) throw new Error("모델 응답 형식 오류");
+    const sources = [];
+    for (const id of result.citations) {
+      const line = refs.get(id);
+      if (!line || sources.some(s => s.title === line.title && s.time === line.time)) continue;
+      if (sources.some(s => s.title === line.title) && !line.title.startsWith("쇼츠 ")) continue;
+      sources.push(line);
+    }
+    // 근거 없는 해석이나 모델이 직접 만든 주소는 화면으로 보내지 않는다.
+    const text = plain(result.answer);
+    if (!sources.some(s => s.tier === "1순위") || !text || /https?:\/\//i.test(text)) return { text: NO_MATCH, verse };
+    sources.sort((a, b) => Number(!a.url) - Number(!b.url));
+    const diagram = result.diagram;
+    if (!["flow", "compare", "group"].includes(diagram?.type) ||
+        typeof diagram.title !== "string" || !Array.isArray(diagram.items) ||
+        diagram.items.length < 2 || diagram.items.length > 3 ||
+        !diagram.items.every(item => [item?.label, item?.detail, item?.icon].every(s => typeof s === "string" && s.trim()))) {
+      throw new Error("그림 형식 오류");
+    }
+    if (/https?:\/\//i.test(JSON.stringify(diagram))) return { text: NO_MATCH, verse };
+    return { text, sources: sources.slice(0, 3), verse, diagram };
+  };
+}

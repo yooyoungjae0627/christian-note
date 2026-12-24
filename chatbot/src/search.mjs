@@ -30,7 +30,7 @@ export function buildIndex(chunks) {
 }
 
 // tier를 주면 그 순위 자료만 찾는다. 같은 강의의 겹치는 조각은 하나만 남긴다.
-export function search(index, query, { tier, k = 6 } = {}) {
+export function search(index, query, { tier, k = 6, accept } = {}) {
   const { chunks, postings, len, avg } = index;
   const scores = new Map();
   for (const t of new Set(tokenize(query))) {
@@ -40,6 +40,7 @@ export function search(index, query, { tier, k = 6 } = {}) {
     for (let j = 0; j < p.length; j += 2) {
       const i = p[j], n = p[j + 1];
       if (tier && chunks[i].tier !== tier) continue;
+      if (accept && !accept(chunks[i])) continue;
       scores.set(i, (scores.get(i) ?? 0) + (idf * n * (K1 + 1)) / (n + K1 * (1 - B + (B * len[i]) / avg)));
     }
   }
