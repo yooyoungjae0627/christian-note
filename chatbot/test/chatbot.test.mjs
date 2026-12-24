@@ -371,6 +371,18 @@ test("자료 범위에 관한 부연은 어느 문단에서도 내보내지 않�
 });
 
 const situations = JSON.parse(fs.readFileSync(new URL("./questions.ko.json", import.meta.url), "utf8"));
+test("성막과 고난에 적용하는 설명 지침을 구분하고 그림 이름 없이도 렌더링 자료를 만든다",async()=>{
+  for(const [num,check] of [[23,/별개 대리인/],[27,/자책을 유도하지/]]) {
+    const ask=createGroundedAnswer({system:[],index,generate:async instructions=>{
+      assert.match(instructions,check);
+      const items=diagram.items.map(({label,detail})=>({label,detail}));
+      return JSON.stringify({answer:"설명",citations:[1],diagram:{...diagram,items}});
+    }});
+    const r=await ask({question:situations[num-1],session:{history:[]}});
+    assert.equal(r.diagram.items.length,2);
+    assert.equal(r.diagram.items[0].icon,undefined);
+  }
+});
 test("씨 뿌리는 비유는 먼저 본문을 조회하고, 강의가 없을 때에도 출처를 꾸며내지 않는다", async () => {
   const args = {question:situations[24], session:{history:[]}};
   const run = (getVerse,citations) => createGroundedAnswer({system:[],index,getVerse,

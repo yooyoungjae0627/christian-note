@@ -42,37 +42,11 @@
               },
               "detail": {
                 "type": "string"
-              },
-              "icon": {
-                "type": "string",
-                "enum": [
-                  "bible",
-                  "path",
-                  "ring",
-                  "boat",
-                  "home",
-                  "sun",
-                  "wheat",
-                  "seed",
-                  "heart",
-                  "person",
-                  "church",
-                  "water",
-                  "dove",
-                  "gift",
-                  "crown",
-                  "people",
-                  "light",
-                  "scroll",
-                  "tree",
-                  "lamb"
-                ]
               }
             },
             "required": [
               "label",
-              "detail",
-              "icon"
+              "detail"
             ],
             "additionalProperties": false
           }

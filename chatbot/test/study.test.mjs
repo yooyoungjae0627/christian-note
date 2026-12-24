@@ -2,6 +2,18 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { studyVerse, groundedRef, focusPhrases } from "../src/study.mjs";
 
+test("영·혼·몸 구분은 한영과 원어를 함께 대조하고 한글 요청을 우선한다",()=>{
+  const rows=[{ko:"영과 혼과 몸",en:"spirit and soul and body"}];
+  const read=q=>studyVerse(rows,"데살로니가전서 5:23",q,"ko");
+  const a=read("아이에게 영과 혼과 몸을 설명하고 싶어요");
+  assert.equal(a.english,rows[0].en);
+  assert.match(a.original,/πνεῦμα.*ψυχὴ.*σῶμα/);
+  assert.equal(read("영·혼·몸 한국어로만").english,undefined);
+  assert.equal(read("영·혼·몸 원어 없이").original,undefined);
+  assert.equal(read("오늘은 무엇을 읽을까요").english,undefined);
+  assert.match(studyVerse(rows,"마태복음 10:20","아버지의 영 원어","ko").original,/Πατρὸς/);
+});
+
 test("답변에서 일치하는 부분만 강조하고 중요도 순서를 보존한다",()=>{
   assert.deepEqual(focusPhrases("영과 혼과 몸",["영과","없는 표현","혼과 몸","기타"]),["영과","","혼과 몸"]);
 });

@@ -105,7 +105,7 @@ function selectMode(next) {
 function diagram(data, question) {
   const figure = el("figure");
   const timeline = data.type === "timeline";
-  const floor = lessonArt.plan(data);
+  const floor = lessonArt.plan(data, question);
   const tree = !floor && data.type === "structure";
   const row = el(timeline ? "ol" : tree ? "ul" : "div", "diagram " + (floor ? "group" : data.type) +
     (timeline && data.items.length > 3 ? " long" : ""));

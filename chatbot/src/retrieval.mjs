@@ -164,7 +164,8 @@ function supplement(index, query, primary) {
 const readings = [
   [/씨(?:를)?\s*뿌리.*비유|네 가지 (?:땅|토양)/, "누가복음 8:11-15"],
   [/탕자/, "누가복음 15:20"],
-  [/영과?\s*혼과?\s*몸/, "데살로니가전서 5:23"],
+  [/영(?:과|[,·ㆍ])?\s*혼(?:과|[,·ㆍ])?\s*몸|영과 혼의 차이|혼과 영의 차이/, "데살로니가전서 5:23"],
+  [/성령.*아버지|아버지의 영/, "마태복음 10:20"],
   [/은사.*(?:몸|섬기|교회)/, "베드로전서 4:10"],
   [/구원과 보상|구원.*선물/, "에베소서 2:8"],
   [/남편.*아내.*교회/, "에베소서 5:23"],
@@ -293,7 +294,12 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
       responseMode: apply ? "원리 적용" : "직접 설명",
       verse: verse ? verse.title+"\n"+verse.quote : "필요한 장절을 자료에서 골라 ref에 적을 것.",
     };
-    const raw = await generate(system.map(block => block.text).join("\n\n"), JSON.stringify(input));
+    const guide = [];
+    if (/성막|지성소|성령|아버지의 영/.test(question))
+      guide.push("밀크 교리 총정리 1-3. 성령은 아버지의 영 그 자체입니다. 본문과 도식 모두 별개 대리인처럼 표현하지 마세요.");
+    if (/징계|가시와|고난|핍박/.test(question))
+      guide.push("징계에 관한 강의의 질문은 자기 성찰용입니다. 상황 변화로 타인의 잘못이나 고난의 원인을 판정하지 말고, 당사자에게 자책을 유도하지 마세요. 도식에도 이 구분을 지키세요.");
+    const raw = await generate([...system.map(block => block.text),...guide].join("\n\n"), JSON.stringify(input));
     const result = JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$/gi, ""));
     if (typeof result?.answer !== "string" || !Array.isArray(result.citations)) throw new Error("모델 응답 형식 오류");
     const sources = [];
@@ -314,7 +320,7 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     if (!omit && (!["flow", "compare", "group", "timeline", "structure"].includes(diagram?.type) ||
         typeof diagram.title !== "string" || !Array.isArray(diagram.items) ||
         diagram.items.length < 2 || diagram.items.length > (diagram.type === "timeline" ? 6 : diagram.type === "structure" ? 4 : 3) ||
-        !diagram.items.every(item => [item?.label, item?.detail, item?.icon].every(s => typeof s === "string" && s.trim())))) {
+        !diagram.items.every(item => [item?.label, item?.detail].every(s => typeof s === "string" && s.trim())))) {
       throw new Error("그림 형식 오류");
     }
     if (/https?:\/\//i.test(JSON.stringify(diagram))) return { text: NO_MATCH, verse };
