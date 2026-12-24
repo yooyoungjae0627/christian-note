@@ -18,6 +18,8 @@
         "type": {
           "type": "string",
           "enum": [
+            "timeline",
+            "structure",
             "flow",
             "compare",
             "group"

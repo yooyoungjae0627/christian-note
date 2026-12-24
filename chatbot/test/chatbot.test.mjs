@@ -369,3 +369,33 @@ test("자료 범위에 관한 부연은 어느 문단에서도 내보내지 않�
   assert.ok(r.sources[0].quote);
   assert.deepEqual(r.diagram, diagram);
 });
+
+const situations = JSON.parse(fs.readFileSync(new URL("./questions.ko.json", import.meta.url), "utf8"));
+test("생활 질문 30개에 근거 후보를 찾고 일상 용어에 묻힌 주제를 다시 검색한다", async () => {
+  assert.equal(new Set(situations).size, 30);
+  const targets = new Map([[4, /기도의 형식/], [8, /봉사하는 일/], [9, /성경.*해석/]]);
+  for (const [i, question] of situations.entries()) {
+    let passages = "";
+    const respond = createGroundedAnswer({ system: [], index, generate: async (_, input) => {
+      passages = JSON.parse(input).passages;
+      return JSON.stringify({ answer: "검사", citations: [1], diagram });
+    }});
+    await respond({ question, session: { history: [] } });
+    const primary = passages.split("【교리】")[0];
+    assert.match(primary, /【1순위】/, question);
+    if (targets.has(i + 1)) assert.match(primary, targets.get(i + 1), question);
+  }
+});
+
+test("시간 순서와 구조도 항목 수를 각각 검증하고 순서를 유지한다", async () => {
+  for (const [type, count] of [["timeline", 6], ["structure", 4], ["flow", 3], ["compare", 3], ["group", 3]]) {
+    const items = Array.from({length:count}, (_,i) => ({ ...diagram.items[0], label: String(i+1) }));
+    const respond = createGroundedAnswer({ system: [], index, generate: async () =>
+      JSON.stringify({ answer: "답", citations: [1], diagram: {...diagram, type, items} }) });
+    const args = {question: "구원", session: {history: []}};
+    const result = await respond(args);
+    assert.deepEqual(result.diagram.items, items);
+    items.push(items[0]);
+    await assert.rejects(respond(args), /그림 형식/);
+  }
+});

@@ -110,6 +110,55 @@ function findPrinciple(index, terms) {
   return best;
 }
 
+// 긴 생활 질문에서는 상황 묘사가 핵심 신앙 용어를 밀어내기도 한다.
+// 검색어만 확장하며 모델에 보내는 근거는 실제 자막으로 제한한다.
+const concepts = [
+  [/성경\s*해석|말씀\s*해석/, "해석", "성경 해석 원칙 문맥 말씀"],
+  [/기도/, "기도", "기도 형식 하나님 마음 대화"],
+  [/은사/, "은사", "은사 청지기 섬기라"],
+  [/지체|한 몸|머리와/, "지체", "교회 머리 지체 역할 한 몸"],
+  [/봉사|섬김|섬기/, "봉사|섬김|섬기", "봉사 섬김 성도 챙기고 선한 일"],
+  [/교제|조모임/, "교제", "교제 목적 도움 형제 자매"],
+  [/간증/, "간증", "간증 믿음 교제"],
+  [/전도/, "전도", "전도 복음 전달"],
+  [/징계|가시/, "징계|가시", "징계 가시 고난"],
+  [/휴거|재림/, "휴거|재림", "휴거 환란"],
+  [/백보좌|천년왕국/, "백보좌|천년왕국|휴거|재림", "주의 날 휴거 재림 환란 천년왕국"],
+  [/성막|지성소/, "성막|지성소", "성막 성소 지성소"],
+  [/혼의 구원|몸의 구원/, "혼의 구원|몸의 구원", "혼의 구원 몸의 구원 부활"],
+  [/하나님께 영광|사람에게 보이/, "영광|인정받", "하나님 영광 사람 인정받고 칭찬"],
+  [/믿음/, "믿음", "믿음 선물 확신 말씀"],
+  [/상급|보상/, "상급|보상", "상급 보상 구원 선물"],
+];
+
+function supplement(index, query, primary) {
+  for (const [pattern, words, expansion] of concepts) {
+    if (!pattern.test(query)) continue;
+    const topic = new RegExp("(?:^|[^가-힣])(?:" + words + ")");
+    const contains = c => topic.test(c.display.replace(/\[[^\]]+\](?:\([^)]+\))?/g, " "));
+    if (primary.filter(contains).length >= 2) continue;
+    const matches = ranked(index, expansion, "1순위", 2, contains);
+    if (expansion === "휴거 환란") {
+      const [both] = ranked(index, expansion, "1순위", 1, c => /휴거.*환란|환란.*휴거/.test(c.display));
+      if (both) matches.splice(0, 1, both);
+    }
+    // 복합 질문의 두 번째 축도 독립된 근거로 확보한다.
+    const related = /은사/.test(words) && /한 몸|지체/.test(query) ? "교회 몸 지체 역할" :
+      /휴거/.test(words) && /재림/.test(query) ? "환란 끝 예수님 땅 내려오실" : "";
+    if (related) {
+      const [other] = ranked(index, related, "1순위", 1, c => related.includes("지체") ? c.display.includes("지체") : c.display.includes("환란"));
+      if (other) matches.splice(1, 1, other);
+    }
+    const added = matches.filter(c => !primary.includes(c));
+    if (added.length) {
+      primary.splice(2, 0, ...added);
+      primary.splice(4);
+      return new Map(added.map(c => [c, new Set(tokenize(expansion + " " + related))]));
+    }
+  }
+  return new Map();
+}
+
 function passages(index, question, history) {
   const previous = history.at(-2)?.content;
   const followUp = previous && (keywords(question).length < 5 || /^(그|이어서|더 |그러면|또 |왜)/.test(question));
@@ -131,6 +180,7 @@ function passages(index, question, history) {
     primary.splice(1, 0, principle);
     primary.splice(4);
   }
+  const focused = supplement(index, query, primary);
   const short = topShort(index, primary[0]);
   const chunks = [
     ...(short ? [short, ...primary.filter(c => c.file !== short.file).slice(0, 2)] : primary),
@@ -142,13 +192,13 @@ function passages(index, question, history) {
   const refs = new Map();
   const context = chunks.map(chunk => {
     const all = lines(chunk);
-
+    const targets = focused.get(chunk) ?? terms;
     const size = chunk.whole ? all.length : chunk.tier === "교리" ? 4 : 6;
     // 연속한 줄 중 질문의 핵심어가 가장 많이 모인 곳을 앞뒤 문맥과 함께 보낸다.
     let start = 0, bestScore = -1;
     for (let i = 0; i <= all.length - size; i++) {
       const words = tokenize(all.slice(i, i + size).map(l => l.quote).join(" "));
-      const matches = words.filter(word => terms.has(word));
+      const matches = words.filter(word => targets.has(word));
       const score = new Set(matches).size * 5 + matches.length +
         (chunk === principle ? Math.max(...all.slice(i, i + size).map(row => principleScore(row.quote, terms))) : 0);
       if (score > bestScore) { bestScore = score; start = i; }
@@ -225,9 +275,9 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     if (!sources.some(s => s.tier === "1순위") || !text || /https?:\/\//i.test(text)) return { text: NO_MATCH, verse };
     sources.sort((a, b) => Number(!a.url) - Number(!b.url));
     const diagram = result.diagram;
-    if (!["flow", "compare", "group"].includes(diagram?.type) ||
+    if (!["flow", "compare", "group", "timeline", "structure"].includes(diagram?.type) ||
         typeof diagram.title !== "string" || !Array.isArray(diagram.items) ||
-        diagram.items.length < 2 || diagram.items.length > 3 ||
+        diagram.items.length < 2 || diagram.items.length > (diagram.type === "timeline" ? 6 : diagram.type === "structure" ? 4 : 3) ||
         !diagram.items.every(item => [item?.label, item?.detail, item?.icon].every(s => typeof s === "string" && s.trim()))) {
       throw new Error("그림 형식 오류");
     }

@@ -107,14 +107,23 @@ function selectMode(next) {
 }
 function diagram(data) {
   const figure = el("figure");
-  const row = el("div", "diagram " + data.type + (data.items.length === 3 ? " three" : ""));
+  const timeline = data.type === "timeline";
+  const tree = data.type === "structure";
+  const row = el(timeline ? "ol" : tree ? "ul" : "div", "diagram " + data.type +
+    (!tree && !timeline && data.items.length === 3 ? " three" : ""));
+  const kinds = { timeline:"시간 순서", structure:"구조도", flow:"흐름", compare:"비교", group:"핵심 요소" };
+  figure.setAttribute("aria-label", kinds[data.type] + " · " + data.title);
+  if (tree) figure.classList.add("tree-figure");
   data.items.forEach(({ icon:kind, label, detail }, i) => {
     if (i && data.type === "flow") row.append(icon("arrow"));
-    const box = el("div", "node");
+    const box = el(timeline || tree ? "li" : "div", "node");
+    if (timeline) box.append(el("em", "step", String(i + 1)));
     box.append(icon(kind,true), el("b","",label), el("span","",detail));
     row.append(box);
   });
-  figure.append(el("figcaption","",data.title), row);
+  const caption = el("figcaption","",data.title);
+  if (timeline || tree) caption.prepend(el("small","kind",kinds[data.type]));
+  figure.append(caption, row);
   return figure;
 }
 function link(url, label) {
