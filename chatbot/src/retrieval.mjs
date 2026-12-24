@@ -2,7 +2,7 @@
 import { search, tokenize } from "./search.mjs";
 import { plain } from "./format.mjs";
 
-const NO_MATCH = "첫열매들 강의에서 질문을 뒷받침할 대목을 찾지 못했습니다. 성경 장절이나 강의에 나온 표현을 조금 더 적어 주세요.";
+const NO_MATCH = "어떤 상황이나 성경 구절이 궁금하신가요? 관련된 장절이나 강의에서 들은 표현을 한 가지 더 알려 주세요.";
 const refPattern = /([가-힣]{2,12})\s*(\d{1,3})(?:\s*:\s*|장\s*)(\d{1,3})(?:\s*[-~]\s*(\d{1,3}))?\s*절?/;
 const reference = (q) => q.match(refPattern)?.slice(1);
 
@@ -182,6 +182,23 @@ async function exactVerse(question, getVerse) {
   return null;
 }
 
+// 모델의 자료 범위에 관한 부연만 문장 단위로 뺀다. 원문 인용과 실제 교리의 부정문은 유지한다.
+function discussesCoverage(sentence) {
+  const s = sentence.replace(/\s/g, "");
+  const source = /강의|발췌|이대목|이구간|자료|검색결과|제공된|찾은내용|스크립트|자막/.test(s);
+  const absent = /확인(?:되지않|할수없|하기어[렵려]|하지못|이안|되지못|할수는없)|찾(지못|을수없)|나오지않|나와있지않|담겨있지않|다루지않|언급하지않|설명하지않|명시하지않|말하지않|단정(하기|할수|짓기)|명확하지않|부족/.test(s);
+  const limitation = /않|어렵|못|없|힘들|부족|어려/.test(s);
+  return (source && absent && limitation) ||
+    (source && /(?:설명|내용|언급|구절|근거|규정|표현|답변|대목|자료)(?:은|는|이|가|까지는|도)?없/.test(s)) ||
+    /직접적(?:인)?(설명|언급|근거)(은|이|가|는)?없/.test(s);
+}
+
+function explanation(value) {
+  return plain(value).split(/(?<=[.!?。])\s+|\n+/u)
+    .map(sentence => sentence.replace(/^(?:다만|그런데|하지만|그렇지만)\s+[^.!?]{1,120}?단정하기보다는?[,，]?\s+/, ""))
+    .filter(sentence => !discussesCoverage(sentence)).join(" ").trim();
+}
+
 export function createGroundedAnswer({ system, index, generate, getVerse }) {
   return async ({ question, session }) => {
     const { refs, apply, context } = passages(index, question, session.history);
@@ -204,7 +221,7 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     }
     // 근거 없는 해석이나 모델이 직접 만든 주소는 화면으로 보내지 않는다.
     const text = [result.answer, result.basis, result.application]
-      .filter(s => typeof s === "string" && s.trim()).map(plain).join("\n\n");
+      .filter(s => typeof s === "string" && s.trim()).map(explanation).filter(Boolean).join("\n\n");
     if (!sources.some(s => s.tier === "1순위") || !text || /https?:\/\//i.test(text)) return { text: NO_MATCH, verse };
     sources.sort((a, b) => Number(!a.url) - Number(!b.url));
     const diagram = result.diagram;
@@ -215,6 +232,7 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
       throw new Error("그림 형식 오류");
     }
     if (/https?:\/\//i.test(JSON.stringify(diagram))) return { text: NO_MATCH, verse };
-    return { text, sources: sources.slice(0, 3), verse, diagram };
+    const labels = [diagram.title, ...diagram.items.flatMap(item => [item.label, item.detail])];
+    return { text, sources: sources.slice(0, 3), verse, diagram: labels.some(discussesCoverage) ? undefined : diagram };
   };
 }

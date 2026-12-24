@@ -224,7 +224,7 @@ test("답변 근거는 보낸 자료의 번호로만 복원하고 URL과 무근�
   assert.deepEqual(result.diagram, diagram);
   assert.equal(result.verse.quote, "원문 요한복음 9:41");
   data.citations = [99999];
-  assert.match((await ask()).text, /찾지 못했습니다/);
+  assert.match((await ask()).text, /한 가지 더/);
   data = { answer: "가짜 https://example.org", citations: [1], diagram };
   assert.equal((await ask()).sources, undefined);
   data = { answer: "답", citations: [1], diagram: { ...diagram, items: [] } };
@@ -352,4 +352,20 @@ test("주제에 관계없이 원리 적용 질문은 결론, 강의 근거, 상�
     const r = await respond({ question, session: { history: [] } });
     assert.equal(r.text, "결론\n\n강의의 기준\n\n구체적인 적용");
   }
+});
+
+test("자료 범위에 관한 부연은 어느 문단에서도 내보내지 않고 강의의 부정문과 원문은 보존한다", async () => {
+  const respond = createGroundedAnswer({
+    system: [], index,
+    generate: async () => JSON.stringify({
+      answer: "두 사람이 함께 섬길 수 있는지 보세요. 그런데 꼭 첫열매들 교회 성도끼리만 결혼해야 한다는 규정까지는 이 강의 대목에서 확인되지 않아요.",
+      basis: "이번에 찾은 강의 자료에 직접적인 설명이 없어요. 강의에서는 외모가 첫 번째 조건이 아니라고 설명합니다.",
+      application: "자료에 명시되어 있지 않다고 단정할 수 없어요. 다만 반드시 같은 교회 소속이어야 한다고 단정하기보다, 함께 섬길 때의 모습을 돌아보세요.",
+      citations: [1], diagram,
+    }),
+  });
+  const r = await respond({question: "왜 결혼을 꼭 교회 내에서 해야하는거야?", session:{history:[]}});
+  assert.equal(r.text, "두 사람이 함께 섬길 수 있는지 보세요.\n\n강의에서는 외모가 첫 번째 조건이 아니라고 설명합니다.\n\n함께 섬길 때의 모습을 돌아보세요.");
+  assert.ok(r.sources[0].quote);
+  assert.deepEqual(r.diagram, diagram);
 });
