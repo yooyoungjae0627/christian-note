@@ -1,5 +1,6 @@
 // 검색과 출처 복원은 서버에서 한다. 모델에는 이번 요청에만 쓰는 줄 번호를 준다.
 import { search, tokenize } from "./search.mjs";
+import { teachingHint } from "./prompt.mjs";
 import { plain } from "./format.mjs";
 import { focusPhrases, studyVerse, groundedRef } from "./study.mjs";
 
@@ -320,7 +321,12 @@ function passages(index, question, history, reading) {
     primary.splice(4);
     focused.set(related.chunk,new Set(tokenize(related.words)));
   }
-  const short = topShort(index, primary[0]);
+  // 긴 사연보다 질문 자체에 답한 짧은 강의를 먼저 읽는다.
+  const stem = question.split(/[?？]/)[0].replace(/눈물|울었|울면|우는|울지/g,"울어");
+  const subject = [...new Set(keywords(stem).split(" ").map(t=>t.replace(/^([가-힣]{2,})(?:할|하는|하려면|했는데)$/,"$1")).filter(w=>/^[가-힣]{2,}$/.test(w) && !/^(하나|필요|있어|있나|때문|가요|되나|정말|진짜)/.test(w)))];
+  const named = !reading && subject.length>=2 && ranked(index, stem, "1순위", 1, c=>
+    c.file.includes("/5_쇼츠/") && subject.filter(t=>c.title.includes(t)).length>=Math.max(2,Math.ceil(subject.length*0.65)))[0];
+  const short = topShort(index, named || primary[0]);
   const chunks = [
     ...(short ? [short, ...primary.filter(c => c.file !== short.file).slice(0, 2)] : primary),
     ...ranked(index, query, "교리", 1, c => c.file.includes("00_교리")),
@@ -403,9 +409,9 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
       responseMode: apply ? "원리 적용" : "직접 설명",
       verse: verse ? verse.title+"\n"+verse.quote : "필요한 장절을 자료에서 골라 ref에 적을 것.",
     };
-    const guide = [];
+    const guide = [teachingHint(question)].filter(Boolean);
     // 절 하나로 원인·결과가 잘리지 않도록 같은 장에서만 앞뒤 문맥을 조회한다.
-    if (found?.rows.length===1 && /왜|이유|약속|전후|이후|장면|이어지|순서/.test(question)) {
+    if (found?.rows.length===1 && /왜|어떻게|이유|약속|전후|이후|장면|이어지|순서|비교|차이/.test(question)) {
       const [book,ch,v]=reference(found.name);
       const near=await exactVerse(book+" "+ch+":"+Math.max(1,+v-3)+"-"+(+v+3),getVerse);
       if(near?.rows.length>1) {

@@ -465,3 +465,38 @@ test("시간 순서와 구조도 항목 수를 각각 검증하고 순서를 유
     await assert.rejects(respond(args), /그림 형식/);
   }
 });
+
+test("질문에 맞춰 설명의 깊이와 어조를 정하고 한 번만 생성한다",async()=>{
+  let calls=0, prompt="";
+  const ask=createGroundedAnswer({system:buildSystem(ROOT,{passages:true}),index,
+    generate:async instructions=>{
+      calls++;
+      prompt=instructions;
+      return JSON.stringify({answer:"답",basis:"근거",citations:[1],diagram});
+    }});
+  for(const [question,expected] of [
+    ["아이에게 믿음을 한 문장으로 설명해 주세요",/한 문장 요청/],
+    ["구원을 초등학생에게 알려 주세요",/한 문장에 한 동작/],
+    ["회개하고도 자책하게 돼요",/믿음의 정도를 판단/],
+    ["새신자에게 교제를 설명해 주세요",/처음 듣는 분이 아는 말/],
+    ["구원과 보상의 차이가 뭔지 알고 싶어요",/결과를 가른 차이/],
+    ["왜 교제가 필요해요?",/상황과 선택을 잇는 이유/],
+    ["누가복음 19:4에서 어떻게 했나요?",/시간 순으로 한 번씩/]
+  ]){
+    const before=calls;
+    await ask({question,session:{history:[]}});
+    assert.equal(calls,before+1);
+    assert.match(prompt,expected);
+    assert.match(prompt,/근거가 있는 범위/);
+  }
+});
+
+test("생활 질문에서 같은 뜻으로 묻는 강의 제목을 찾아 사연보다 우선한다",async()=>{
+  const ask=createGroundedAnswer({system:[],index,generate:async (_,input)=>{
+    const primary=JSON.parse(input).passages.split("\n\n")[0];
+    assert.match(primary,/회개 엉엉 울어야/);
+    assert.match(primary,/회개의 내용이 중요/);
+    return JSON.stringify({answer:"답",citations:[1],diagram});
+  }});
+  await ask({question:"회개할 때 꼭 눈물이 나야 하나요? 저는 눈물이 안 나서 진심으로 회개한 게 아닌가 싶어요.",session:{history:[]}});
+});
