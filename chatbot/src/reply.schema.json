@@ -4,6 +4,8 @@
     "answer": {
       "type": "string"
     },
+    "basis": { "type": "string" },
+    "application": { "type": "string" },
     "citations": {
       "type": "array",
       "items": {
@@ -79,6 +81,8 @@
   },
   "required": [
     "answer",
+    "basis",
+    "application",
     "citations",
     "diagram"
   ],

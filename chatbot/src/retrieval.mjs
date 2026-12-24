@@ -87,6 +87,29 @@ function topShort(index, chunk) {
   return lines(whole).reduce((n, line) => n + line.quote.length, 0) <= 1400 ? whole : null;
 }
 
+// 직접 답하는 구간과 별도로, 질문 주제와 판단 근거가 함께 등장하는 구간을 찾는다.
+const markers = /조건|목적|기준|원칙|이유|때문|그러니까|왜냐|그래서|위해서|중요한/;
+function principleScore(text, terms) {
+  if (!markers.test(text)) return 0;
+  const overlap = new Set(tokenize(text).filter(t => terms.has(t))).size;
+  if (!overlap) return 0;
+  return overlap * 10 + (/조건|목적|기준|원칙|이유/.test(text) ? 8 : 1);
+}
+function findPrinciple(index, terms) {
+  if (!terms.size) return null;
+  const hits = search(index, [...terms].join(" "), {
+    tier: "1순위", k: 40, accept: c => markers.test(c.display),
+  });
+  let best = null, max = 0;
+  for (const { chunk, score } of hits) {
+    const weight = Math.max(...lines(chunk).map(row => principleScore(row.quote, terms)));
+    if (!weight) continue;
+    const value = weight + Math.min(score, 15);
+    if (value > max) { best = chunk; max = value; }
+  }
+  return best;
+}
+
 function passages(index, question, history) {
   const previous = history.at(-2)?.content;
   const followUp = previous && (keywords(question).length < 5 || /^(그|이어서|더 |그러면|또 |왜)/.test(question));
@@ -99,6 +122,15 @@ function passages(index, question, history) {
       if (best && !primary.includes(best)) primary.push(best);
     }
   }
+  const apply = /왜|이유|어떻|어떡|기준|조건|필요|목적|반드시|꼭|해도|해야|하나요|할까요|되나요|될까요|적용|중요|옳은|맞나요/.test(question);
+  const terms = new Set(tokenize(keywords(query)));
+  const principle = apply ? findPrinciple(index, terms) : null;
+  if (principle && primary[0] !== principle) {
+    const previousIndex = primary.indexOf(principle);
+    if (previousIndex > 0) primary.splice(previousIndex, 1);
+    primary.splice(1, 0, principle);
+    primary.splice(4);
+  }
   const short = topShort(index, primary[0]);
   const chunks = [
     ...(short ? [short, ...primary.filter(c => c.file !== short.file).slice(0, 2)] : primary),
@@ -107,17 +139,18 @@ function passages(index, question, history) {
     ...ranked(index, query, "교리", 1, c => c.file.includes("이단_판정") &&
       c.file.split("/").pop().slice(0, -3).split("_").some(name => query.includes(name))),
   ];
-  const terms = new Set(tokenize(keywords(query)));
   const refs = new Map();
   const context = chunks.map(chunk => {
     const all = lines(chunk);
+
     const size = chunk.whole ? all.length : chunk.tier === "교리" ? 4 : 6;
     // 연속한 줄 중 질문의 핵심어가 가장 많이 모인 곳을 앞뒤 문맥과 함께 보낸다.
     let start = 0, bestScore = -1;
     for (let i = 0; i <= all.length - size; i++) {
       const words = tokenize(all.slice(i, i + size).map(l => l.quote).join(" "));
       const matches = words.filter(word => terms.has(word));
-      const score = new Set(matches).size * 5 + matches.length;
+      const score = new Set(matches).size * 5 + matches.length +
+        (chunk === principle ? Math.max(...all.slice(i, i + size).map(row => principleScore(row.quote, terms))) : 0);
       if (score > bestScore) { bestScore = score; start = i; }
     }
     const group = all.slice(start, start + size);
@@ -129,7 +162,7 @@ function passages(index, question, history) {
     });
     return "【" + chunk.tier + "】 " + chunk.title + "\n" + numbered.join("\n");
   });
-  return { refs, context: context.join("\n\n") };
+  return { refs, apply, context: context.join("\n\n") };
 }
 
 async function exactVerse(question, getVerse) {
@@ -151,11 +184,12 @@ async function exactVerse(question, getVerse) {
 
 export function createGroundedAnswer({ system, index, generate, getVerse }) {
   return async ({ question, session }) => {
-    const { refs, context } = passages(index, question, session.history);
+    const { refs, apply, context } = passages(index, question, session.history);
     if (![...refs.values()].some(line => line.tier === "1순위")) return { text: NO_MATCH };
     const verse = await exactVerse(question, getVerse);
     const input = {
       history: session.history.slice(-2), question, passages: context,
+      responseMode: apply ? "원리 적용" : "직접 설명",
       verse: verse ?? "본문을 조회하지 않았거나 조회할 수 없음. 장절만 적을 것.",
     };
     const raw = await generate(system.map(block => block.text).join("\n\n"), JSON.stringify(input));
@@ -169,7 +203,8 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
       sources.push(line);
     }
     // 근거 없는 해석이나 모델이 직접 만든 주소는 화면으로 보내지 않는다.
-    const text = plain(result.answer);
+    const text = [result.answer, result.basis, result.application]
+      .filter(s => typeof s === "string" && s.trim()).map(plain).join("\n\n");
     if (!sources.some(s => s.tier === "1순위") || !text || /https?:\/\//i.test(text)) return { text: NO_MATCH, verse };
     sources.sort((a, b) => Number(!a.url) - Number(!b.url));
     const diagram = result.diagram;

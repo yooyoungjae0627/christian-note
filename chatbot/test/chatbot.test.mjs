@@ -324,3 +324,32 @@ test("쇼츠 검색에서 비유의 앞뒤 설명을 한 번씩만 보내고 시
   assert.deepEqual(r.sources.map(s => s.time), ["0:53", "1:59"]);
   assert.match(r.sources[0].quote, /구원을 얻었다고/);
 });
+
+test("같은 교회에서 배우자를 만나야 하는 이유를 물으면 본강의의 선택 기준을 제공한다", async () => {
+  const respond = createGroundedAnswer({
+    system: buildSystem(ROOT, { passages: true }), index,
+    generate: async (system, input) => {
+      const { passages } = JSON.parse(input);
+      const row = passages.split("\n").find(line => line.includes("배우자의 조건입니다") && line.includes("교회 일"));
+      assert.ok(row);
+      const id = Number(row.match(/^\[(\d+)\]/)[1]);
+      return JSON.stringify({ answer: "답", citations: [id], diagram });
+    },
+  });
+  const result = await respond({ question: "왜 반드시 같은 교회 안에서 배우자를 만나야 하나요?", session: { history: [] } });
+  assert.equal(result.sources[0].url, "https://youtu.be/l9zAYk3Xf5A?t=2070");
+});
+
+test("주제에 관계없이 원리 적용 질문은 결론, 강의 근거, 상황별 적용을 이어서 표시한다", async () => {
+  const respond = createGroundedAnswer({
+    system: [], index,
+    generate: async (_, input) => {
+      assert.equal(JSON.parse(input).responseMode, "원리 적용");
+      return JSON.stringify({ answer: "결론", basis: "강의의 기준", application: "구체적인 적용", citations: [1], diagram });
+    },
+  });
+  for (const question of ["교제는 왜 필요한가요?", "회개할 때 꼭 울어야 하나요?", "믿음을 어떻게 적용할까요?"]) {
+    const r = await respond({ question, session: { history: [] } });
+    assert.equal(r.text, "결론\n\n강의의 기준\n\n구체적인 적용");
+  }
+});
