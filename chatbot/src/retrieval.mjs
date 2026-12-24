@@ -160,7 +160,20 @@ function supplement(index, query, primary) {
   return new Map();
 }
 
-function passages(index, question, history) {
+// 성경 본문을 찾기 위한 표제어다. 해설과 강의 출처는 저장하지 않는다.
+const readings = [
+  [/씨(?:를)?\s*뿌리.*비유|네 가지 (?:땅|토양)/, "누가복음 8:11-15"],
+  [/탕자/, "누가복음 15:20"],
+  [/영과?\s*혼과?\s*몸/, "데살로니가전서 5:23"],
+  [/은사.*(?:몸|섬기|교회)/, "베드로전서 4:10"],
+  [/구원과 보상|구원.*선물/, "에베소서 2:8"],
+  [/남편.*아내.*교회/, "에베소서 5:23"],
+  [/베드로.*부인/, "누가복음 22:61"],
+  [/휴거.*재림/, "데살로니가전서 4:17"],
+  [/예수님.*부활.*성도.*부활/, "고린도전서 15:20"],
+];
+
+function passages(index, question, history, reading) {
   const previous = history.at(-2)?.content;
   const followUp = previous && (keywords(question).length < 5 || /^(그|이어서|더 |그러면|또 |왜)/.test(question));
   const query = followUp ? previous + " " + question : question;
@@ -182,6 +195,24 @@ function passages(index, question, history) {
     primary.splice(4);
   }
   const focused = supplement(index, query, primary);
+  // 주제와 본문에서 따로 찾은 근거를 기존 검색 분량 안에서 보완한다.
+  const bridges = [
+    [/단톡|서운|무시당/, "교제 목적 상대방 힘 도움"],
+    [/퀴즈|꼴찌/, "교제 연약한 형제 도와 사랑"],
+    [/간증/, "간증 하나님 영광"],
+    [/봉사|순위/, "하나님 동기 목적 평가"],
+    [/교제|조모임/, "교회 지체 서로 소통"],
+    [/기도/, "성령 아버지 기도"],
+  ];
+  const extra = reading ? reading.name+" "+reading.rows.map(v=>v.ko).join(" ").slice(0,130)
+    : bridges.find(([p])=>p.test(query))?.[1];
+  if (extra) {
+    const [other] = ranked(index, extra, "1순위", 1, c => !primary.some(a=>a.file===c.file));
+    if (other) {
+      primary.splice(3,1,other);
+      focused.set(other,new Set(tokenize(extra)));
+    }
+  }
   const short = topShort(index, primary[0]);
   const chunks = [
     ...(short ? [short, ...primary.filter(c => c.file !== short.file).slice(0, 2)] : primary),
@@ -252,14 +283,15 @@ function explanation(value) {
 
 export function createGroundedAnswer({ system, index, generate, getVerse }) {
   return async ({ question, session }) => {
-    const { refs, apply, context } = passages(index, question, session.history);
-    if (![...refs.values()].some(line => line.tier === "1순위")) return { text: NO_MATCH };
-    let found = await exactVerse(question, getVerse);
+    const requested = reference(question) ? question : readings.find(([p])=>p.test(question))?.[1];
+    let found = requested ? await exactVerse(requested, getVerse) : null;
+    const { refs, apply, context } = passages(index, question, session.history, found);
+    if (!found && ![...refs.values()].some(line => line.tier === "1순위")) return { text: NO_MATCH };
     const verse = found && studyVerse(found.rows, found.name, "", "ko");
     const input = {
       history: session.history.slice(-2), question, passages: context,
       responseMode: apply ? "원리 적용" : "직접 설명",
-      verse: verse?.quote ?? "필요한 장절을 자료에서 골라 ref에 적을 것.",
+      verse: verse ? verse.title+"\n"+verse.quote : "필요한 장절을 자료에서 골라 ref에 적을 것.",
     };
     const raw = await generate(system.map(block => block.text).join("\n\n"), JSON.stringify(input));
     const result = JSON.parse(raw.trim().replace(/^\x60\x60\x60(?:json)?\s*|\s*\x60\x60\x60$/gi, ""));
@@ -274,13 +306,15 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     // 근거 없는 해석이나 모델이 직접 만든 주소는 화면으로 보내지 않는다.
     const text = [result.answer, result.basis, result.application]
       .filter(s => typeof s === "string" && s.trim()).map(explanation).filter(Boolean).join("\n\n");
-    if (!sources.some(s => s.tier === "1순위") || !text || /https?:\/\//i.test(text)) return { text: NO_MATCH, verse };
+    const scriptureOnly = found && !result.citations.length;
+    if ((!scriptureOnly && !sources.some(s => s.tier === "1순위")) || !text || /https?:\/\//i.test(text)) return { text: NO_MATCH, verse };
     sources.sort((a, b) => Number(!a.url) - Number(!b.url));
     const diagram = result.diagram;
-    if (!["flow", "compare", "group", "timeline", "structure"].includes(diagram?.type) ||
+    const omit = diagram?.type==="none" && Array.isArray(diagram.items) && diagram.items.length===0;
+    if (!omit && (!["flow", "compare", "group", "timeline", "structure"].includes(diagram?.type) ||
         typeof diagram.title !== "string" || !Array.isArray(diagram.items) ||
         diagram.items.length < 2 || diagram.items.length > (diagram.type === "timeline" ? 6 : diagram.type === "structure" ? 4 : 3) ||
-        !diagram.items.every(item => [item?.label, item?.detail, item?.icon].every(s => typeof s === "string" && s.trim()))) {
+        !diagram.items.every(item => [item?.label, item?.detail, item?.icon].every(s => typeof s === "string" && s.trim())))) {
       throw new Error("그림 형식 오류");
     }
     if (/https?:\/\//i.test(JSON.stringify(diagram))) return { text: NO_MATCH, verse };
@@ -291,6 +325,6 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     }
     const passage = found && studyVerse(found.rows, found.name, question, result.language);
     const focus = focusPhrases(text, result.focus);
-    return { text, focus, sources: sources.slice(0, 3), verse:passage, diagram: labels.some(discussesCoverage) ? undefined : diagram };
+    return { text, focus, sources: sources.slice(0, 3), verse:passage, diagram: omit || labels.some(discussesCoverage) ? undefined : diagram };
   };
 }

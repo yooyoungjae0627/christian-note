@@ -371,6 +371,34 @@ test("자료 범위에 관한 부연은 어느 문단에서도 내보내지 않�
 });
 
 const situations = JSON.parse(fs.readFileSync(new URL("./questions.ko.json", import.meta.url), "utf8"));
+test("씨 뿌리는 비유는 먼저 본문을 조회하고, 강의가 없을 때에도 출처를 꾸며내지 않는다", async () => {
+  const args = {question:situations[24], session:{history:[]}};
+  const run = (getVerse,citations) => createGroundedAnswer({system:[],index,getVerse,
+    generate:async (_,input)=>{
+      if(getVerse) assert.match(JSON.parse(input).verse,/누가복음 8:11-15/);
+      return JSON.stringify({answer:"본문에 따른 안내",citations,diagram:{type:"none",title:"",items:[]}});
+    }
+  })(args);
+  const read = async name => {
+    assert.equal(name,"누가복음 8:11-15");
+    return [{ko:"테스트 본문"}];
+  };
+  const result = await run(read,[]);
+  assert.deepEqual(result.sources,[]);
+  assert.equal(result.verse.quote,"테스트 본문");
+  assert.equal(result.diagram,undefined);
+  assert.match((await run(undefined,[])).text,/한 가지 더/);
+  assert.match((await run(read,[99999])).text,/한 가지 더/);
+});
+test("짧은 조언에서 도식을 생략해도 답과 강의는 남는다",async()=>{
+  const ask = createGroundedAnswer({system:[],index,generate:async()=>JSON.stringify({
+    answer:"함께 공부해 보세요.",citations:[1],diagram:{type:"none",title:"",items:[]}
+  })});
+  const result = await ask({question:situations[6],session:{history:[]}});
+  assert.equal(result.text,"함께 공부해 보세요.");
+  assert.equal(result.sources.length,1);
+  assert.equal(result.diagram,undefined);
+});
 test("생활 질문 30개에 근거 후보를 찾고 일상 용어에 묻힌 주제를 다시 검색한다", async () => {
   assert.equal(new Set(situations).size, 30);
   const targets = new Map([[4, /기도의 형식/], [8, /봉사하는 일/], [9, /성경.*해석/]]);
