@@ -73,6 +73,7 @@ const chat = createApp({
 
 const assets = new Map([
   ["/", ["index.html", "text/html"]],
+  ["/paint.js", ["paint.js", "text/javascript"]],
   ["/illustrate.js", ["illustrate.js", "text/javascript"]],
   ["/scenes.js", ["scenes.js", "text/javascript"]],
   ["/app.js", ["app.js", "text/javascript"]],

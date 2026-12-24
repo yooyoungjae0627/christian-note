@@ -83,7 +83,7 @@ export function createApp({
       if (result.focus?.some(Boolean)) extra.focus = result.focus;
       if (result.diagram) extra.diagram = result.diagram;
       const response = reply(200, text, extra);
-      session.last = result.sources?.length ? { question, response } : null;
+      session.last = result.sources?.length || (result.verse?.quote && result.diagram) ? { question, response } : null;
       return response;
     } catch (e) {
       log(`답 실패: ${e?.status ?? e?.name ?? "오류"}`);

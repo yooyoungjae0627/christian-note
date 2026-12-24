@@ -117,7 +117,7 @@ function diagram(data, question) {
     const box = el(timeline || tree ? "li" : "div", "node");
     if (timeline) box.append(el("em", "step", String(i + 1)));
     const name = timeline ? label.replace(/^[①-⑥]\s*/, "") : label;
-    if (!floor) box.append(lessonArt.scene(data, i, question));
+    if (!floor) box.append(paintScene(data.items[i]) ?? lessonArt.scene(data, i, question));
     box.append(el("b","",name), el("span","",detail));
     row.append(box);
   });

@@ -4,11 +4,30 @@
     "answer": {
       "type": "string"
     },
-    "basis": { "type": "string" },
-    "application": { "type": "string" },
-    "focus": { "type":"array", "items":{"type":"string"} },
-    "ref": { "type":"string" },
-    "language": { "type":"string", "enum":["ko","english","original","both"] },
+    "basis": {
+      "type": "string"
+    },
+    "application": {
+      "type": "string"
+    },
+    "focus": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ref": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string",
+      "enum": [
+        "ko",
+        "english",
+        "original",
+        "both"
+      ]
+    },
     "citations": {
       "type": "array",
       "items": {
@@ -42,11 +61,15 @@
               },
               "detail": {
                 "type": "string"
+              },
+              "art": {
+                "type": "string"
               }
             },
             "required": [
               "label",
-              "detail"
+              "detail",
+              "art"
             ],
             "additionalProperties": false
           }
@@ -58,6 +81,9 @@
         "items"
       ],
       "additionalProperties": false
+    },
+    "background": {
+      "type": "integer"
     }
   },
   "required": [
@@ -68,7 +94,8 @@
     "ref",
     "language",
     "citations",
-    "diagram"
+    "diagram",
+    "background"
   ],
   "additionalProperties": false
 }

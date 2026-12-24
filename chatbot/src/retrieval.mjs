@@ -54,6 +54,7 @@ function lines(chunk) {
 // 자동 자막은 문장 중간에서 끊어진다. 클릭한 시각부터 첫 온전한 설명까지 원문을 잇는다.
 function excerpt(rows, start) {
   const text = rows.slice(start, start + 8).map(line => line.quote).join(" ");
+  if(rows[start].quote.length>=90)return rows[start].quote.slice(0,280);
   const end = text.slice(0, 180).match(/^.{42,}?[.!?。](?=\s|$)/u);
   if (end) return end[0];
   return text.length > 150 ? text.slice(0, 150).replace(/\s+\S*$/, "") + "…" : text;
@@ -205,6 +206,51 @@ function connection(index, query) {
   return {chunk, at, words, source:{...rows[at],quote:excerpt(rows,at)}};
 }
 
+// 드문 낱말을 기준으로 실제 자막의 인접한 발화에서만 사건을 대조한다.
+function sceneMatch(index, question, reading) {
+  if(!reading || !index.postings) return;
+  const strip=s=>keywords(s.replace(refPattern,"")).split(" ").map(w=>w.replace(/(으로|들이|들을|들|부터|처럼|까지|에게|한테|에서는|에는|에도|하고|에|도|만|과|와|라서|에서|부터|마다)$/,""))
+    .filter(w=>w.length>=2 && !/^(그림|사람|하나님|예수|주님|어디|그들|이것|그것|그러|그분|하였|하셨|다시|이후|얼마|모습|위치|이유|주세|설명|궁금|서로|이렇게|하여|어찌|어떻|했어|하니|말씀|비교|시작|정리|보여|대하|나오|대답|알려|아니|하는|있는|없는|되었|무엇|자신|그리|우리|나의|너희|그의|그녀|그가|그때|모든|같은|함께|이는|이르|하더|하리|하라|내가|그런|하나|그곳|하심|것이|하느|하셨|당신|이라|하실|그래|이야기|장면|다른|가장|많은|해서|한다|이제|말하|하고)/.test(w));
+  const q=new Set(strip(question)), v=strip(reading), pool=new Map();
+  const [book,ch]=reference(question) ?? [];
+  const chapter=book && new RegExp(book+"\\s*"+ch+"(?:장|편|:)");
+  for(const word of [...q,...v]) {
+    const t=word.length>=3 && index.postings.has(word.slice(1,3)) && /[가-힣]/.test(word) ? word.slice(0,3) : word.slice(0,2);
+    const key=t.slice(0,2), count=index.postings.get(key)?.length/2;
+    if(!count || count>index.chunks.length*.13)continue;
+    const weight=Math.log(1+index.chunks.length/count);
+    const term={key,word:t,weight,q:q.has(word)};
+    if(!pool.has(key)||term.q)pool.set(key,term);
+  }
+  const candidates=new Set();
+  for(const {key} of pool.values()){
+    const ids=index.postings.get(key);
+    for(let i=0;i<ids.length;i+=2) candidates.add(index.chunks[ids[i]]);
+  }
+  let best;
+  for(const chunk of candidates){
+    if(chunk.tier!=="1순위")continue;
+    const body=chunk.display;
+    const terms=[...pool.values()].filter(t=>body.includes(t.key));
+    if(!terms.length)continue;
+    const rows=lines(chunk);
+    for(let at=0;at<rows.length;at++){
+      if(!rows[at].url||!terms.some(t=>rows[at].quote.includes(t.key)))continue;
+      const quote=excerpt(rows,at);
+      const hits=terms.filter(t=>quote.includes(t.word)|| (t.word.length>2&&quote.includes(t.key)&&v.some(w=>w===t.key)));
+      if(!hits.some(t=>t.weight>=4))continue;
+      const exactChapter=chapter?.test(rows[at].quote);
+      const anchors=hits.filter(t=>t.weight>=5 && reading.includes(t.word) && rows[at].quote.includes(t.word));
+      const pair=anchors.length>=2 && anchors.some(t=>t.word.length>=3 && !t.q) && anchors.every(t=>t.weight>=6);
+      const strong=anchors.length>0 && (exactChapter || (!/\d+\s*(?:장|편|:)/.test(rows[at].quote) && (anchors.length>=3 || pair)));
+      if(!strong && !hits.some(t=>t.q) && !anchors.length)continue;
+      const score=hits.reduce((s,t)=>s+t.weight+(t.q?1:0),0)+(strong?30:0)+anchors.length*2;
+      if(score>=7 && (!best||score>best.score)) best={chunk,at,score,strong,words:hits.map(t=>t.word).join(" "),source:{...rows[at],quote}};
+    }
+  }
+  return best;
+}
+
 // 장절 그 자체를 언급한 자막은 인용 여부와 관계없이 대조할 수 있다.
 // 영상 시각, 다른 책의 같은 절 번호, 1절과 10절의 부분 일치는 제외한다.
 export function backgroundFor(index,question,answer) {
@@ -221,12 +267,13 @@ export function backgroundFor(index,question,answer) {
       if(at>=0) return {...rows[at],quote:excerpt(rows,at)};
     }
   }
-  return connection(index,question)?.source;
+  const verified=sceneMatch(index,question,answer.verse.quote);
+  return verified?.strong ? verified.source : connection(index,question)?.source;
 }
 
 function passages(index, question, history, reading) {
   const previous = history.at(-2)?.content;
-  const followUp = previous && (keywords(question).length < 5 || /^(그|이어서|더 |그러면|또 |왜)/.test(question));
+  const followUp = !reference(question) && previous && (keywords(question).length < 5 || /^(그|이어서|더 |그러면|또 |왜)/.test(question));
   const query = followUp ? previous + " " + question : question;
   const primary = ranked(index, query, "1순위", 4);
   const compare = query.match(/([가-힣]+)(?:와|과|랑)\s+([가-힣]+)/);
@@ -264,7 +311,8 @@ function passages(index, question, history, reading) {
       focused.set(other,new Set(tokenize(extra)));
     }
   }
-  const related=connection(index,query);
+  const candidate=sceneMatch(index,question,reading?.rows.map(r=>r.ko).join(" "));
+  const related=candidate ?? connection(index,query);
   if(related) {
     const previous=primary.indexOf(related.chunk);
     if(previous>=0) primary.splice(previous,1);
@@ -284,7 +332,7 @@ function passages(index, question, history, reading) {
   const context = chunks.map(chunk => {
     const all = lines(chunk);
     const targets = focused.get(chunk) ?? terms;
-    const size = chunk.whole ? all.length : chunk.tier === "교리" ? 4 : 6;
+    const size = reading && !/교리|해석|강의/.test(question) ? (chunk.tier==="교리"?2:4) : chunk.whole ? all.length : chunk.tier === "교리" ? 4 : 6;
     // 연속한 줄 중 질문의 핵심어가 가장 많이 모인 곳을 앞뒤 문맥과 함께 보낸다.
     let start = 0, bestScore = -1;
     for (let i = 0; i <= all.length - size; i++) {
@@ -300,11 +348,11 @@ function passages(index, question, history, reading) {
       const id = refs.size + 1;
       const quote = line.time ? excerpt(all, start + i) : line.quote;
       refs.set(id, { ...line, quote: quote.length > 280 ? quote.slice(0, 280) + "…" : quote });
-      return "[" + id + "] " + line.quote;
+      return "[" + id + "] " + (reading ? line.quote.slice(0,185) : line.quote);
     });
     return "【" + chunk.tier + "】 " + chunk.title + "\n" + numbered.join("\n");
   });
-  return { refs, apply, context: context.join("\n\n"), related:related?.source };
+  return { refs, apply, context: context.join("\n\n"), related:candidate && !candidate.strong ? undefined : related?.source };
 }
 
 async function exactVerse(question, getVerse) {
@@ -348,8 +396,10 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     const { refs, apply, context, related } = passages(index, question, session.history, found);
     if (!found && ![...refs.values()].some(line => line.tier === "1순위")) return { text: NO_MATCH };
     const verse = found && studyVerse(found.rows, found.name, "", "ko");
+    const lastRef=reference(session.history.at(-2)?.content ?? "");
+    const independent=lastRef && reference(question) && lastRef.join()!==reference(question).join() && !/앞서|이전|아까|이어서|비교해 보면/.test(question);
     const input = {
-      history: session.history.slice(-2), question, passages: context,
+      history: independent ? [] : session.history.slice(-2), question, passages: context,
       responseMode: apply ? "원리 적용" : "직접 설명",
       verse: verse ? verse.title+"\n"+verse.quote : "필요한 장절을 자료에서 골라 ref에 적을 것.",
     };
@@ -399,8 +449,9 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     }
     const passage = found && studyVerse(found.rows, found.name, question, result.language);
     const focus = focusPhrases(text, result.focus);
+    const picked=refs.get(result.background);
     const background = sources.some(s=>s.url) ? undefined :
-      backgroundFor(index, question, {sources,verse:passage}) ?? related;
+      picked?.url && picked.tier==="1순위" ? picked : related ?? backgroundFor(index, question, {sources,verse:passage});
     return { text, focus, sources: sources.slice(0, 3), background, verse:passage, diagram: omit || labels.some(discussesCoverage) ? undefined : diagram };
   };
 }
