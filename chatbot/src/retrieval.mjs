@@ -26,9 +26,9 @@ function ranked(index, q, tier, limit, accept) {
     }
     if (ref) {
       const [book, ch, v] = ref;
-      const compact = chunk.text.replace(/\s/g, "");
+      const compact = chunk.text.replace(/\[[\d:]+\](?:\([^)]+\))?/g,"").replace(/\s/g, "");
       if (compact.includes(book + ch + "장") || compact.includes(book + ch + ":")) score += 12;
-      if (compact.includes(ch + "장" + v + "절") || compact.includes(ch + ":" + v)) score += 15;
+      if (new RegExp(book+ch+"(?:장"+v+"절|:"+v+"(?![0-9]))").test(compact)) score += 24;
     }
     return { chunk, score };
   });
@@ -174,6 +174,56 @@ const readings = [
   [/예수님.*부활.*성도.*부활/, "고린도전서 15:20"],
 ];
 
+// 질문에 나온 비유·사건을 자막에서 흔히 쓰는 말로도 찾는다.
+// 본문과 강의의 구분을 위해 연결된 배경 자료는 따로 보관한다.
+const themes = [
+  [/목자|양 떼/, "양들을 선한 목자", /양들을.*선한 목자|초원.*목자/],
+  [/채찍|이사야(?:서)?\s*53.*대속/, "채찍 치유", /채찍.*(?:치유|나음)/],
+  [/물 위.*베드로|베드로.*물 위/, "물 위를 걷", /물 위를 걸을|물 위를 걷/],
+  [/보물.*마음|마음.*보물/, "하늘 보물", /하늘에.*보물/],
+  [/원수|험담/, "원수 화평", /원수.*화평/],
+  [/사마리아인.*(?:다친|주막|강도|연민)/, "사마리아인 기름 포도주", /사마리아인.*기름.*포도주/],
+  [/아벨|카인|가인과/, "카인 아벨 제사법", /(?:카인|가인).*아벨.*제사|아벨.*제물/],
+  [/이삭.*(?:제단|숫양|제물|대속)/, "아브라함 이삭 바치", /아브라함.*이삭.*바치/],
+  [/무지개|노아.*언약/, "노아 홍수", /노아의?\s*홍수/],
+  [/아브람|아브라함.*(?:떠나|고향|가나안)/, "아브라함 고향 떠날", /아브라함.*고향|고향.*떠나/],
+  [/유월절|재앙.*문|어린양의 피/, "유월절 어린 양 피", /유월절.*피|어린\s*양.*피.*바/],
+  [/만나를|광야.*만나/, "광야 만나를", /광야.*만나를/],
+  [/들보|잘못.*지적|실수.*지적/, "남을 지적 자기부터 돌아보고", /지적.*자기.*돌아보/],
+  [/눈이.*손|지체|한 몸/, "서로 지체 역할", /서로에게.*지체|지체들이 서로|지체로서의 역할/],
+  [/나사로.*(?:눈물|울|살리)/, "예수님 나사로 살리", /나사로.*살리|살리.*나사로/],
+];
+
+function connection(index, query) {
+  const theme = themes.find(([p])=>p.test(query));
+  if(!theme) return;
+  const [,words,pattern] = theme;
+  const [chunk] = ranked(index,words,"1순위",1,c=>lines(c).some(l=>l.url && pattern.test(l.quote)));
+  if(!chunk) return;
+  const rows=lines(chunk);
+  const at=rows.findIndex(l=>l.url && pattern.test(l.quote));
+  return {chunk, at, words, source:{...rows[at],quote:excerpt(rows,at)}};
+}
+
+// 장절 그 자체를 언급한 자막은 인용 여부와 관계없이 대조할 수 있다.
+// 영상 시각, 다른 책의 같은 절 번호, 1절과 10절의 부분 일치는 제외한다.
+export function backgroundFor(index,question,answer) {
+  if(answer.background || answer.sources?.some(s=>s.url) || !answer.verse) return answer.background;
+  const ref=reference(answer.verse.title);
+  if(ref) {
+    const [book,ch,v]=ref;
+    const pattern=new RegExp(book+"\\s*"+ch+"(?:[장편]\\s*"+v+"절|\\s*:\\s*"+v+"(?!\\d))");
+    const hits=search(index,book+" "+ch+"장 "+v+"절",{tier:"1순위",k:4,
+      accept:c=>pattern.test(c.display.replace(/\[[\d:]+\](?:\([^)]+\))?/g,""))});
+    for(const {chunk} of hits) {
+      const rows=lines(chunk);
+      const at=rows.findIndex(l=>l.url && pattern.test(l.quote));
+      if(at>=0) return {...rows[at],quote:excerpt(rows,at)};
+    }
+  }
+  return connection(index,question)?.source;
+}
+
 function passages(index, question, history, reading) {
   const previous = history.at(-2)?.content;
   const followUp = previous && (keywords(question).length < 5 || /^(그|이어서|더 |그러면|또 |왜)/.test(question));
@@ -214,6 +264,14 @@ function passages(index, question, history, reading) {
       focused.set(other,new Set(tokenize(extra)));
     }
   }
+  const related=connection(index,query);
+  if(related) {
+    const previous=primary.indexOf(related.chunk);
+    if(previous>=0) primary.splice(previous,1);
+    primary.splice(1,0,related.chunk);
+    primary.splice(4);
+    focused.set(related.chunk,new Set(tokenize(related.words)));
+  }
   const short = topShort(index, primary[0]);
   const chunks = [
     ...(short ? [short, ...primary.filter(c => c.file !== short.file).slice(0, 2)] : primary),
@@ -236,6 +294,7 @@ function passages(index, question, history, reading) {
         (chunk === principle ? Math.max(...all.slice(i, i + size).map(row => principleScore(row.quote, terms))) : 0);
       if (score > bestScore) { bestScore = score; start = i; }
     }
+    if(chunk===related?.chunk) start=Math.max(0,Math.min(related.at-1,all.length-size));
     const group = all.slice(start, start + size);
     const numbered = group.map((line, i) => {
       const id = refs.size + 1;
@@ -245,7 +304,7 @@ function passages(index, question, history, reading) {
     });
     return "【" + chunk.tier + "】 " + chunk.title + "\n" + numbered.join("\n");
   });
-  return { refs, apply, context: context.join("\n\n") };
+  return { refs, apply, context: context.join("\n\n"), related:related?.source };
 }
 
 async function exactVerse(question, getVerse) {
@@ -286,7 +345,7 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
   return async ({ question, session }) => {
     const requested = reference(question) ? question : readings.find(([p])=>p.test(question))?.[1];
     let found = requested ? await exactVerse(requested, getVerse) : null;
-    const { refs, apply, context } = passages(index, question, session.history, found);
+    const { refs, apply, context, related } = passages(index, question, session.history, found);
     if (!found && ![...refs.values()].some(line => line.tier === "1순위")) return { text: NO_MATCH };
     const verse = found && studyVerse(found.rows, found.name, "", "ko");
     const input = {
@@ -295,6 +354,15 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
       verse: verse ? verse.title+"\n"+verse.quote : "필요한 장절을 자료에서 골라 ref에 적을 것.",
     };
     const guide = [];
+    // 절 하나로 원인·결과가 잘리지 않도록 같은 장에서만 앞뒤 문맥을 조회한다.
+    if (found?.rows.length===1 && /왜|이유|약속|전후|이후|장면|이어지|순서/.test(question)) {
+      const [book,ch,v]=reference(found.name);
+      const near=await exactVerse(book+" "+ch+":"+Math.max(1,+v-3)+"-"+(+v+3),getVerse);
+      if(near?.rows.length>1) {
+        input.nearby=near.rows.filter(r=>r.ref!==found.rows[0].ref).map(r=>r.ref+" "+r.ko).join("\n");
+        guide.push("nearby는 같은 장 문맥입니다. 이유를 물으면 원인과 바로 앞뒤 행동을 연결하고 해당 장절을 쓰세요. 본문에서 읽은 정황과 강사의 해석을 구별하세요.");
+      }
+    }
     if (/성막|지성소|성령|아버지의 영/.test(question))
       guide.push("밀크 교리 총정리 1-3. 성령은 아버지의 영 그 자체입니다. 본문과 도식 모두 별개 대리인처럼 표현하지 마세요.");
     if (/징계|가시와|고난|핍박/.test(question))
@@ -312,7 +380,7 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     // 근거 없는 해석이나 모델이 직접 만든 주소는 화면으로 보내지 않는다.
     const text = [result.answer, result.basis, result.application]
       .filter(s => typeof s === "string" && s.trim()).map(explanation).filter(Boolean).join("\n\n");
-    const scriptureOnly = found && !result.citations.length;
+    const scriptureOnly = found && result.citations.every(id=>refs.has(id)) && !sources.some(s=>s.tier==="1순위");
     if ((!scriptureOnly && !sources.some(s => s.tier === "1순위")) || !text || /https?:\/\//i.test(text)) return { text: NO_MATCH, verse };
     sources.sort((a, b) => Number(!a.url) - Number(!b.url));
     const diagram = result.diagram;
@@ -331,6 +399,8 @@ export function createGroundedAnswer({ system, index, generate, getVerse }) {
     }
     const passage = found && studyVerse(found.rows, found.name, question, result.language);
     const focus = focusPhrases(text, result.focus);
-    return { text, focus, sources: sources.slice(0, 3), verse:passage, diagram: omit || labels.some(discussesCoverage) ? undefined : diagram };
+    const background = sources.some(s=>s.url) ? undefined :
+      backgroundFor(index, question, {sources,verse:passage}) ?? related;
+    return { text, focus, sources: sources.slice(0, 3), background, verse:passage, diagram: omit || labels.some(discussesCoverage) ? undefined : diagram };
   };
 }

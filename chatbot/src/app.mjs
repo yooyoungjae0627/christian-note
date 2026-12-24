@@ -78,6 +78,7 @@ export function createApp({
       session.history = [...session.history, { role: "user", content: question }, { role: "assistant", content: text }].slice(-6);
       const extra = {};
       if (result.sources?.length) extra.sources = result.sources;
+      if (result.background) extra.background = result.background;
       if (result.verse) extra.verse = result.verse;
       if (result.focus?.some(Boolean)) extra.focus = result.focus;
       if (result.diagram) extra.diagram = result.diagram;

@@ -208,6 +208,11 @@ function showAnswer(box, data, search, question) {
   }
   if (data.diagram) box.append(diagram(data.diagram, question));
   if (data.sources?.length) box.append(sources(data.sources, search));
+  if (data.background) {
+    const section = el("section","sources");
+    section.append(el("h3","","함께 볼 강의 · 배경 설명"),sourceBox(data.background));
+    box.append(section);
+  }
   const tools = el("div","tools");
   const copy = button(search ? "검색 결과 복사" : "답변 복사","copy",async () => {
     const lines = [data.text];
@@ -216,6 +221,7 @@ function showAnswer(box, data, search, question) {
       lines.push([title,quote,english && "King James Version · KJV",english,original,lexicon].filter(Boolean).join("\n"));
     }
     for (const s of data.sources ?? []) lines.push([s.title,s.time,s.url,search ? s.quote : ""].filter(Boolean).join(" "));
+    if(data.background) lines.push(["함께 볼 강의",data.background.title,data.background.time,data.background.url].join(" "));
     try {
       await navigator.clipboard.writeText(lines.join("\n\n"));
       copy.textContent = "복사했어요";

@@ -2,6 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { studyVerse, groundedRef, focusPhrases } from "../src/study.mjs";
 
+test("요한복음 3:16의 강조는 실제 번역과 일치하는 표현에만 적용한다",()=>{
+  for (const ko of ["영원한 생명을", "영생을"]) {
+    const result=studyVerse([{ko,en:"everlasting life"}],"요한복음 3:16","한영 대조","ko");
+    assert.equal(result.key[0],ko.slice(0,-1));
+    assert.equal(result.key[1],"everlasting life");
+    assert.equal(result.quote,ko);
+  }
+});
+
 test("영·혼·몸 구분은 한영과 원어를 함께 대조하고 한글 요청을 우선한다",()=>{
   const rows=[{ko:"영과 혼과 몸",en:"spirit and soul and body"}];
   const read=q=>studyVerse(rows,"데살로니가전서 5:23",q,"ko");

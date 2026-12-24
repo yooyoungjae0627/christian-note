@@ -296,10 +296,11 @@ const lessonArt = (() => {
     const name = label.replace(/^[①-⑥]\s*/, "");
     const context = question + " " + data.title;
     const p = picture(context + name + detail);
+    if (illustrate.render(p,data,i,question)) return p.svg;
     const {svg,draw,line,stroke,ground,grass,sky,writing,chat,trail,random} = p;
     const topic = name+" "+detail;
     const match = text => hints.filter(([pattern])=>pattern.test(text)).map(([,key])=>key);
-    const subjects = [...new Set([...match(name),icon,...match(detail),...match(context)])]
+    const subjects = [...new Set([...match(name),icon,...match(detail)])]
       .filter(key=>Object.hasOwn(crops,key));
     const [main,second] = subjects;
     if (/씨(?:를)?\s*뿌|좋은 (?:땅|토양)|가시나무/.test(context+data.items.map(a=>a.label).join(" ")) && /길가|바위|돌밭|가시|좋은/.test(name)) {
@@ -372,13 +373,7 @@ const lessonArt = (() => {
       line("M84 88q35 18 70 0l-9 -2m9 2-4 8",sage,1.8);
       if(mutual)line("M84 88l9 -2m-9 2 4 8",sage,1.8);
     } else if (!main) {
-      // 모르는 대상을 특정 물건으로 표현하지 않고 단계 또는 관계만 나타낸다.
-      const count=data.items.length;
-      for(let j=0;j<count;j++){
-        const x=120+(j-(count-1)/2)*Math.min(42,184/count);
-        if(j)stroke(x-Math.min(42,184/count),78,x,78,ochre);
-        p.add("circle",{cx:x,cy:78,r:j===i?13:8,stroke:ink,fill:j===i?"#daaa57":"#fffaf1"});
-      }
+      illustrate.concept(p,data,i);
     } else if (["home","tree","path","church","boat","sun"].includes(main)) {
       sky();
       draw(main,120,91,165,113);

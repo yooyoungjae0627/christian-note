@@ -9,7 +9,7 @@ const words = new Map([
   ["데살로니가전서 5:23", ["1_thessalonians/5-23","영과 혼과 몸","spirit and soul and body","영 πνεῦμα · 혼 ψυχὴ · 몸 σῶμα"]],
   ["에베소서 2:8", ["ephesians/2-8","하나님의 선물","gift of God","은혜 χάριτί · 믿음 πίστεως · 선물 δῶρον"]],
   ["베드로전서 4:10", ["1_peter/4-10","은사","gift","은사 χάρισμα"]],
-  ["요한복음 3:16", ["john/3-16","영생","everlasting life","영원한 생명 ζωὴν αἰώνιον"]],
+  ["요한복음 3:16", ["john/3-16","영원한 생명","everlasting life","영원한 생명 ζωὴν αἰώνιον"]],
   ["창세기 1:1", ["genesis/1-1","창조","created","창조하다 בָּרָא"]],
 ]);
 
@@ -26,7 +26,13 @@ export function studyVerse(rows, name, question, mode) {
     result.original = (lookup[0].startsWith("genesis/")?"히브리어":"그리스어") + " · " + lookup[3];
     result.lexicon = "https://biblehub.com/interlinear/" + lookup[0] + ".htm";
   }
-  if (lookup) result.key = lookup.slice(1,3);
+  if (lookup) {
+    const key = lookup.slice(1,3).map((term,i)=>{
+      const source = i ? rows[0].en : rows[0].ko;
+      return [term,...(term==="영원한 생명"?["영생"]:[])].find(t=>source?.includes(t)) ?? "";
+    });
+    if (key.some(Boolean)) result.key = key;
+  }
   return result;
 }
 

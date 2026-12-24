@@ -12,13 +12,39 @@ import { answer, TOOLS, REFUSAL_TEXT } from "../src/agent.mjs";
 import { answerWithClaudeCode } from "../src/claudecode.mjs";
 import { plain } from "../src/format.mjs";
 import { createApp } from "../src/app.mjs";
-import { createGroundedAnswer, findLectures } from "../src/retrieval.mjs";
+import { backgroundFor, createGroundedAnswer, findLectures } from "../src/retrieval.mjs";
 import { openLibrary } from "../src/library.mjs";
 import { cloudGenerator, personalGenerator } from "../src/generate.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const chunks = loadCorpus(ROOT);
 const index = buildIndex(chunks);
+
+test("장절과 연결되는 영상은 실제 자막에서 찾아 배경으로 구분한다",()=>{
+  const verse={title:"창세기 1:1 · 표준킹제임스성경"};
+  const related=backgroundFor(index,"하늘과 땅",{verse});
+  assert.match(related.quote,/창세기 1장 1절/);
+  assert.match(related.url,/youtu\.be/);
+  assert.equal(backgroundFor(index,"하늘과 땅",{verse,sources:[related]}),undefined);
+  for(const [q,rx] of [["눈이 손에게 왜 필요 없다고 할 수 없나요",/지체/],["들보와 티",/지적/],["만나를 매일",/광야/],["아브람의 고향",/고향/],["무지개",/홍수/],["유월절",/피/]]){
+    assert.match(backgroundFor(index,q,{verse:{title:"장절 없음"}}).quote,rx);
+  }
+});
+
+test("이유 질문에만 앞뒤 문맥을 추가하고 화면에는 요청한 절만 인용한다",async()=>{
+  const calls=[];
+  const ask=createGroundedAnswer({index,system:[],getVerse:async name=>{
+    calls.push(name);
+    return name.includes("-") ? [{ref:"11:33",ko:"앞 문맥"},{ref:"11:35",ko:"본문"},{ref:"11:36",ko:"뒤 문맥"}]:[{ref:"11:35",ko:"본문"}];
+  },generate:async(_,data)=>{
+    const input=JSON.parse(data);
+    assert.equal(input.nearby,"11:33 앞 문맥\n11:36 뒤 문맥");
+    return JSON.stringify({answer:"설명",citations:[],diagram:{type:"none",items:[]}});
+  }});
+  const r=await ask({question:"요한복음 11:35 왜 눈물을 흘리셨나요",session:{history:[]}});
+  assert.deepEqual(calls,["요한복음 11:35","요한복음 11:32-38"]);
+  assert.equal(r.verse.quote,"본문");
+});
 
 test("자료: 네 순위 모두 읽히고 시각과 링크는 강의 원문과 일치한다", () => {
   for (const tier of TIERS) assert.ok(chunks.some((c) => c.tier === tier), `${tier} 조각 없음`);

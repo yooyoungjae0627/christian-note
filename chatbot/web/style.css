@@ -178,7 +178,7 @@ figcaption { font-size:1.28rem; line-height:1.45; letter-spacing:-.045em; margin
 .node b { font-size:1.16rem; letter-spacing:-.04em }
 .node span { font-size:.95rem; color:#4e5347; text-wrap:balance; padding:0 4px }
 .drawing { display:block; width:min(100%,198px); aspect-ratio:240/156; flex:none; align-self:center; mix-blend-mode:multiply; filter:contrast(1.12) }
-.drawing > svg { mix-blend-mode:multiply }
+.drawing svg { mix-blend-mode:multiply }
 .floorplan { display:block; width:100%; max-width:550px; margin:0 auto 20px }
 .floorplan + .diagram .node { display:flex; flex-direction:column }
 .compare .node+.node,.group .node+.node { border-left:1px solid #dbc69b; padding-left:var(--gap) }
