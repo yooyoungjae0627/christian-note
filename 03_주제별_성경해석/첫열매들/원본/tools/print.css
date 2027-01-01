@@ -59,6 +59,12 @@ table.legend td:first-child { width: 40%; }
 .lgbox { padding: 0 2mm; } .lgbox.v { background: #f7f1e3; border-left: 1mm solid #8a7a52; } .lgbox.n { background: #eef3f8; border-left: 1mm solid #6b8bb5; }
 .howqr { display: flex; gap: 4mm; align-items: center; }
 .howqr p { margin: 0; font-size: 9.2pt; line-height: 1.7; }
+/* QR이 있는 책은 「이 책을 읽는 법」이 길어 「책의 구성」이 다음 쪽으로 넘쳤다 → 소제목 위 간격은 두고 다른 여백을 줄여 한 쪽에 맞춘다(주제별 지침 2026-10-31) */
+#howto:has(.howqr) p.bp { line-height: 1.48; margin-bottom: .3mm; }
+#howto:has(.howqr) h1 { margin-bottom: 1.2mm; }
+#howto:has(.howqr) .gold { margin: 1mm 0 2.2mm; }
+#howto:has(.howqr) table.legend td { padding: .2mm 1mm; }
+#howto:has(.howqr) .howqr p { line-height: 1.55; }
 
 /* 차례 */
 .tocnote { background: #fff7d6; border: .3mm solid #e6c766; border-radius: 2.5mm; padding: 3mm 4mm; font: 9pt/1.75 "Noto Sans KR", sans-serif; margin-bottom: 4mm; }
