@@ -30,7 +30,7 @@ async function howto() {
   <table class="legend"><tr><td><span class="h1">노란 바탕</span></td><td>중요한 문장</td></tr>
   <tr><td><span class="h2">노란 바탕 + 굵게</span></td><td>더 중요한 문장</td></tr>
   <tr><td><span class="h3">굵게 + 빨간 밑줄</span></td><td>핵심 명제 — 이것만 이어 읽어도 흐름이 보입니다</td></tr>
-  <tr><td><span class="lgbox v">성경 구절 상자</span></td><td>강의 슬라이드의 구절을 글자 그대로 옮긴 상자</td></tr>
+  <tr><td><span class="lgbox v">성경 구절 상자</span></td><td>${esc(book.verseBoxNote || "강의 슬라이드의 구절을 글자 그대로 옮긴 상자")}</td></tr>
   <tr><td><span class="lgbox n">용어 상자</span></td><td>강의 밖의 낯선 말·인물을 짧게 설명한 상자</td></tr></table>
   ${vid ? `<div class="lab">강의 영상 QR</div>
   <div class="howqr">${sample}<p>장·소제목 옆과 답안, 예상 질문 옆의 QR을 <b>휴대폰 카메라로 비추면</b> 그 부분의 강의 영상이 바로 열립니다. PDF로 볼 때는 <b>QR이나 <span class="red">▶ 시각을 클릭하면 해당 구간으로 이동합니다.</span></b></p></div>` : `<div class="lab">강의 영상</div>

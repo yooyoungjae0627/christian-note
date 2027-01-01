@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <radialGradient id="g" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6dfa4" stop-opacity=".7"/><stop offset="1" stop-color="#e8c983" stop-opacity="0"/></radialGradient>
+    <clipPath id="c"><circle cx="100" cy="100" r="88"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect x="0" y="0" width="200" height="200" fill="#141d40"/>
+    <circle cx="100" cy="88" r="74" fill="url(#g)"/>
+    <!-- 남은 밤: 별 -->
+    <g fill="#fff8e0"><circle cx="48" cy="42" r="1.3"/><circle cx="70" cy="26" r="1"/><circle cx="134" cy="28" r="1.2"/><circle cx="156" cy="48" r="1"/><circle cx="34" cy="66" r=".9"/></g>
+    <!-- 솟아오른 해 -->
+    <circle cx="100" cy="88" r="23" fill="#f2d36b" stroke="#fff3c9" stroke-width="1.2"/>
+    <g stroke="#f2d36b" stroke-width="1.8" stroke-linecap="round"><path d="M100 57V46M78 66l-8-8M122 66l8-8M69 86H57M131 86H143"/></g>
+    <!-- 먼 언덕과 앞 언덕 -->
+    <path d="M0 104 Q36 84 76 98 T150 92 T200 100 V200 H0Z" fill="#26346a" stroke="#e8c983" stroke-width="1"/>
+    <path d="M0 126 Q60 112 112 124 T200 120 V200 H0Z" fill="#1a2450"/>
+    <!-- 얍복 여울 -->
+    <path d="M0 122 Q60 108 112 120 T200 116 L200 124 Q150 132 104 128 T0 132Z" fill="#7fb0f5" opacity=".85"/>
+    <path d="M30 122 Q60 116 88 121M116 125 Q146 128 172 122" fill="none" stroke="#e6f1ff" stroke-width="1" stroke-linecap="round"/>
+    <!-- 절뚝거린 발자국: 깊은 걸음과 얕은 걸음 -->
+    <g fill="#e8c983">
+      <ellipse cx="97" cy="137" rx="2.8" ry="1.6"/><ellipse cx="106" cy="142" rx="1.8" ry="1" opacity=".7"/>
+      <ellipse cx="94" cy="149" rx="3.7" ry="2"/><ellipse cx="106" cy="155" rx="2.4" ry="1.3" opacity=".7"/>
+      <ellipse cx="90" cy="164" rx="4.8" ry="2.5"/><ellipse cx="106" cy="172" rx="3.2" ry="1.7" opacity=".7"/>
+    </g>
+    <!-- 야곱의 지팡이 -->
+    <path d="M140 172 L131 104 Q128 89 138 87 Q149 86 148 97" fill="none" stroke="#fff3c9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="100" cy="100" r="88" fill="none" stroke="#e8c983" stroke-width="1.6"/>
+  <circle cx="100" cy="100" r="92.5" fill="none" stroke="#e8c983" stroke-width=".6" opacity=".6"/>
+</svg>
